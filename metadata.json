@@ -1,0 +1,6 @@
+{
+  "name": "ChemDent Studio — Ôn & Mô phỏng Hóa học Nha khoa",
+  "description": "Ứng dụng học, luyện tập 100 câu trắc nghiệm chuẩn, mô phỏng trực quan và thi thử môn Hóa học Nha khoa (Chương 2 & Chương 3).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

@@ -1,0 +1,2184 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChemDent Quest Pro — Ôn &amp; Kiểm tra Hóa học Nha khoa (Chương 2 &amp; Chương 3)</title>
+  <style>
+    /* =========================================================================
+       1. DESIGN TOKENS & THEME (WHITE + DENTAL MINT GREEN + SOFT INDIGO)
+       ========================================================================= */
+    :root {
+      --bg: #F8FAFC;
+      --surface: #FFFFFF;
+      --surface-2: #F1F5F9;
+      --surface-3: #ECFEFF;
+      --text: #0F172A;
+      --text-muted: #475569;
+      --text-soft: #64748B;
+      --border: #E2E8F0;
+      --border-strong: #CBD5E1;
+
+      --mint: #0D9488;
+      --mint-light: #14B8A6;
+      --mint-bg: #CCFBF1;
+      --mint-text: #0F766E;
+
+      --indigo: #4F46E5;
+      --indigo-bg: #EEF2FF;
+      --indigo-text: #3730A3;
+
+      --coral: #EA580C;
+      --coral-bg: #FFF7ED;
+      --coral-border: #FDBA74;
+
+      --ok: #16A34A;
+      --ok-bg: #F0FDF4;
+      --ok-border: #86EFAC;
+
+      --err: #DC2626;
+      --err-bg: #FEF2F2;
+      --err-border: #FCA5A5;
+
+      --warn: #D97706;
+      --warn-bg: #FFFBEB;
+
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 16px 40px rgba(15, 23, 42, 0.14);
+      --r-sm: 10px;
+      --r-md: 16px;
+      --r-lg: 20px;
+      --r-pill: 999px;
+      --font: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0B1120;
+      --surface: #111827;
+      --surface-2: #1E293B;
+      --surface-3: #132A2E;
+      --text: #F1F5F9;
+      --text-muted: #CBD5E1;
+      --text-soft: #94A3B8;
+      --border: #1E293B;
+      --border-strong: #334155;
+
+      --mint: #14B8A6;
+      --mint-light: #2DD4BF;
+      --mint-bg: #113634;
+      --mint-text: #5EEAD4;
+
+      --indigo: #818CF8;
+      --indigo-bg: #1E1B4B;
+      --indigo-text: #C7D2FE;
+
+      --coral: #FB923C;
+      --coral-bg: #2C1810;
+      --coral-border: #9A3412;
+
+      --ok: #22C55E;
+      --ok-bg: #0E291A;
+      --ok-border: #166534;
+
+      --err: #F87171;
+      --err-bg: #2B1215;
+      --err-border: #991B1B;
+
+      --warn: #FBBF24;
+      --warn-bg: #2B210B;
+
+      --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.35);
+      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.45);
+      --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.6);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      min-height: 100vh;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+    button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+    input, select, textarea { font-family: inherit; color: var(--text); }
+
+    /* =========================================================================
+       2. TOPBAR & LAYOUT
+       ========================================================================= */
+    .topbar {
+      position: sticky; top: 0; z-index: 40;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      box-shadow: var(--shadow-sm);
+      padding: 10px 16px;
+    }
+    .topbar-inner {
+      max-width: 1120px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    }
+    .top-left, .top-right { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .home-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: var(--mint-bg); color: var(--mint-text);
+      font-weight: 800; font-size: 0.88rem;
+      padding: 8px 14px; border-radius: var(--r-pill);
+      border: 1px solid var(--mint-light);
+      transition: transform 0.15s, background 0.15s;
+    }
+    .home-btn:hover { transform: translateY(-1px); background: var(--mint); color: #fff; }
+
+    .brand-title {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-weight: 900; font-size: 1rem; color: var(--mint-text);
+    }
+
+    .pill {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 5px 11px; border-radius: var(--r-pill);
+      font-size: 0.78rem; font-weight: 800;
+      background: var(--surface-2); color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+    .pill-ok { background: var(--ok-bg); color: var(--ok); border-color: var(--ok-border); }
+    .pill-warn { background: var(--warn-bg); color: var(--warn); border-color: var(--coral-border); }
+    .pill-mint { background: var(--mint-bg); color: var(--mint-text); border-color: var(--mint-light); }
+    .pill-indigo { background: var(--indigo-bg); color: var(--indigo-text); border-color: var(--indigo); }
+    .pill-err { background: var(--err-bg); color: var(--err); border-color: var(--err-border); }
+
+    .icon-btn {
+      width: 36px; height: 36px; border-radius: 50%;
+      display: inline-flex; align-items: center; justify-content: center;
+      background: var(--surface-2); border: 1px solid var(--border);
+      font-size: 1rem; transition: 0.15s;
+    }
+    .icon-btn:hover { background: var(--mint-bg); border-color: var(--mint); }
+
+    .container { max-width: 1120px; margin: 0 auto; padding: 18px 16px 96px; }
+
+    /* =========================================================================
+       3. CARDS, GRIDS, BUTTONS, INPUTS
+       ========================================================================= */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--r-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
+    }
+    .card-hover { transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s; }
+    .card-hover:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); border-color: var(--mint-light); }
+    .card-soft {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--r-md);
+      padding: 14px 16px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #0D9488 0%, #0F766E 55%, #4F46E5 100%);
+      color: #FFFFFF;
+      border-radius: var(--r-lg);
+      padding: 22px;
+      box-shadow: var(--shadow-md);
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+
+    .stack { display: flex; flex-direction: column; gap: 14px; }
+    .row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+    .quiz-layout { display: grid; grid-template-columns: minmax(0, 1fr) 290px; gap: 16px; align-items: start; }
+
+    @media (max-width: 900px) {
+      .quiz-layout { grid-template-columns: 1fr; }
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 580px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .card { padding: 15px; }
+      .hero { padding: 16px; }
+    }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 18px; border-radius: var(--r-md);
+      font-weight: 800; font-size: 0.9rem;
+      transition: transform 0.14s, opacity 0.14s, background 0.14s;
+      min-height: 42px;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.48; cursor: not-allowed; transform: none; }
+    .btn-sm { padding: 7px 13px; font-size: 0.82rem; min-height: 36px; border-radius: var(--r-sm); }
+    .btn-primary { background: var(--mint); color: #FFFFFF; box-shadow: 0 4px 12px rgba(13, 148, 136, 0.28); }
+    .btn-primary:hover:not(:disabled) { background: var(--mint-text); }
+    .btn-indigo { background: var(--indigo); color: #FFFFFF; }
+    .btn-indigo:hover:not(:disabled) { opacity: 0.92; }
+    .btn-coral { background: var(--coral); color: #FFFFFF; }
+    .btn-coral:hover:not(:disabled) { opacity: 0.92; }
+    .btn-ok { background: var(--ok); color: #FFFFFF; }
+    .btn-outline { background: var(--surface); color: var(--text); border: 1.5px solid var(--border-strong); }
+    .btn-outline:hover:not(:disabled) { border-color: var(--mint); color: var(--mint-text); background: var(--mint-bg); }
+    .btn-ghost-white { background: rgba(255,255,255,0.18); color: #fff; border: 1px solid rgba(255,255,255,0.35); }
+    .btn-ghost-white:hover { background: rgba(255,255,255,0.28); }
+
+    .select, .input, .textarea {
+      background: var(--surface);
+      border: 1.5px solid var(--border-strong);
+      border-radius: var(--r-sm);
+      padding: 9px 12px; font-size: 0.9rem;
+      outline: none; transition: border-color 0.15s;
+    }
+    .select:focus, .input:focus, .textarea:focus { border-color: var(--mint); }
+    .textarea { width: 100%; resize: vertical; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.82rem; }
+
+    /* =========================================================================
+       4. TABS, PROGRESS BARS, QUEST CARDS, OPTIONS
+       ========================================================================= */
+    .tabs {
+      display: flex; gap: 6px; flex-wrap: wrap;
+      background: var(--surface-2); padding: 5px;
+      border-radius: var(--r-md); border: 1px solid var(--border);
+    }
+    .tab-btn {
+      padding: 8px 14px; border-radius: var(--r-sm);
+      font-weight: 800; font-size: 0.86rem; color: var(--text-muted);
+      transition: 0.15s;
+    }
+    .tab-btn.active { background: var(--surface); color: var(--mint-text); box-shadow: var(--shadow-sm); }
+
+    .pbar { width: 100%; height: 10px; background: var(--surface-2); border-radius: var(--r-pill); overflow: hidden; border: 1px solid var(--border); }
+    .pbar-fill { height: 100%; background: linear-gradient(90deg, var(--mint), var(--indigo)); border-radius: var(--r-pill); transition: width 0.35s ease; }
+
+    .quest-card {
+      display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+      padding: 15px 18px; border-radius: var(--r-md);
+      background: var(--surface); border: 1.5px solid var(--border);
+      transition: 0.16s;
+    }
+    .quest-card.open { border-color: var(--mint-light); background: var(--surface-3); }
+    .quest-card.done { border-color: var(--ok-border); background: var(--ok-bg); }
+    .quest-card.locked { opacity: 0.65; }
+    .quest-num {
+      width: 40px; height: 40px; border-radius: 12px; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 1rem;
+      background: var(--mint-bg); color: var(--mint-text);
+    }
+    .quest-card.done .quest-num { background: var(--ok); color: #fff; }
+    .quest-card.locked .quest-num { background: var(--surface-2); color: var(--text-soft); }
+
+    .q-title { font-size: 1.08rem; font-weight: 800; margin: 14px 0 16px; line-height: 1.5; }
+    .opt-btn {
+      width: 100%; text-align: left;
+      display: flex; align-items: flex-start; gap: 12px;
+      padding: 13px 15px; border-radius: var(--r-md);
+      background: var(--surface); border: 1.5px solid var(--border-strong);
+      font-size: 0.94rem; font-weight: 600;
+      transition: 0.14s;
+    }
+    .opt-btn:hover:not(:disabled) { border-color: var(--mint); background: var(--surface-3); }
+    .opt-btn.selected { border-color: var(--indigo); background: var(--indigo-bg); }
+    .opt-btn.correct { border-color: var(--ok); background: var(--ok-bg); color: var(--text); }
+    .opt-btn.wrong { border-color: var(--err); background: var(--err-bg); color: var(--text); }
+    .opt-key {
+      width: 28px; height: 28px; border-radius: 8px; flex-shrink: 0;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-weight: 900; font-size: 0.84rem;
+      background: var(--surface-2); color: var(--text-muted);
+    }
+    .opt-btn.selected .opt-key { background: var(--indigo); color: #fff; }
+    .opt-btn.correct .opt-key { background: var(--ok); color: #fff; }
+    .opt-btn.wrong .opt-key { background: var(--err); color: #fff; }
+
+    /* 4-WAY EXPLANATION BOX */
+    .exp-box {
+      margin-top: 16px; border-radius: var(--r-md); overflow: hidden;
+      border: 1.5px solid var(--border-strong);
+      animation: fadeUp 0.22s ease;
+    }
+    .exp-box.ok { border-color: var(--ok-border); }
+    .exp-box.err { border-color: var(--err-border); }
+    .exp-head {
+      padding: 11px 15px; font-weight: 900; font-size: 0.92rem;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    .exp-box.ok .exp-head { background: var(--ok-bg); color: var(--ok); }
+    .exp-box.err .exp-head { background: var(--err-bg); color: var(--err); }
+    .exp-body { padding: 14px 15px; background: var(--surface); display: flex; flex-direction: column; gap: 10px; font-size: 0.9rem; }
+    .exp-right { background: var(--ok-bg); border-left: 4px solid var(--ok); padding: 10px 12px; border-radius: 8px; }
+    .exp-wrong-list { display: flex; flex-direction: column; gap: 6px; }
+    .exp-wrong-item { background: var(--surface-2); padding: 8px 11px; border-radius: 8px; font-size: 0.85rem; color: var(--text-muted); }
+    .exp-tip { background: var(--coral-bg); border-left: 4px solid var(--coral); padding: 10px 12px; border-radius: 8px; font-size: 0.87rem; }
+
+    /* QUESTION PALETTE */
+    .pal-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-top: 10px; }
+    .pal-btn {
+      position: relative; height: 34px; border-radius: 8px;
+      font-size: 0.8rem; font-weight: 800;
+      background: var(--surface-2); border: 1.5px solid var(--border);
+    }
+    .pal-btn.cur { border-color: var(--indigo); box-shadow: 0 0 0 2px var(--indigo-bg); }
+    .pal-btn.ok { background: var(--ok); color: #fff; border-color: var(--ok); }
+    .pal-btn.err { background: var(--err); color: #fff; border-color: var(--err); }
+    .pal-btn.ans { background: var(--mint); color: #fff; border-color: var(--mint); }
+    .pal-flag { position: absolute; top: 2px; right: 2px; width: 7px; height: 7px; border-radius: 50%; background: var(--coral); }
+
+    /* FLASHCARD 3D */
+    .fc-scene { perspective: 1000px; max-width: 640px; margin: 10px auto; }
+    .fc-card {
+      position: relative; min-height: 260px; cursor: pointer;
+      transform-style: preserve-3d; transition: transform 0.55s cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+    .fc-card.flipped { transform: rotateY(180deg); }
+    .fc-face {
+      position: absolute; inset: 0; backface-visibility: hidden;
+      background: var(--surface); border: 2px solid var(--mint-light);
+      border-radius: var(--r-lg); padding: 26px 22px; box-shadow: var(--shadow-md);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center;
+    }
+    .fc-back { transform: rotateY(180deg); background: var(--surface-3); border-color: var(--indigo); }
+
+    /* BADGES & TABLES */
+    .badge-tile {
+      padding: 14px; border-radius: var(--r-md); text-align: center;
+      border: 1.5px dashed var(--border-strong); background: var(--surface-2); opacity: 0.6;
+    }
+    .badge-tile.earned { opacity: 1; border-style: solid; border-color: var(--mint); background: var(--mint-bg); }
+
+    .table-wrap { overflow-x: auto; border-radius: var(--r-md); border: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.87rem; }
+    th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { background: var(--surface-2); font-weight: 800; color: var(--text); }
+
+    /* ONBOARDING CHOICE CARDS */
+    .choice-card {
+      padding: 14px; border-radius: var(--r-md); text-align: left;
+      border: 2px solid var(--border); background: var(--surface); transition: 0.15s;
+    }
+    .choice-card:hover { border-color: var(--mint-light); }
+    .choice-card.active { border-color: var(--mint); background: var(--mint-bg); }
+
+    /* TIMER */
+    .timer-pill {
+      padding: 6px 13px; border-radius: var(--r-pill);
+      font-weight: 900; font-size: 0.92rem;
+      background: var(--indigo-bg); color: var(--indigo-text);
+    }
+    .timer-pill.danger { background: var(--err-bg); color: var(--err); animation: pulse 1s infinite; }
+
+    /* FLOATING CALCULATOR */
+    .calc-fab {
+      position: fixed; right: 18px; bottom: 18px; z-index: 50;
+      width: 56px; height: 56px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--mint), var(--indigo));
+      color: #fff; font-size: 1.45rem; box-shadow: var(--shadow-lg);
+      display: flex; align-items: center; justify-content: center;
+      transition: transform 0.15s;
+    }
+    .calc-fab:hover { transform: scale(1.06); }
+    .calc-panel {
+      position: fixed; right: 18px; bottom: 84px; z-index: 50;
+      width: 320px; max-width: calc(100vw - 24px);
+      background: var(--surface); border: 1.5px solid var(--border-strong);
+      border-radius: var(--r-lg); box-shadow: var(--shadow-lg);
+      padding: 14px; display: none;
+    }
+    .calc-panel.open { display: block; animation: fadeUp 0.18s ease; }
+    .calc-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 8px; }
+    .calc-key {
+      padding: 9px 4px; border-radius: 8px; font-weight: 800; font-size: 0.8rem;
+      background: var(--surface-2); border: 1px solid var(--border);
+    }
+    .calc-key:hover { background: var(--mint-bg); color: var(--mint-text); }
+    .calc-key.chem { background: var(--indigo-bg); color: var(--indigo-text); font-size: 0.74rem; }
+    .calc-key.eq { background: var(--mint); color: #fff; border-color: var(--mint); }
+
+    /* MODAL & TOAST & CONFETTI */
+    .modal-backdrop {
+      position: fixed; inset: 0; z-index: 60;
+      background: rgba(15, 23, 42, 0.58);
+      display: none; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-box {
+      width: 100%; max-width: 560px; max-height: 90vh; overflow-y: auto;
+      background: var(--surface); border-radius: var(--r-lg);
+      padding: 20px; box-shadow: var(--shadow-lg); border: 1px solid var(--border);
+      animation: fadeUp 0.2s ease;
+    }
+
+    .toast-wrap {
+      position: fixed; top: 72px; right: 16px; z-index: 70;
+      display: flex; flex-direction: column; gap: 8px; pointer-events: none;
+    }
+    .toast {
+      padding: 10px 16px; border-radius: var(--r-md); font-weight: 800; font-size: 0.86rem;
+      box-shadow: var(--shadow-md); color: #fff; background: var(--text);
+      animation: fadeUp 0.2s ease;
+    }
+    .toast.ok { background: var(--ok); }
+    .toast.err { background: var(--err); }
+    .toast.warn { background: var(--coral); }
+
+    .confetti-piece {
+      position: fixed; top: -12px; width: 10px; height: 14px; z-index: 80;
+      pointer-events: none; border-radius: 2px;
+      animation: confettiFall 2.4s linear forwards;
+    }
+
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+    @keyframes confettiFall {
+      0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+      100% { transform: translateY(105vh) rotate(540deg); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <!-- TOPBAR -->
+  <header class="topbar">
+    <div class="topbar-inner" id="topbar"></div>
+  </header>
+
+  <!-- MAIN APP -->
+  <main class="container" id="app"></main>
+
+  <!-- FLOATING CHEMISTRY CALCULATOR -->
+  <button class="calc-fab" id="calcFab" onclick="toggleCalc()" title="Máy tính Hóa học nổi">🧮</button>
+  <div class="calc-panel" id="calcPanel">
+    <div class="row-between" style="margin-bottom:8px;">
+      <strong style="font-size:0.9rem;">🧮 Máy tính Hóa – Nha khoa</strong>
+      <button onclick="toggleCalc(false)" style="font-size:1.25rem;padding:0 6px;">&times;</button>
+    </div>
+    <input id="calcInp" class="input" style="width:100%;font-family:monospace;font-weight:700;" placeholder="VD: -log(2.5e-4) hoặc 14-2.87" onkeydown="if(event.key==='Enter')calcEval();" />
+    <div id="calcRes" style="min-height:24px;margin-top:6px;text-align:right;font-weight:900;color:var(--mint-text);font-family:monospace;font-size:1rem;"></div>
+    <div class="calc-grid">
+      <button class="calc-key chem" onclick="calcIns('8.314')">R=8.314</button>
+      <button class="calc-key chem" onclick="calcIns('0.08206')">R=.08206</button>
+      <button class="calc-key chem" onclick="calcIns('298')">298K</button>
+      <button class="calc-key chem" onclick="calcIns('0.693')">ln2</button>
+
+      <button class="calc-key chem" onclick="calcIns('ln(')">ln(</button>
+      <button class="calc-key chem" onclick="calcIns('log(')">log(</button>
+      <button class="calc-key chem" onclick="calcIns('10^(')">10^(</button>
+      <button class="calc-key chem" onclick="calcIns('e^(')">e^(</button>
+
+      <button class="calc-key chem" onclick="calcIns('√(')">√(</button>
+      <button class="calc-key chem" onclick="calcIns('14-')">14−</button>
+      <button class="calc-key chem" onclick="calcIns('1e-14')">1e-14</button>
+      <button class="calc-key chem" onclick="calcIns('^')">^</button>
+
+      <button class="calc-key" onclick="calcIns('7')">7</button>
+      <button class="calc-key" onclick="calcIns('8')">8</button>
+      <button class="calc-key" onclick="calcIns('9')">9</button>
+      <button class="calc-key" onclick="calcIns('/')">÷</button>
+
+      <button class="calc-key" onclick="calcIns('4')">4</button>
+      <button class="calc-key" onclick="calcIns('5')">5</button>
+      <button class="calc-key" onclick="calcIns('6')">6</button>
+      <button class="calc-key" onclick="calcIns('*')">×</button>
+
+      <button class="calc-key" onclick="calcIns('1')">1</button>
+      <button class="calc-key" onclick="calcIns('2')">2</button>
+      <button class="calc-key" onclick="calcIns('3')">3</button>
+      <button class="calc-key" onclick="calcIns('-')">−</button>
+
+      <button class="calc-key" onclick="calcIns('0')">0</button>
+      <button class="calc-key" onclick="calcIns('.')">.</button>
+      <button class="calc-key" onclick="calcIns('(')">(</button>
+      <button class="calc-key" onclick="calcIns(')')">)</button>
+
+      <button class="calc-key" onclick="calcClr()">AC</button>
+      <button class="calc-key" onclick="calcBack()">⌫</button>
+      <button class="calc-key" onclick="calcIns('+')">+</button>
+      <button class="calc-key eq" onclick="calcEval()">=</button>
+    </div>
+  </div>
+
+  <!-- MODAL -->
+  <div class="modal-backdrop" id="modalBackdrop" onclick="if(event.target===this)closeModal();">
+    <div class="modal-box" id="modalBox"></div>
+  </div>
+
+  <!-- TOASTS -->
+  <div class="toast-wrap" id="toastWrap"></div>
+
+  <script>
+    /* =========================================================================
+       1. HELPERS & SAFE ESCAPING
+       ========================================================================= */
+    function esc(s) {
+      return String(s == null ? '' : s)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function shuffleArr(arr) {
+      var a = arr.slice();
+      for (var i = a.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+      }
+      return a;
+    }
+
+    function toast(msg, type) {
+      var wrap = document.getElementById('toastWrap');
+      if (!wrap) return;
+      var el = document.createElement('div');
+      el.className = 'toast ' + (type || 'ok');
+      el.textContent = msg;
+      wrap.appendChild(el);
+      setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 2800);
+    }
+
+    function launchConfetti() {
+      var colors = ['#0D9488', '#14B8A6', '#4F46E5', '#EA580C', '#16A34A', '#F59E0B'];
+      for (var i = 0; i < 36; i++) {
+        var p = document.createElement('div');
+        p.className = 'confetti-piece';
+        p.style.left = (Math.random() * 100) + 'vw';
+        p.style.background = colors[i % colors.length];
+        p.style.animationDelay = (Math.random() * 0.6) + 's';
+        p.style.transform = 'rotate(' + Math.floor(Math.random() * 360) + 'deg)';
+        document.body.appendChild(p);
+        (function (node) {
+          setTimeout(function () { if (node.parentNode) node.parentNode.removeChild(node); }, 3100);
+        })(p);
+      }
+    }
+
+    /* =========================================================================
+       2. INLINE SVG MASCOT "MINTI" (SMILING TOOTH WITH LAB BADGE)
+       ========================================================================= */
+    function renderMinti(mood, size) {
+      var px = size === 'lg' ? 84 : size === 'sm' ? 48 : 64;
+      var eyes = '<circle cx="38" cy="40" r="4" fill="#0F172A"/><circle cx="62" cy="40" r="4" fill="#0F172A"/>';
+      var mouth = '<path d="M40 52 Q50 61 60 52" fill="none" stroke="#0F172A" stroke-width="3.5" stroke-linecap="round"/>';
+      var cheeks = '<circle cx="30" cy="47" r="4.5" fill="#FDA4AF" opacity="0.75"/><circle cx="70" cy="47" r="4.5" fill="#FDA4AF" opacity="0.75"/>';
+      var extra = '';
+      if (mood === 'celebrate') {
+        eyes = '<path d="M33 41 Q38 35 43 41" fill="none" stroke="#0F172A" stroke-width="3.2" stroke-linecap="round"/><path d="M57 41 Q62 35 67 41" fill="none" stroke="#0F172A" stroke-width="3.2" stroke-linecap="round"/>';
+        mouth = '<path d="M38 50 Q50 64 62 50 Z" fill="#0F172A"/>';
+        extra = '<text x="74" y="24" font-size="18">✨</text>';
+      } else if (mood === 'encourage') {
+        mouth = '<path d="M42 56 Q50 51 58 56" fill="none" stroke="#0F172A" stroke-width="3.2" stroke-linecap="round"/>';
+        extra = '<text x="74" y="24" font-size="16">💪</text>';
+      } else if (mood === 'focus') {
+        mouth = '<line x1="42" y1="54" x2="58" y2="54" stroke="#0F172A" stroke-width="3.2" stroke-linecap="round"/>';
+      }
+      return '<svg width="' + px + '" height="' + px + '" viewBox="0 0 100 100" aria-label="Minti Mascot" style="flex-shrink:0;">' +
+        '<defs><linearGradient id="mintiG" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#FFFFFF"/><stop offset="100%" stop-color="#CCFBF1"/></linearGradient></defs>' +
+        '<path d="M22 32 C22 14, 42 12, 50 20 C58 12, 78 14, 78 32 C78 52, 72 86, 62 86 C55 86, 54 68, 50 68 C46 68, 45 86, 38 86 C28 86, 22 52, 22 32 Z" fill="url(#mintiG)" stroke="#0D9488" stroke-width="3.5"/>' +
+        '<rect x="57" y="61" width="16" height="12" rx="3" fill="#4F46E5"/><text x="65" y="70" text-anchor="middle" font-size="8" font-weight="bold" fill="#FFF">Rx</text>' +
+        cheeks + eyes + mouth + extra +
+        '</svg>';
+    }
+
+    /* =========================================================================
+       3. COMPLETE CHAPTERS_DATA (100% CHƯƠNG 2 [50 CÂU] + CHƯƠNG 3 [50 CÂU])
+       ========================================================================= */
+    var CHAPTERS_DATA = [
+      {
+        id: 'ch2',
+        code: 'Chương 2',
+        shortTitle: 'Chương 2 (50 câu)',
+        title: 'Nhiệt động – Cân bằng – Động hóa học & Ứng dụng Nha khoa',
+        description: '50 câu trắc nghiệm chuẩn Phiếu bài tập số 2 kèm giải thích 4 chiều và liên kết 5 hệ vật liệu Nha khoa.',
+        commonData: 'R = 8,314 J·mol⁻¹·K⁻¹ (tính ΔG°, Ea) | R = 0,08206 L·atm·mol⁻¹·K⁻¹ (tính Kp ↔ Kc) | T = 298 K | ln 2 ≈ 0,693.',
+        sections: [
+          {
+            id: 'c2s1', name: 'I. Nhiệt động hóa học', range: 'Câu 1–15', estMin: 15,
+            bullets: [
+              'Hệ kín: không trao đổi chất, có thể trao đổi năng lượng qua thành bình.',
+              'Quá trình tỏa nhiệt có ΔH < 0; ở áp suất không đổi và chỉ có công giãn nở: qₚ = ΔH.',
+              'Định luật Hess: cộng/trừ phản ứng để tìm ΔH°; tính từ ΔH°s = ΣΔH°s(SP) − ΣΔH°s(CĐ).',
+              'Entropy S phản ánh mức độ phân tán năng lượng và số trạng thái vi mô (sinh thêm khí ➔ ΔS > 0).',
+              'Tự diễn biến ở T, p không đổi khi ΔG < 0; ΔG = ΔH − TΔS; ΔG° = −RT lnK (ΔG° = 0 ➔ K = 1).'
+            ],
+            formulas: ['qₚ = ΔH', 'ΔG = ΔH − TΔS', 'T_gh = ΔH°/ΔS°', 'ΔG° = −RT lnK'],
+            dentalLink: 'Đông kết thạch cao nha khoa tỏa nhiệt (ΔH < 0) nên khối thạch cao ấm lên; trộn xi măng kẽm phosphate trên bản kính mát giúp tản nhiệt.'
+          },
+          {
+            id: 'c2s2', name: 'II. Cân bằng hóa học', range: 'Câu 16–27', estMin: 12,
+            bullets: [
+              'Cân bằng động: phản ứng thuận và nghịch vẫn xảy ra với tốc độ bằng nhau (v_thuận = v_nghịch).',
+              'Kc = [C]ᶜ[D]ᵈ / ([A]ᵃ[B]ᵇ); chất rắn tinh khiết có hoạt độ = 1 nên bỏ khỏi biểu thức K.',
+              'Kp = Kc(RT)^Δn với Δn = Σn(khí SP) − Σn(khí CĐ); đảo chiều phản ứng ➔ K_đảo = 1/K.',
+              'So sánh Q và K: nếu Q < K ➔ phản ứng dịch chuyển theo chiều thuận.',
+              'Le Châtelier: tăng áp suất dịch về phía ít mol khí hơn; tăng T với phản ứng tỏa nhiệt làm K giảm và dịch sang trái; xúc tác không đổi K.'
+            ],
+            formulas: ['Kp = Kc(RT)^Δn', 'K_đảo = 1/K', 'Q < K ➔ chiều thuận'],
+            dentalLink: 'Đề Nha khoa hay dùng "làm tăng K cân bằng" làm đáp án nhiễu (VD: trộn xi măng ZnO, chiếu đèn composite, tăng nhiệt độ tẩy trắng).'
+          },
+          {
+            id: 'c2s3', name: 'III. Động hóa học', range: 'Câu 28–39', estMin: 12,
+            bullets: [
+              'Vận tốc trung bình xác định từ biến thiên nồng độ theo thời gian, chia cho hệ số tỉ lượng (2A ➔ B: v = −½ d[A]/dt = d[B]/dt).',
+              'Bậc tổng = tổng số mũ nồng độ; phản ứng bậc nhất có k đơn vị thời gian⁻¹ và t₁/₂ = ln2/k = 0,693/k.',
+              'Quy tắc Van\'t Hoff: v₂/v₁ = t₁/t₂ = γ^((T₂−T₁)/10) (thời gian tỉ lệ nghịch với vận tốc).',
+              'Tăng nhiệt độ làm tăng tỷ lệ phân tử có năng lượng vượt Ea; xúc tác tạo cơ chế có Ea thấp hơn (không đổi ΔG°, K).'
+            ],
+            formulas: ['t₁/₂ = 0,693/k', 'v₂/v₁ = γ^(ΔT/10)', 'Ea = R·ln(k₂/k₁)/(1/T₁ − 1/T₂)'],
+            dentalLink: 'Kiểm soát tốc độ phản ứng là chìa khóa lâm sàng: chia nhỏ bột xi măng ZnO, kiểm soát nhiệt độ tẩy trắng peroxide, chiếu đủ sáng cho composite.'
+          },
+          {
+            id: 'c2s4', name: 'IV. Ứng dụng trong Nha khoa', range: 'Câu 40–50', estMin: 11,
+            bullets: [
+              'Thạch cao: CaSO₄·0,5H₂O + 1,5H₂O ➔ CaSO₄·2H₂O (tỏa nhiệt); dư nước ➔ kéo dài đông kết, tăng lỗ rỗng, giảm độ bền.',
+              'Xi măng kẽm phosphate: acid–base (ZnO + H₃PO₄); trộn bản kính mát + chia bột nhỏ để tản nhiệt và kiểm soát tốc độ.',
+              'Glass ionomer (GIC): acid–base (polyacid + thủy tinh fluoroaluminosilicate); Ca²⁺ trước, Al³⁺ sau tạo liên kết chéo carboxylate.',
+              'Composite quang trùng hợp: thiếu sáng hoặc lớp quá dày (hấp thụ & tán xạ ánh sáng) ➔ giảm gốc tự do, chuyển hóa monomer thấp ở đáy, giảm cơ tính.',
+              'Tẩy trắng peroxide: H₂O₂/carbamide peroxide giải phóng loài oxy hóa phá hệ liên hợp chromophore; tăng T làm nhanh nhưng tăng phân hủy peroxide & kích thích mô/tủy.'
+            ],
+            formulas: ['CaSO₄·0,5H₂O + 1,5H₂O ➔ CaSO₄·2H₂O'],
+            dentalLink: 'Tổng hợp trọn vẹn 5 hệ vật liệu & quy trình Nha khoa trong Phiếu bài tập số 2.'
+          }
+        ],
+        questions: [
+          { id:1, sec:'c2s1', lvl:'nb', q:'Hệ nào sau đây là hệ kín?', o:['Nước đang sôi trong cốc không đậy nắp','Khí trong bình kín có thể truyền nhiệt qua thành bình','Cơ thể người','Bình cách nhiệt kín tuyệt đối'], a:1, e:'Hệ kín không trao đổi chất nhưng có thể trao đổi năng lượng (nhiệt) với môi trường.', w:['A sai: cốc không đậy nắp trao đổi cả chất (hơi nước) và nhiệt ➔ hệ mở.','C sai: cơ thể người trao đổi cả chất và năng lượng ➔ hệ mở.','D sai: bình cách nhiệt kín tuyệt đối không trao đổi cả chất lẫn nhiệt ➔ hệ cô lập.'], t:'Hệ kín = khóa CHẤT, mở NHIỆT.' },
+          { id:2, sec:'c2s1', lvl:'nb', q:'Theo quy ước nhiệt động hóa học, quá trình tỏa nhiệt có', o:['ΔH > 0','ΔH = 0','ΔH < 0','ΔH luôn bằng ΔG'], a:2, e:'Quá trình tỏa nhiệt giải phóng nhiệt ra môi trường nên enthalpy của hệ giảm (ΔH < 0).', w:['A sai: ΔH > 0 là quá trình thu nhiệt.','B sai: ΔH = 0 là không trao đổi nhiệt ở p không đổi.','D sai: ΔG = ΔH − TΔS nên ΔH không luôn bằng ΔG.'], t:'Liên hệ Nha khoa: đông kết thạch cao tỏa nhiệt (ΔH < 0) nên khối thạch cao ấm lên.' },
+          { id:3, sec:'c2s1', lvl:'nb', q:'Ở áp suất không đổi và chỉ có công giãn nở, nhiệt phản ứng bằng', o:['ΔU','ΔH','ΔS','ΔG'], a:1, e:'Trong điều kiện áp suất không đổi và chỉ có công giãn nở, qₚ = ΔH.', w:['A sai: ΔU bằng nhiệt phản ứng ở thể tích không đổi (qᵥ).','C sai: ΔS là biến thiên entropy.','D sai: ΔG là biến thiên năng lượng tự do Gibbs.'], t:'Nhớ nhanh: đẳng áp p = const ➔ qₚ = ΔH.' },
+          { id:4, sec:'c2s1', lvl:'vd', q:'Cho phản ứng 2H₂(k) + O₂(k) → 2H₂O(l), ΔH° = -571,6 kJ. Khi tạo thành 0,50 mol H₂O(l), nhiệt trao đổi là', o:['tỏa ra 142,9 kJ','thu vào 142,9 kJ','tỏa ra 285,8 kJ','thu vào 571,6 kJ'], a:0, e:'Theo phương trình, tạo 2 mol H₂O tỏa 571,6 kJ ⇒ 1 mol H₂O tỏa 285,8 kJ ⇒ 0,50 mol H₂O tỏa 0,50 × 285,8 = 142,9 kJ.', w:['B sai: ΔH° < 0 là tỏa nhiệt, không phải thu vào.','C sai: 285,8 kJ là nhiệt tỏa ra của 1,0 mol H₂O (quên nhân 0,50).','D sai: 571,6 kJ là của 2 mol và sai chiều thu/tỏa.'], t:'Bẫy hệ số: luôn chia ΔH° cho hệ số cân bằng (2) trước!' },
+          { id:5, sec:'c2s1', lvl:'vd', q:'Cho C(graphite) + O₂(k) → CO₂(k), ΔH° = -393,5 kJ/mol và CO(k) + 1/2O₂(k) → CO₂(k), ΔH° = -283,0 kJ/mol. Theo định luật Hess, ΔH° của C + 1/2O₂ → CO là', o:['-110,5 kJ/mol','+110,5 kJ/mol','-676,5 kJ/mol','+676,5 kJ/mol'], a:0, e:'Lấy phản ứng (1) trừ phản ứng (2): ΔH° = -393,5 - (-283,0) = -110,5 kJ/mol.', w:['B sai: ngược dấu (lấy (2) trừ (1)).','C sai: cộng hai giá trị thay vì trừ.','D sai: cộng hai giá trị và đổi dấu.'], t:'Cẩn thận dấu trừ số âm: -393,5 - (-283,0) = -393,5 + 283,0.' },
+          { id:6, sec:'c2s1', lvl:'vd', q:'Dùng ΔH°s [CO₂(k)] = -393,5; ΔH°s [H₂O(l)] = -285,8; ΔH°s [CH₄(k)] = -74,8 kJ/mol. ΔH° của CH₄ + 2O₂ → CO₂ + 2H₂O(l) là', o:['-604,5 kJ/mol','-890,3 kJ/mol','+890,3 kJ/mol','-965,1 kJ/mol'], a:1, e:'ΔH° = [ΔH°s(CO₂) + 2·ΔH°s(H₂O)] - [ΔH°s(CH₄) + 0] = [-393,5 + 2(-285,8)] - (-74,8) = -965,1 + 74,8 = -890,3 kJ/mol.', w:['A sai: quên nhân hệ số 2 cho H₂O(l).','C sai: lấy chất đầu trừ sản phẩm (ngược dấu).','D sai: quên trừ ΔH°s(CH₄) = -74,8.'], t:'ΔH° = Sản phẩm − Chất đầu; nhớ ΔH°s(O₂) = 0.' },
+          { id:7, sec:'c2s1', lvl:'nb', q:'Đại lượng entropy S phản ánh gần đúng', o:['mức độ phân tán năng lượng và số trạng thái vi mô của hệ','chỉ lượng nhiệt hệ hấp thụ','tốc độ phản ứng','năng lượng hoạt hóa'], a:0, e:'Entropy liên hệ với mức độ phân tán năng lượng và số cách sắp xếp vi mô có thể có của hệ.', w:['B sai: lượng nhiệt hấp thụ liên quan enthalpy/nhiệt q.','C sai: tốc độ thuộc động hóa học.','D sai: Ea là rào năng lượng hoạt hóa.'], t:'Từ khóa Entropy S = phân tán năng lượng + trạng thái vi mô.' },
+          { id:8, sec:'c2s1', lvl:'hieu', q:'Quá trình nào thường có ΔS > 0?', o:['H₂O(k) → H₂O(l)','N₂(k) + 3H₂(k) → 2NH₃(k)','CaCO₃(r) → CaO(r) + CO₂(k)','Đông đặc nước'], a:2, e:'Sự tạo thành thêm pha khí CO₂ từ chất rắn làm tăng mạnh mức độ phân tán và entropy (ΔS > 0).', w:['A sai: khí ngưng tụ thành lỏng làm giảm độ hỗn loạn (ΔS < 0).','B sai: số mol khí giảm từ 4 xuống 2 (ΔS < 0).','D sai: lỏng hóa rắn làm giảm độ hỗn loạn (ΔS < 0).'], t:'Sinh thêm pha khí (Δn khí > 0) ➔ ΔS > 0.' },
+          { id:9, sec:'c2s1', lvl:'nb', q:'Ở nhiệt độ và áp suất không đổi, một quá trình tự diễn biến theo chiều thuận khi', o:['ΔG < 0','ΔG > 0','ΔH = 0','ΔS < 0 trong mọi trường hợp'], a:0, e:'Tiêu chuẩn tự diễn biến ở T, p không đổi là ΔG < 0.', w:['B sai: ΔG > 0 phản ứng không tự diễn biến theo chiều thuận.','C sai: ΔH = 0 không đủ kết luận tính tự diễn biến.','D sai: ΔS < 0 không phải điều kiện tự diễn biến.'], t:'Nhớ cứng: Tự diễn biến (T, p const) ⇔ ΔG < 0.' },
+          { id:10, sec:'c2s1', lvl:'vd', q:'Một phản ứng có ΔH = -40 kJ/mol và ΔS = -100 J·mol⁻¹·K⁻¹. Ở 298 K, ΔG gần nhất là', o:['-69,8 kJ/mol','-10,2 kJ/mol','+10,2 kJ/mol','+69,8 kJ/mol'], a:1, e:'Đổi ΔS = -0,100 kJ·mol⁻¹·K⁻¹. ΔG = ΔH − TΔS = -40 − 298×(-0,100) = -40 + 29,8 = -10,2 kJ/mol.', w:['A sai: bấm nhầm dấu thành -40 - 29,8 = -69,8.','C sai: đảo dấu kết quả.','D sai: sai cả dấu ΔH và TΔS.'], t:'Bẫy đơn vị: luôn chia ΔS cho 1000 để đồng bộ kJ!' },
+          { id:11, sec:'c2s1', lvl:'hieu', q:'Với phản ứng có ΔH > 0 và ΔS > 0, phản ứng có xu hướng tự diễn biến', o:['ở mọi nhiệt độ','chỉ ở nhiệt độ đủ cao','chỉ ở nhiệt độ đủ thấp','không ở nhiệt độ nào'], a:1, e:'Vì ΔG = ΔH − TΔS; khi ΔH > 0 và ΔS > 0, nhiệt độ đủ cao làm số hạng −TΔS đủ âm để kéo ΔG < 0.', w:['A sai: mọi nhiệt độ ứng với ΔH < 0, ΔS > 0.','C sai: nhiệt độ thấp ứng với ΔH < 0, ΔS < 0.','D sai: không ở T nào ứng với ΔH > 0, ΔS < 0.'], t:'Cùng dương (+, +) ➔ cần T cao; cùng âm (−, −) ➔ cần T thấp.' },
+          { id:12, sec:'c2s1', lvl:'hieu', q:'Nếu ΔG° = 0 tại một nhiệt độ xác định thì', o:['K = 0','K = 1','K → ∞','phản ứng dừng hoàn toàn'], a:1, e:'Từ ΔG° = −RT lnK, khi ΔG° = 0 ⇒ lnK = 0 ⇒ K = e⁰ = 1.', w:['A sai: ln(0) không xác định (→ −∞).','C sai: K → ∞ khi ΔG° → −∞.','D sai: cân bằng là động, phản ứng không dừng.'], t:'Bẫy kinh điển: ΔG° = 0 ➔ K = 1 (KHÔNG phải K = 0).' },
+          { id:13, sec:'c2s1', lvl:'vd', q:'Ở 298 K, phản ứng có K = 10. Lấy R = 8,314 J·mol⁻¹·K⁻¹. ΔG° gần nhất là', o:['-5,71 kJ/mol','+5,71 kJ/mol','-2,48 kJ/mol','+24,8 kJ/mol'], a:0, e:'ΔG° = −RT lnK = −8,314 × 298 × ln(10) ≈ −5708 J/mol ≈ −5,71 kJ/mol.', w:['B sai: quên dấu trừ trong công thức −RT lnK.','C sai: quên nhân ln(10) ≈ 2,303.','D sai: sai dấu và quên chia 1000/nhân ln(10).'], t:'K > 1 ➔ lnK > 0 ➔ ΔG° luôn âm (< 0).' },
+          { id:14, sec:'c2s1', lvl:'hieu', q:'[Câu 14 — Bản gốc trống đề, phục hồi chuẩn theo Phần B] Nhận định đúng khi phân biệt ΔG và ΔG° là', o:['ΔG và ΔG° luôn bằng nhau ở mọi thành phần','ΔG° phụ thuộc vào thương số phản ứng Q','ΔG phụ thuộc thành phần tức thời thông qua Q; ΔG° ứng với trạng thái chuẩn','ΔG chỉ xác định khi hệ đã cân bằng'], a:2, e:'Theo giải thích Phần B đề gốc: ΔG phụ thuộc thành phần tức thời của hệ thông qua Q; còn ΔG° ứng với trạng thái chuẩn.', w:['A sai: ΔG = ΔG° chỉ khi Q = 1.','B sai: ΔG° chỉ phụ thuộc nhiệt độ, không phụ thuộc Q.','D sai: ΔG xác định ở mọi thời điểm (tại cân bằng ΔG = 0).'], t:'ΔG = biến đổi theo Q; ΔG° = cố định ở trạng thái chuẩn.' },
+          { id:15, sec:'c2s1', lvl:'vd', q:'Một phản ứng có ΔH° = +25 kJ/mol và ΔS° = +100 J·mol⁻¹·K⁻¹. Nhiệt độ giới hạn gần đúng để ΔG° = 0 là', o:['25 K','100 K','250 K','2500 K'], a:2, e:'Đổi ΔH° = 25.000 J/mol. Khi ΔG° = 0 ⇒ T = ΔH°/ΔS° = 25.000 / 100 = 250 K.', w:['A sai: quên đổi kJ sang J (lấy 25/100).','B sai: nhầm giá trị ΔS°.','D sai: dư một số 0 khi đổi đơn vị.'], t:'Bẫy đơn vị: kJ × 1000 = J rồi mới chia cho ΔS°!' },
+          { id:16, sec:'c2s2', lvl:'nb', q:'Tại trạng thái cân bằng động', o:['phản ứng thuận và nghịch đều dừng','nồng độ mọi chất bằng nhau','tốc độ thuận bằng tốc độ nghịch','hằng số cân bằng bằng 0'], a:2, e:'Cân bằng là động: hai phản ứng thuận và nghịch vẫn tiếp tục xảy ra nhưng với tốc độ bằng nhau.', w:['A sai: phản ứng không dừng.','B sai: nồng độ các chất không đổi theo thời gian, không nhất thiết bằng nhau.','D sai: K là hằng số dương khác 0.'], t:'Cân bằng động = v_thuận = v_nghịch (không dừng).' },
+          { id:17, sec:'c2s2', lvl:'nb', q:'Với aA + bB ⇌ cC + dD, biểu thức Kc đúng là', o:['[A]ᵃ[B]ᵇ/[C]ᶜ[D]ᵈ','[C]ᶜ[D]ᵈ/[A]ᵃ[B]ᵇ','([C]+[D])/([A]+[B])','c[C]+d[D]-a[A]-b[B]'], a:1, e:'Hoạt độ/nồng độ cân bằng của sản phẩm nằm ở tử, chất phản ứng nằm ở mẫu, số mũ là hệ số cân bằng.', w:['A sai: đảo ngược tử và mẫu.','C sai: dùng phép cộng thay vì phép nhân và lũy thừa.','D sai: sai hoàn toàn dạng biểu thức.'], t:'Sản phẩm trên TỬ, Chất đầu dưới MẪU.' },
+          { id:18, sec:'c2s2', lvl:'hieu', q:'Với N₂(k) + 3H₂(k) ⇌ 2NH₃(k), quan hệ giữa Kp và Kc là', o:['Kp = Kc(RT)²','Kp = Kc(RT)⁻²','Kp = KcRT','Kp = Kc'], a:1, e:'Δn(khí) = 2 − (1 + 3) = −2 ⇒ Kp = Kc(RT)^Δn = Kc(RT)⁻².', w:['A sai: tính ngược Δn = 4 − 2 = +2.','C sai: sai Δn = 1.','D sai: chỉ đúng khi Δn = 0.'], t:'Δn = mol khí SP − mol khí CĐ = 2 − 4 = −2.' },
+          { id:19, sec:'c2s2', lvl:'hieu', q:'Ở 500 K, phản ứng H₂(k) + I₂(k) ⇌ 2HI(k) có Kc = 50. Giá trị Kp là', o:['50','50RT','50/(RT)','50(RT)²'], a:0, e:'Δn(khí) = 2 − (1 + 1) = 0 ⇒ Kp = Kc(RT)⁰ = Kc = 50.', w:['B sai: ứng với Δn = +1.','C sai: ứng với Δn = −1.','D sai: ứng với Δn = +2.'], t:'Số mol khí hai vế bằng nhau (Δn = 0) ➔ Kp = Kc.' },
+          { id:20, sec:'c2s2', lvl:'vd', q:'Với phản ứng N₂O₄(k) ⇌ 2NO₂(k), tại 298 K cho Kc = 0,20. Lấy R = 0,08206 L·atm·mol⁻¹·K⁻¹. Kp gần nhất là', o:['0,0082','0,20','4,89','24,45'], a:2, e:'Δn = 2 − 1 = 1 ⇒ Kp = Kc·R·T = 0,20 × 0,08206 × 298 ≈ 4,89.', w:['A sai: chia cho RT thay vì nhân.','B sai: nhầm Δn = 0.','D sai: quên nhân Kc = 0,20 (chỉ tính RT = 24,45).'], t:'Tính Kp ↔ Kc dùng R = 0,08206 (KHÔNG dùng 8,314).' },
+          { id:21, sec:'c2s2', lvl:'vd', q:'Với H₂ + I₂ ⇌ 2HI, tại một thời điểm [H₂] = 0,20 M; [I₂] = 0,20 M; [HI] = 0,40 M. Nếu Kc = 10 thì phản ứng sẽ', o:['dịch theo chiều thuận','dịch theo chiều nghịch','đang cân bằng','không thể kết luận'], a:0, e:'Qc = [HI]²/([H₂][I₂]) = 0,40²/(0,20 × 0,20) = 4 < Kc = 10 ⇒ hệ dịch theo chiều thuận.', w:['B sai: dịch nghịch khi Qc > Kc.','C sai: cân bằng khi Qc = Kc.','D sai: đủ dữ kiện để tính Qc và so sánh với Kc.'], t:'Q < K ➔ tiến tới K ➔ chiều thuận (sang phải).' },
+          { id:22, sec:'c2s2', lvl:'hieu', q:'Xét N₂(k) + 3H₂(k) ⇌ 2NH₃(k). Khi tăng áp suất bằng cách giảm thể tích ở nhiệt độ không đổi, cân bằng dịch chuyển', o:['sang trái','sang phải','không đổi','theo chiều thu nhiệt'], a:1, e:'Tăng áp suất làm cân bằng dịch về phía có số mol khí ít hơn (4 mol ➔ 2 mol), tức sang phải tạo NH₃.', w:['A sai: sang trái làm tăng số mol khí.','C sai: chỉ không đổi khi Δn khí = 0.','D sai: chiều thu nhiệt liên quan tăng nhiệt độ, không phải áp suất.'], t:'↑ Áp suất ➔ về phía ÍT mol khí hơn.' },
+          { id:23, sec:'c2s2', lvl:'hieu', q:'Với cân bằng tỏa nhiệt 2SO₂(k) + O₂(k) ⇌ 2SO₃(k), khi tăng nhiệt độ thì', o:['K tăng và cân bằng sang phải','K giảm và cân bằng sang trái','K không đổi','chỉ tốc độ nghịch giảm'], a:1, e:'Với phản ứng tỏa nhiệt, nhiệt xem như sản phẩm; tăng T ưu tiên chiều thu nhiệt (sang trái) và làm K thuận giảm.', w:['A sai: đúng với phản ứng thu nhiệt, ngược với tỏa nhiệt.','C sai: K luôn phụ thuộc nhiệt độ.','D sai: tăng T làm tăng tốc độ cả hai chiều (nghịch tăng mạnh hơn).'], t:'Phản ứng tỏa nhiệt: ↑ T ➔ K ↓ và dịch sang trái.' },
+          { id:24, sec:'c2s2', lvl:'hieu', q:'Chất xúc tác tác động lên một hệ đang tiến tới cân bằng bằng cách', o:['làm tăng K','làm giảm K','làm cân bằng thiết lập nhanh hơn nhưng không đổi vị trí cân bằng','chỉ tăng tốc độ phản ứng thuận'], a:2, e:'Xúc tác hạ rào năng lượng Ea của cả hai chiều như nhau, giúp nhanh đạt cân bằng nhưng không đổi ΔG° hay K.', w:['A sai: xúc tác không đổi K.','B sai: xúc tác không đổi K.','D sai: xúc tác tăng tốc độ cả chiều thuận và nghịch như nhau.'], t:'Xúc tác = nhanh đạt cân bằng, KHÔNG đổi K.' },
+          { id:25, sec:'c2s2', lvl:'hieu', q:'Trong cân bằng CaCO₃(r) ⇌ CaO(r) + CO₂(k), biểu thức Kp là', o:['pCO₂','1/pCO₂','pCaO·pCO₂/pCaCO₃','[CO₂]²'], a:0, e:'Hoạt độ của các chất rắn tinh khiết CaCO₃(r) và CaO(r) bằng 1 nên bỏ khỏi biểu thức; Kp chỉ còn pCO₂.', w:['B sai: đảo ngược biểu thức.','C sai: đưa cả chất rắn vào biểu thức K là sai.','D sai: hệ số CO₂ là 1 và đây là Kp theo áp suất.'], t:'Cân bằng dị thể: GẠCH BỎ chất rắn tinh khiết!' },
+          { id:26, sec:'c2s2', lvl:'hieu', q:'Nếu đảo chiều một phản ứng có hằng số K = 25 thì hằng số của phản ứng đảo là', o:['-25','1/25','5','625'], a:1, e:'Đảo chiều phản ứng làm nghịch đảo hằng số cân bằng: K_đảo = 1/K = 1/25.', w:['A sai: đổi dấu là quy tắc của ΔH, không phải K.','C sai: căn bậc hai ứng với nhân hệ số 1/2.','D sai: bình phương ứng với nhân đôi phương trình.'], t:'Đảo chiều: ΔH đổi dấu (−), còn K nghịch đảo (1/K).' },
+          { id:27, sec:'c2s2', lvl:'vd', q:'Một phản ứng A(k) ⇌ 2B(k) có Kp = 4,0. Ban đầu chỉ có A với pA = 1,0 atm. Nếu tại một thời điểm pA = 0,50 atm và pB = 1,00 atm thì', o:['Qp = 0,5 và dịch thuận','Qp = 2,0 và dịch thuận','Qp = 2,0 và dịch nghịch','Qp = 4,0 và cân bằng'], a:1, e:'Qp = pB²/pA = 1,00² / 0,50 = 2,0 < Kp = 4,0 ⇒ hệ tiếp tục dịch theo chiều thuận.', w:['A sai: tính ngược pA/pB².','C sai: Qp < Kp phải dịch thuận, không phải nghịch.','D sai: tính sai Qp.'], t:'Tính Qp = 1²/0,5 = 2 < 4 ➔ dịch thuận.' },
+          { id:28, sec:'c2s3', lvl:'nb', q:'Vận tốc trung bình của phản ứng được xác định từ', o:['độ biến thiên nồng độ trong một khoảng thời gian','enthalpy phản ứng','hằng số cân bằng','entropy hoạt hóa duy nhất'], a:0, e:'Vận tốc trung bình là độ biến thiên nồng độ chia cho khoảng thời gian, có xét hệ số tỉ lượng.', w:['B sai: enthalpy thuộc nhiệt động học.','C sai: K thuộc cân bằng hóa học.','D sai: không phải định nghĩa vận tốc trung bình.'], t:'Động học = biến thiên nồng độ / thời gian.' },
+          { id:29, sec:'c2s3', lvl:'hieu', q:'Với phản ứng 2A → B, quan hệ đúng là', o:['v = -d[A]/dt = d[B]/dt','v = -(1/2)d[A]/dt = d[B]/dt','v = -2d[A]/dt = d[B]/dt','v = d[A]/dt = -d[B]/dt'], a:1, e:'Chia tốc độ biến thiên nồng độ cho hệ số tỉ lượng tương ứng (chất đầu dấu âm, sản phẩm dấu dương).', w:['A sai: thiếu hệ số 1/2 cho A.','C sai: nhân 2 thay vì chia 2 (bẫy hay gặp).','D sai: ngược dấu chất đầu và sản phẩm.'], t:'Luôn CHIA cho hệ số cân bằng!' },
+          { id:30, sec:'c2s3', lvl:'vd', q:'Nồng độ A giảm từ 0,80 M xuống 0,50 M trong 60 s. Tốc độ tiêu thụ trung bình của A là', o:['0,0050 M·s⁻¹','0,018 M·s⁻¹','0,30 M·s⁻¹','5,0 M·s⁻¹'], a:0, e:'v_A = −Δ[A]/Δt = (0,80 − 0,50)/60 = 0,30/60 = 0,0050 M·s⁻¹.', w:['B sai: tính sai phép chia.','C sai: quên chia cho 60 s.','D sai: nhầm đơn vị/dấu phẩy.'], t:'(0,80 − 0,50)/60 = 0,0050 M·s⁻¹.' },
+          { id:31, sec:'c2s3', lvl:'nb', q:'Nếu phương trình tốc độ là v = k[A]²[B], bậc tổng cộng của phản ứng là', o:['1','2','3','không xác định'], a:2, e:'Bậc tổng cộng bằng tổng các số mũ nồng độ trong phương trình tốc độ: 2 + 1 = 3.', w:['A sai: chỉ là bậc riêng của B.','B sai: chỉ là bậc riêng của A.','D sai: đã cho rõ phương trình tốc độ nên xác định được.'], t:'Bậc tổng = tổng số mũ = 2 + 1 = 3.' },
+          { id:32, sec:'c2s3', lvl:'vd', q:'Với v = k[A]², khi tăng [A] lên 3 lần ở nhiệt độ không đổi, vận tốc tăng', o:['3 lần','6 lần','9 lần','27 lần'], a:2, e:'v tỉ lệ với bình phương nồng độ A nên khi [A] tăng 3 lần thì v tăng 3² = 9 lần.', w:['A sai: đúng với phản ứng bậc 1.','B sai: nhầm thành 3 × 2 = 6.','D sai: đúng với phản ứng bậc 3 (3³).'], t:'Bậc 2 ➔ tăng 3 lần thì v tăng 3² = 9 lần.' },
+          { id:33, sec:'c2s3', lvl:'nb', q:'Đơn vị của hằng số tốc độ k đối với phản ứng bậc nhất là', o:['s⁻¹','M·s⁻¹','M⁻¹·s⁻¹','M⁻²·s⁻¹'], a:0, e:'Từ v = k[A] (M·s⁻¹ = k·M), suy ra k có đơn vị thời gian⁻¹ (s⁻¹).', w:['B sai: đơn vị k của phản ứng bậc 0.','C sai: đơn vị k của phản ứng bậc 2.','D sai: đơn vị k của phản ứng bậc 3.'], t:'Bậc nhất ➔ k có đơn vị thời gian⁻¹ (s⁻¹ hoặc min⁻¹).' },
+          { id:34, sec:'c2s3', lvl:'vd', q:'Một phản ứng bậc nhất có k = 0,0693 min⁻¹. Thời gian bán hủy là', o:['5,0 phút','10,0 phút','14,4 phút','20,0 phút'], a:1, e:'t₁/₂ = ln(2)/k = 0,693 / 0,0693 = 10,0 phút.', w:['A sai: chia sai hệ số 2.','C sai: lấy 1/0,0693 (quên nhân ln2).','D sai: nhân đôi kết quả.'], t:'Bậc nhất: t₁/₂ = 0,693 / k.' },
+          { id:35, sec:'c2s3', lvl:'vd', q:'Theo quy tắc Van\'t Hoff, hệ số nhiệt độ γ = 2. Khi tăng nhiệt độ từ 20°C lên 50°C, vận tốc phản ứng tăng', o:['2 lần','4 lần','6 lần','8 lần'], a:3, e:'ΔT = 50 − 20 = 30°C (3 khoảng 10°C) ⇒ v₂/v₁ = γ³ = 2³ = 8 lần.', w:['A sai: chỉ ứng với 1 khoảng 10°C.','B sai: chỉ ứng với 2 khoảng 10°C.','C sai: bẫy kinh điển — nhân 2 × 3 = 6 thay vì lũy thừa 2³!'], t:'Lũy thừa γ^(ΔT/10), TUYỆT ĐỐI không nhân!' },
+          { id:36, sec:'c2s3', lvl:'vd', q:'Một phản ứng hoàn thành trong 80 phút ở 30°C. Nếu γ = 2 và các điều kiện khác không đổi, thời gian gần đúng ở 50°C là', o:['20 phút','40 phút','160 phút','320 phút'], a:0, e:'Từ 30°C lên 50°C (2 khoảng 10°C) ⇒ vận tốc tăng 2² = 4 lần ⇒ thời gian giảm 4 lần: 80 / 4 = 20 phút.', w:['B sai: chỉ chia 2 thay vì chia 4.','C sai: nhân 2 (ngược chiều).','D sai: nhân 4 thay vì chia 4.'], t:'Nhiệt độ tăng ➔ phản ứng nhanh hơn ➔ thời gian GIẢM.' },
+          { id:37, sec:'c2s3', lvl:'vd', q:'Hằng số tốc độ của phản ứng là 1,0×10⁻³ s⁻¹ ở 300 K và 4,0×10⁻³ s⁻¹ ở 330 K. Lấy R = 8,314 J·mol⁻¹·K⁻¹. Năng lượng hoạt hóa gần nhất là', o:['12,7 kJ/mol','38,0 kJ/mol','76,1 kJ/mol','126,8 kJ/mol'], a:1, e:'Ea = R·ln(k₂/k₁)/(1/T₁ − 1/T₂) = 8,314 × ln(4) / (1/300 − 1/330) ≈ 38.036 J/mol ≈ 38,0 kJ/mol.', w:['A sai: dùng log₁₀ thay vì ln hoặc tính sai mẫu.','C sai: nhân đôi kết quả.','D sai: sai bước đổi đơn vị/mẫu số.'], t:'Dùng R = 8,314 và chia 1000 để ra kJ/mol.' },
+          { id:38, sec:'c2s3', lvl:'hieu', q:'Chất xúc tác làm tăng tốc độ phản ứng chủ yếu vì', o:['làm ΔG° âm hơn','tạo cơ chế phản ứng có năng lượng hoạt hóa thấp hơn','làm tăng hằng số cân bằng','làm phản ứng tỏa nhiệt hơn'], a:1, e:'Xúc tác cung cấp đường/cơ chế phản ứng khác có năng lượng hoạt hóa Ea thấp hơn nhưng không đổi trạng thái đầu-cuối.', w:['A sai: xúc tác không đổi ΔG°.','C sai: xúc tác không đổi K.','D sai: xúc tác không đổi ΔH.'], t:'Xúc tác chỉ hạ rào Ea!' },
+          { id:39, sec:'c2s3', lvl:'hieu', q:'Khi tăng nhiệt độ, hằng số tốc độ thường tăng vì', o:['mọi va chạm đều tạo sản phẩm','tỷ lệ phân tử có năng lượng vượt Ea tăng','Ea của phản ứng luôn tăng','K luôn tăng'], a:1, e:'Tăng nhiệt độ làm phân bố năng lượng dịch chuyển, nhiều phân tử đạt hoặc vượt rào hoạt hóa Ea hơn.', w:['A sai: chỉ va chạm hiệu quả (đủ năng lượng và đúng hướng) mới tạo sản phẩm.','C sai: Ea không tăng khi tăng T.','D sai: với phản ứng tỏa nhiệt, tăng T làm K giảm.'], t:'↑ T ➔ nhiều phân tử vượt rào Ea ➔ k ↑.' },
+          { id:40, sec:'c2s4', lvl:'nb', q:'Trong quá trình đông kết thạch cao nha khoa, phản ứng tổng quát chủ yếu là', o:['CaSO₄·2H₂O → CaSO₄·0,5H₂O + 1,5H₂O','CaSO₄·0,5H₂O + 1,5H₂O → CaSO₄·2H₂O','CaSO₄ → CaO + SO₃','CaO + H₂O → Ca(OH)₂'], a:1, e:'Hemihydrate (CaSO₄·0,5H₂O) hòa tan rồi kết tinh lại thành dihydrate (CaSO₄·2H₂O), tạo mạng tinh thể rắn chắc.', w:['A sai: chiều ngược lại (quá trình nung thạch cao).','C sai: nhiệt phân khan, không phải đông kết.','D sai: tôi vôi, không phải thạch cao.'], t:'Nửa nước (0,5) + 1,5 nước ➔ 2 nước (dihydrate).' },
+          { id:41, sec:'c2s4', lvl:'hieu', q:'Hiện tượng khối thạch cao ấm lên khi đông kết cho thấy quá trình hydrat hóa', o:['thu nhiệt mạnh','tỏa nhiệt','có ΔH = 0','chỉ là biến đổi vật lý không trao đổi nhiệt'], a:1, e:'Sự tạo thành và kết tinh CaSO₄·2H₂O giải phóng nhiệt (ΔH < 0) nên khối thạch cao ấm lên.', w:['A sai: thu nhiệt sẽ làm khối thạch cao lạnh đi.','C sai: ΔH = 0 sẽ không đổi nhiệt độ.','D sai: đây là phản ứng hóa học hydrat hóa có tỏa nhiệt.'], t:'Liên kết Phần I: ấm lên = tỏa nhiệt (ΔH < 0).' },
+          { id:42, sec:'c2s4', lvl:'hieu', q:'Tăng tỷ lệ nước/bột của thạch cao quá mức thường làm', o:['rút ngắn thời gian đông kết và tăng độ bền','kéo dài thời gian đông kết và giảm độ bền sau đông','không ảnh hưởng','làm phản ứng không thể xảy ra'], a:1, e:'Nước dư làm các tinh thể hình thành xa nhau hơn, tăng lỗ rỗng sau bay hơi và kéo dài thời gian đông kết, giảm độ bền.', w:['A sai: ngược hoàn toàn (tỉ lệ nước thấp mới đông nhanh và bền hơn).','C sai: tỉ lệ nước/bột ảnh hưởng rất mạnh đến cơ tính.','D sai: phản ứng vẫn xảy ra nhưng sản phẩm yếu.'], t:'Dư nước ➔ tinh thể xa nhau, nhiều lỗ rỗng ➔ lâu đông + yếu.' },
+          { id:43, sec:'c2s4', lvl:'nb', q:'Xi măng kẽm phosphate đông kết chủ yếu nhờ phản ứng', o:['acid-base giữa bột ZnO và dung dịch acid phosphoric','trùng hợp cộng monomer methacrylate','oxy hóa-khử H₂O₂','kết tủa CaSO₄'], a:0, e:'Bột ZnO (base) phản ứng acid-base với dung dịch H₃PO₄ tạo ma trận phosphate hydrat bao quanh các hạt bột còn lại.', w:['B sai: cơ chế của composite resin.','C sai: cơ chế tẩy trắng răng.','D sai: cơ chế đông kết thạch cao.'], t:'Xi măng kẽm phosphate = acid–base (ZnO + H₃PO₄).' },
+          { id:44, sec:'c2s4', lvl:'hieu', q:'Trộn xi măng kẽm phosphate trên bản kính mát và chia bột thành nhiều phần nhỏ có tác dụng chủ yếu', o:['tăng nhanh nhiệt độ và rút ngắn thời gian làm việc','phân tán nhiệt tỏa ra và kiểm soát tốc độ phản ứng','làm tăng K cân bằng','ngăn hoàn toàn phản ứng acid-base'], a:1, e:'Diện tích bản kính mát giúp tản nhiệt tỏa ra; thêm bột từng phần tránh phản ứng quá nhanh và kéo dài thời gian thao tác.', w:['A sai: ngược mục đích lâm sàng.','C sai: bẫy hằng số K — thao tác cơ học không làm tăng K.','D sai: phản ứng vẫn cần xảy ra để xi măng đông kết.'], t:'Kính mát + chia bột = tản nhiệt & kìm tốc độ (≠ đổi K).' },
+          { id:45, sec:'c2s4', lvl:'nb', q:'Glass ionomer cement đông kết nhờ', o:['phản ứng acid-base giữa polyacid và thủy tinh fluoroaluminosilicate','chỉ bay hơi nước','trùng ngưng silicone','khử Ca²⁺ thành Ca kim loại'], a:0, e:'Polyacid tấn công bề mặt thủy tinh fluoroaluminosilicate, giải phóng ion tạo liên kết chéo trong ma trận polymer.', w:['B sai: không phải chỉ bay hơi nước.','C sai: cơ chế cao su lấy dấu silicone.','D sai: không có phản ứng khử thành Ca kim loại.'], t:'GIC = acid–base giữa Polyacid + Thủy tinh fluoroaluminosilicate.' },
+          { id:46, sec:'c2s4', lvl:'hieu', q:'Trong giai đoạn đầu đông kết glass ionomer, Ca²⁺ và sau đó Al³⁺ có vai trò quan trọng là', o:['xúc tác phân hủy H₂O₂','tạo liên kết chéo các nhóm carboxylate','làm chất khơi mào quang','làm monomer resin'], a:1, e:'Các cation đa hóa trị (Ca²⁺ trước, Al³⁺ sau) liên kết chéo các chuỗi polycarboxylate, làm vật liệu cứng dần.', w:['A sai: liên quan tẩy trắng, không phải GIC.','C sai: chất khơi mào quang thuộc composite quang trùng hợp.','D sai: Ca²⁺, Al³⁺ là ion vô cơ, không phải monomer resin.'], t:'GIC: Ca²⁺ trước, Al³⁺ sau = nối chéo carboxylate.' },
+          { id:47, sec:'c2s4', lvl:'hieu', q:'Chiếu đèn composite resin không đủ thời gian hoặc cường độ có thể dẫn đến', o:['mức chuyển hóa monomer thấp và cơ tính giảm','K cân bằng luôn tăng','vật liệu chắc chắn trùng hợp hoàn toàn','không ảnh hưởng nếu lớp composite dày'], a:0, e:'Liều năng lượng ánh sáng không đủ làm giảm số gốc tự do và độ chuyển hóa monomer, nhất là ở vùng sâu, khiến cơ tính giảm.', w:['B sai: bẫy hằng số K.','C sai: thiếu sáng sẽ trùng hợp kém.','D sai: lớp càng dày ảnh hưởng càng nghiêm trọng.'], t:'Thiếu sáng ➔ ↓ gốc tự do ➔ ↓ chuyển hóa monomer ➔ ↓ cơ tính.' },
+          { id:48, sec:'c2s4', lvl:'hieu', q:'Khi đặt composite quang trùng hợp thành lớp quá dày, phần đáy có thể đóng rắn kém chủ yếu do', o:['ánh sáng bị hấp thụ và tán xạ khi đi sâu','phản ứng không có năng lượng hoạt hóa','nồng độ monomer ở đáy bằng 0','nhiệt độ đáy luôn quá cao'], a:0, e:'Cường độ ánh sáng suy giảm theo chiều sâu do bị hấp thụ và tán xạ, làm tốc độ tạo gốc và mức chuyển hóa ở đáy giảm.', w:['B sai: phản ứng trùng hợp vẫn cần năng lượng hoạt hóa/khơi mào.','C sai: monomer vẫn có đủ ở đáy nhưng không nhận đủ ánh sáng.','D sai: không phải do nhiệt độ đáy quá cao.'], t:'Lớp quá dày ➔ ánh sáng bị hấp thụ + tán xạ ➔ đáy mềm.' },
+          { id:49, sec:'c2s4', lvl:'hieu', q:'Trong tẩy trắng răng bằng peroxide, tăng nhiệt độ có thể làm quá trình nhanh hơn nhưng cần kiểm soát vì', o:['nhiệt độ làm K luôn bằng 1','có thể tăng tốc phân hủy peroxide và nguy cơ kích thích mô/tủy','nhiệt độ làm Ea tăng vô hạn','peroxide trở thành chất không oxi hóa'], a:1, e:'Tăng nhiệt độ làm tăng tốc độ tạo các loài oxy hóa nhưng đồng thời tăng phân hủy peroxide và nguy cơ kích thích mô/tủy.', w:['A sai: bẫy K luôn bằng 1.','C sai: nhiệt độ không làm Ea tăng vô hạn.','D sai: peroxide vẫn là chất oxy hóa mạnh.'], t:'Liên kết Van\'t Hoff: ↑ T = tẩy nhanh nhưng dễ hủy peroxide & kích thích tủy.' },
+          { id:50, sec:'c2s4', lvl:'nb', q:'Vai trò hóa học trực tiếp của H₂O₂ hoặc carbamide peroxide trong tẩy trắng là', o:['giải phóng các loài oxy hóa, biến đổi chromophore thành cấu trúc ít màu hơn','hòa tan hoàn toàn hydroxyapatite','tạo mạng phosphate như xi măng kẽm','trùng hợp monomer composite'], a:0, e:'Các loài oxy hóa tấn công hệ liên hợp của chất màu (chromophore), biến đổi thành cấu trúc ít màu hơn (giảm hấp thụ ánh sáng nhìn thấy).', w:['B sai: không nhằm hòa tan hoàn toàn hydroxyapatite men răng.','C sai: cơ chế xi măng kẽm phosphate.','D sai: cơ chế composite resin.'], t:'Peroxide ➔ loài oxy hóa ➔ phá hệ liên hợp chromophore ➔ ít màu.' }
+        ],
+        formulas: [
+          { code:'A1', group:'Nhiệt động', name:'Nhiệt theo số mol', expr:'q = (n / hệ số) × |ΔH°|', note:'ΔH° < 0 là tỏa nhiệt. Nhớ chia hệ số cân bằng!' },
+          { code:'A2', group:'Nhiệt động', name:'Định luật Hess', expr:'ΔH°_đích = tổ hợp cộng/trừ ΔH°', note:'Cẩn thận dấu trừ số âm (Câu 5).' },
+          { code:'A3', group:'Nhiệt động', name:'Từ ΔH°s', expr:'ΔH° = ΣΔH°s(SP) − ΣΔH°s(CĐ)', note:'Nhân đúng hệ số; ΔH°s đơn chất bền = 0 (Câu 6).' },
+          { code:'A4', group:'Nhiệt động', name:'Năng lượng Gibbs', expr:'ΔG = ΔH − TΔS', note:'Đổi ΔS từ J sang kJ (÷1000). Tự diễn biến khi ΔG < 0.' },
+          { code:'A5', group:'Nhiệt động', name:'Nhiệt độ giới hạn', expr:'T = ΔH° / ΔS° (khi ΔG° = 0)', note:'Đổi ΔH° ra J/mol (×1000) cùng đơn vị ΔS° (Câu 15).' },
+          { code:'A6', group:'Nhiệt động', name:'Liên hệ ΔG° và K', expr:'ΔG° = −R·T·ln(K)', note:'R = 8,314 J·mol⁻¹·K⁻¹; ΔG° = 0 ➔ K = 1.' },
+          { code:'B1', group:'Cân bằng', name:'Quan hệ Kp và Kc', expr:'Kp = Kc·(R·T)^Δn', note:'R = 0,08206 L·atm·mol⁻¹·K⁻¹; Δn = n(khí SP) − n(khí CĐ).' },
+          { code:'B2', group:'Cân bằng', name:'Thương số Q', expr:'Q < K ➔ dịch thuận', note:'Viết Q giống hệt K tại thời điểm tức thời.' },
+          { code:'B3', group:'Cân bằng', name:'Đảo chiều phản ứng', expr:'K_đảo = 1 / K', note:'K = 25 ➔ K_đảo = 1/25 (không đổi dấu).' },
+          { code:'C1', group:'Động học', name:'Tốc độ tiêu thụ', expr:'v_A = −Δ[A] / Δt', note:'Đơn vị M·s⁻¹; chia cho hệ số tỉ lượng.' },
+          { code:'C2', group:'Động học', name:'Bán hủy bậc nhất', expr:'t₁/₂ = ln(2)/k = 0,693/k', note:'Đơn vị k bậc nhất là s⁻¹ hoặc min⁻¹.' },
+          { code:'C3', group:'Động học', name:'Quy tắc Van\'t Hoff', expr:'v₂/v₁ = t₁/t₂ = γ^((T₂−T₁)/10)', note:'Dùng lũy thừa, không nhân; thời gian tỉ lệ nghịch v.' },
+          { code:'C4', group:'Động học', name:'Arrhenius (Ea)', expr:'Ea = R·ln(k₂/k₁) / (1/T₁ − 1/T₂)', note:'R = 8,314; chia 1000 để ra kJ/mol.' }
+        ],
+        dentalMap: [
+          { title:'1. Thạch cao nha khoa (C.40–42)', theory:'Hydrat hóa tỏa nhiệt (ΔH < 0) & kết tinh mạng tinh thể.', clinic:'CaSO₄·0,5H₂O + 1,5H₂O ➔ CaSO₄·2H₂O làm khối ấm lên; dư nước làm tinh thể xa nhau, tăng lỗ rỗng, lâu đông và giảm bền.' },
+          { title:'2. Xi măng kẽm phosphate (C.43–44)', theory:'Phản ứng acid–base tỏa nhiệt (ZnO + H₃PO₄) & kiểm soát tốc độ.', clinic:'Trộn trên bản kính mát + chia bột nhiều phần nhỏ giúp tản nhiệt, tránh đông quá nhanh, kéo dài thời gian thao tác.' },
+          { title:'3. Glass ionomer cement - GIC (C.45–46)', theory:'Acid–base (polyacid + thủy tinh fluoroaluminosilicate).', clinic:'Ca²⁺ (giai đoạn đầu) và Al³⁺ (giai đoạn sau) tạo liên kết chéo các chuỗi polycarboxylate làm vật liệu cứng dần.' },
+          { title:'4. Composite quang trùng hợp (C.47–48)', theory:'Liều năng lượng ánh sáng tạo gốc tự do & suy giảm cường độ theo chiều sâu.', clinic:'Thiếu sáng hoặc lớp quá dày (hấp thụ + tán xạ) ➔ giảm chuyển hóa monomer ở đáy, giảm cơ tính.' },
+          { title:'5. Tẩy trắng răng peroxide (C.49–50)', theory:'Oxy hóa hệ liên hợp chromophore & quy tắc tăng tốc theo nhiệt độ.', clinic:'H₂O₂/carbamide peroxide làm ít màu hơn; ↑ T nhanh hơn nhưng cần kiểm soát vì dễ phân hủy peroxide và kích thích mô/tủy.' }
+        ],
+        flashcards: [
+          { id:'c2f1', sec:'c2s1', front:'Hệ kín khác gì hệ mở và hệ cô lập?', back:'Hệ kín: KHÔNG trao đổi chất, CÓ trao đổi năng lượng (khí trong bình kín truyền nhiệt). Mở: cả hai. Cô lập: không cả hai.' },
+          { id:'c2f2', sec:'c2s1', front:'Dấu của ΔH khi tỏa nhiệt & liên hệ thạch cao?', back:'Tỏa nhiệt: ΔH < 0. Đông kết thạch cao tỏa nhiệt nên khối thạch cao ấm lên.' },
+          { id:'c2f3', sec:'c2s1', front:'Khi ΔG° = 0 thì K bằng mấy?', back:'K = 1 (vì ΔG° = −RT lnK = 0 ⇒ lnK = 0 ⇒ K = 1). Bẫy: hay nhầm K = 0!' },
+          { id:'c2f4', sec:'c2s1', front:'Điều kiện ΔH > 0 và ΔS > 0 tự diễn biến khi nào?', back:'Chỉ ở nhiệt độ đủ cao (để số hạng −TΔS đủ âm làm ΔG < 0).' },
+          { id:'c2f5', sec:'c2s1', front:'Phân biệt ΔG và ΔG°?', back:'ΔG phụ thuộc thành phần tức thời thông qua Q; ΔG° cố định ứng với trạng thái chuẩn.' },
+          { id:'c2f6', sec:'c2s2', front:'Bản chất trạng thái cân bằng động?', back:'Hai phản ứng thuận và nghịch vẫn xảy ra với tốc độ bằng nhau (v_thuận = v_nghịch).' },
+          { id:'c2f7', sec:'c2s2', front:'Viết Kp cho CaCO₃(r) ⇌ CaO(r) + CO₂(k)?', back:'Kp = pCO₂ (bỏ chất rắn tinh khiết vì hoạt độ = 1).' },
+          { id:'c2f8', sec:'c2s2', front:'Tăng nhiệt độ với cân bằng tỏa nhiệt làm K đổi thế nào?', back:'K giảm và cân bằng dịch chuyển sang trái (ưu tiên chiều thu nhiệt).' },
+          { id:'c2f9', sec:'c2s2', front:'Chất xúc tác có làm thay đổi K hay ΔG° không?', back:'KHÔNG! Chỉ hạ rào Ea cả hai chiều giúp đạt cân bằng nhanh hơn.' },
+          { id:'c2f10', sec:'c2s3', front:'Công thức thời gian bán hủy phản ứng bậc nhất?', back:'t₁/₂ = ln(2)/k = 0,693/k. Đơn vị k là thời gian⁻¹ (s⁻¹ hoặc min⁻¹).' },
+          { id:'c2f11', sec:'c2s3', front:'Quy tắc Van\'t Hoff: γ = 2, tăng 20°C ➔ 50°C thì v tăng mấy lần?', back:'Có 3 khoảng 10°C ➔ v tăng 2³ = 8 lần (không phải 2×3 = 6!).' },
+          { id:'c2f12', sec:'c2s4', front:'Phản ứng đông kết thạch cao nha khoa?', back:'CaSO₄·0,5H₂O + 1,5H₂O ➔ CaSO₄·2H₂O (hemihydrate ➔ dihydrate, tỏa nhiệt).' },
+          { id:'c2f13', sec:'c2s4', front:'Hậu quả khi tăng tỷ lệ nước/bột thạch cao quá mức?', back:'Kéo dài thời gian đông kết, tăng lỗ rỗng sau bay hơi và giảm độ bền.' },
+          { id:'c2f14', sec:'c2s4', front:'Tại sao trộn xi măng kẽm phosphate trên bản kính mát & chia bột nhỏ?', back:'Phân tán nhiệt tỏa ra, kiểm soát tốc độ phản ứng, kéo dài thời gian thao tác.' },
+          { id:'c2f15', sec:'c2s4', front:'Vai trò của Ca²⁺ và Al³⁺ trong Glass ionomer cement (GIC)?', back:'Ca²⁺ (đầu) và Al³⁺ (sau) tạo liên kết chéo các nhóm/chuỗi polycarboxylate.' },
+          { id:'c2f16', sec:'c2s4', front:'Tại sao lớp composite quá dày bị đóng rắn kém ở đáy?', back:'Ánh sáng bị hấp thụ và tán xạ khi đi sâu ➔ ↓ tạo gốc tự do & ↓ chuyển hóa monomer.' }
+        ]
+      },
+      {
+        id: 'ch3',
+        code: 'Chương 3',
+        shortTitle: 'Chương 3 (50 câu)',
+        title: 'Dung dịch điện ly – Cân bằng Acid–Base – Hệ đệm & Ứng dụng Nha khoa',
+        description: '50 câu trắc nghiệm chuẩn Phiếu bài tập số 3 kèm giải thích 4 chiều, công thức pH/đệm và lâm sàng Nha khoa.',
+        commonData: '25 °C | Kᵥ = 1,0 × 10⁻¹⁴ | pH + pOH = 14,00 | log 2 = 0,301 | log 4 = 0,602 | Dung dịch loãng, thể tích cộng được.',
+        sections: [
+          {
+            id: 'c3s1', name: 'I. Dung dịch điện ly & Acid–Base', range: 'Câu 1–10', estMin: 10,
+            bullets: [
+              'Nước hòa tan tốt chất ion nhờ hằng số điện môi lớn và tạo lớp hydrat hóa quanh ion.',
+              'Điện ly mạnh: HCl; điện ly yếu: CH₃COOH, NH₃; hầu như không điện ly: C₂H₅OH; α = n_điện ly / n_ban đầu.',
+              'Brønsted–Lowry: acid cho proton (H⁺), base nhận proton; cặp liên hợp hơn kém nhau đúng 1 H⁺; HCO₃⁻ là chất lưỡng tính.',
+              'Lewis: acid là chất nhận cặp electron (VD: BF₃).',
+              'Ở 25 °C: Kᵥ = 1,0 × 10⁻¹⁴; trung tính khi [H₃O⁺] = [OH⁻]; khi T đổi, Kᵥ đổi nên pH trung tính có thể khác 7.'
+            ],
+            formulas: ['α = n_đl / n_0', 'Kᵥ = [H₃O⁺][OH⁻] = 10⁻¹⁴ (25°C)'],
+            dentalLink: 'Tiểu phân lưỡng tính HCO₃⁻ tạo cặp liên hợp H₂CO₃/HCO₃⁻ — hệ đệm quan trọng nhất của nước bọt kích thích.'
+          },
+          {
+            id: 'c3s2', name: 'II. Bài tập tính pH', range: 'Câu 11–30', estMin: 22,
+            bullets: [
+              'Acid mạnh (HCl, HNO₃): [H⁺] = C; H₂SO₄ phân ly 2 nấc hoàn toàn: [H⁺] ≈ 2C; Ba(OH)₂: [OH⁻] = 2C.',
+              'NGOẠI LỆ: HCl 1,0 × 10⁻⁸ M phải xét sự tự ion hóa của nước ➔ pH ≈ 6,98 (vẫn hơi acid, ≠ 8,00).',
+              'Acid/base yếu: [H⁺] ≈ √(KₐC); [OH⁻] ≈ √(KᵦC); hoặc [H⁺] = αC; cặp liên hợp có Kₐ·Kᵦ = Kᵥ.',
+              'Thủy phân muối: NaCl trung tính (pH ≈ 7); CH₃COONa môi trường base (pH ≈ 8,87); NH₄Cl môi trường acid (pH ≈ 5,13).',
+              'Acid 2 nấc (Kₐ₁ ≫ Kₐ₂) ước tính pH từ Kₐ₁; pH theo hoạt độ: a = γ[H₃O⁺] ➔ pH = −log a.'
+            ],
+            formulas: ['pH = −log[H₃O⁺]', 'pH + pOH = 14,00', '[H⁺] ≈ √(KₐC)', 'Kₐ·Kᵦ = 10⁻¹⁴', 'a = γ[H₃O⁺]'],
+            dentalLink: 'Chỉ nhìn pH chưa đủ đánh giá mòn răng (cần xét thêm độ acid chuẩn độ, loại acid, tạo phức, Ca/phosphat); pH tới hạn men răng (~5,5) không cố định.'
+          },
+          {
+            id: 'c3s3', name: 'III. Hệ đệm', range: 'Câu 31–40', estMin: 12,
+            bullets: [
+              'Hệ đệm acid điển hình gồm acid yếu và base liên hợp của nó (VD: CH₃COOH/CH₃COONa).',
+              'Henderson–Hasselbalch: pH = pKₐ + log([A⁻]/[HA]); đệm base: pOH = pKᵦ + log([BH⁺]/[B]) rồi lấy 14 − pOH.',
+              'Khả năng đệm lớn nhất khi [HA] ≈ [A⁻] (pH ≈ pKₐ); khoảng đệm hiệu quả: pKₐ ± 1.',
+              'Pha loãng vừa phải giữ nguyên tỉ số [A⁻]/[HA] ➔ pH gần như không đổi nhưng dung lượng đệm giảm.',
+              'Thêm HCl vào đệm: H⁺ chuyển base liên hợp thành acid (A⁻ ➔ HA hoặc NH₃ ➔ NH₄⁺).'
+            ],
+            formulas: ['pH = pKₐ + log([A⁻]/[HA])', 'Khoảng đệm: pKₐ ± 1'],
+            dentalLink: 'Nước bọt kích thích giàu đệm H₂CO₃/HCO₃⁻; công thức Henderson–Hasselbalch giải thích trực tiếp tỷ lệ thuốc tê không ion hóa B tại mô viêm.'
+          },
+          {
+            id: 'c3s4', name: 'IV. Liên hệ Nha khoa', range: 'Câu 41–50', estMin: 11,
+            bullets: [
+              'Đệm chính nước bọt kích thích: H₂CO₃/HCO₃⁻ (lưu lượng ↑ ➔ bicarbonat ↑ & đệm ↑); hệ phosphat góp phần khi lưu lượng thấp & tại mảng bám.',
+              'Đường cong Stephan: pH mảng bám giảm nhanh sau ăn đường rồi phục hồi dần nhờ thanh thải & đệm nước bọt.',
+              'pH tới hạn (~5,5) thay đổi theo thành phần dịch miệng và khoáng răng (Ca, phosphat, fluor).',
+              'Sâu răng: do acid màng sinh học (vi khuẩn); Mòn răng: chủ yếu do acid không do vi khuẩn; hai đồ uống cùng pH mòn khác nhau do độ acid chuẩn độ, loại acid, tạo phức, Ca/phosphat.',
+              'Thuốc tê base yếu tại vùng viêm (pH thấp): ↑ dạng ion hóa BH⁺, ↓ dạng B qua màng ➔ khởi phát chậm/kém hiệu quả (pKₐ 7,80 ở pH 7,00 ➔ %B ≈ 13,7%).'
+            ],
+            formulas: ['[B]/[BH⁺] = 10^(pH − pKₐ)', '%B = r/(1+r) × 100%'],
+            dentalLink: 'Giảm tiếp xúc pH thấp: kích thích nước bọt, hạn chế tần suất đường, vệ sinh mảng bám (KHÔNG chải mạnh ngay sau uống acid!).'
+          }
+        ],
+        questions: [
+          { id:1, sec:'c3s1', lvl:'nb', q:'Nước hòa tan tốt nhiều chất ion chủ yếu vì', o:['phân tử nước không phân cực','nước có hằng số điện môi lớn và tạo lớp hydrat hóa quanh ion','nước luôn phản ứng hóa học với mọi chất tan','liên kết O–H hoàn toàn là liên kết ion'], a:1, e:'Tính phân cực, hằng số điện môi lớn và khả năng hydrat hóa giúp nước tách và ổn định các ion trong dung dịch.', w:['A sai: phân tử nước rất phân cực.','C sai: hòa tan muối ion chủ yếu là quá trình hydrat hóa, không phải luôn phản ứng hóa học.','D sai: liên kết O–H là liên kết cộng hóa trị phân cực.'], t:'Nước hòa tan ion tốt = điện môi lớn + lớp hydrat hóa.' },
+          { id:2, sec:'c3s1', lvl:'nb', q:'Chất nào sau đây là chất điện ly mạnh trong nước?', o:['CH₃COOH','NH₃','HCl','C₂H₅OH'], a:2, e:'HCl là acid mạnh, phân ly gần như hoàn toàn thành ion trong nước.', w:['A sai: CH₃COOH là acid yếu (điện ly yếu).','B sai: NH₃ là base yếu (điện ly yếu).','D sai: C₂H₅OH (ethanol) hầu như không điện ly.'], t:'Nhớ 4 chất đề: HCl (mạnh); CH₃COOH & NH₃ (yếu); C₂H₅OH (không).' },
+          { id:3, sec:'c3s1', lvl:'nb', q:'Độ điện ly α được định nghĩa là', o:['số mol chất đã điện ly chia cho số mol chất ban đầu','số mol dung môi chia cho số mol chất tan','nồng độ H₃O⁺ chia cho nồng độ OH⁻','áp suất thẩm thấu chia cho nhiệt độ'], a:0, e:'Độ điện ly α biểu thị phần chất điện ly đã phân ly thành ion so với tổng số mol ban đầu.', w:['B sai: không phải tỉ số dung môi/chất tan.','C sai: không liên quan tỉ số H₃O⁺/OH⁻.','D sai: sai hoàn toàn khái niệm.'], t:'α = n(đã điện ly) / n(ban đầu).' },
+          { id:4, sec:'c3s1', lvl:'nb', q:'Theo Brønsted–Lowry, acid là tiểu phân', o:['nhận proton','cho proton','cho cặp electron','luôn chứa nhóm –OH'], a:1, e:'Theo thuyết Brønsted–Lowry, acid là tiểu phân cho proton (H⁺), còn base là tiểu phân nhận proton.', w:['A sai: nhận proton là định nghĩa của base Brønsted–Lowry.','C sai: cho cặp electron là base Lewis.','D sai: không bắt buộc chứa –OH.'], t:'Brønsted–Lowry: Acid = CHO H⁺; Base = NHẬN H⁺.' },
+          { id:5, sec:'c3s1', lvl:'hieu', q:'Trong phản ứng NH₃ + H₂O ⇌ NH₄⁺ + OH⁻, cặp acid–base liên hợp là', o:['NH₃/NH₄⁺ và H₂O/OH⁻','NH₃/OH⁻ và H₂O/NH₄⁺','chỉ có NH₄⁺/OH⁻','chỉ có NH₃/H₂O'], a:0, e:'Hai chất trong một cặp acid–base liên hợp chỉ hơn kém nhau đúng một proton (H⁺): NH₃/NH₄⁺ và H₂O/OH⁻.', w:['B sai: ghép chéo hai cặp không liên hợp.','C sai: NH₄⁺ và OH⁻ không phải cặp liên hợp.','D sai: NH₃ và H₂O không phải cặp liên hợp.'], t:'Cặp liên hợp chỉ khác nhau đúng 1 H⁺.' },
+          { id:6, sec:'c3s1', lvl:'hieu', q:'Tiểu phân nào có tính lưỡng tính theo Brønsted–Lowry?', o:['Na⁺','HCO₃⁻','Cl⁻','K⁺'], a:1, e:'HCO₃⁻ vừa có thể nhận H⁺ tạo H₂CO₃, vừa có thể cho H⁺ tạo CO₃²⁻ nên có tính lưỡng tính.', w:['A sai: Na⁺ không cho/nhận proton.','C sai: Cl⁻ là base cực yếu, không cho proton được.','D sai: K⁺ không cho/nhận proton.'], t:'Liên hệ Nha khoa: HCO₃⁻ lưỡng tính là trung tâm hệ đệm nước bọt!' },
+          { id:7, sec:'c3s1', lvl:'nb', q:'Theo Lewis, BF₃ là acid vì', o:['cho proton','nhận cặp electron','cho cặp electron','giải phóng OH⁻ trong nước'], a:1, e:'Theo thuyết Lewis, acid là chất nhận cặp electron (BF₃ thiếu cặp electron ở nguyên tử B).', w:['A sai: định nghĩa acid Brønsted–Lowry (BF₃ không có H).','C sai: cho cặp electron là base Lewis.','D sai: giải phóng OH⁻ là base Arrhenius.'], t:'Lewis: Acid = NHẬN cặp e⁻ (BF₃).' },
+          { id:8, sec:'c3s1', lvl:'nb', q:'Ở 25 °C, tích số ion của nước Kᵥ bằng', o:['1,0 × 10⁻⁷','1,0 × 10⁻¹⁴','14','7'], a:1, e:'Ở 25 °C, tích số ion của nước Kᵥ = [H₃O⁺][OH⁻] = 1,0 × 10⁻¹⁴.', w:['A sai: 10⁻⁷ M là nồng độ H₃O⁺ trong nước tinh khiết, không phải Kᵥ.','C sai: 14 là giá trị của pKᵥ.','D sai: 7 là giá trị pH trung tính ở 25 °C.'], t:'Kᵥ = 1,0 × 10⁻¹⁴; pKᵥ = 14.' },
+          { id:9, sec:'c3s1', lvl:'nb', q:'Ở 25 °C, dung dịch trung tính có', o:['[H₃O⁺] = 0','[OH⁻] = 0','[H₃O⁺] = [OH⁻]','pH luôn bằng 0'], a:2, e:'Dung dịch trung tính có hoạt độ (nồng độ) H₃O⁺ và OH⁻ bằng nhau ([H₃O⁺] = [OH⁻] = 10⁻⁷ M ở 25 °C).', w:['A sai: trong nước luôn có sự tự ion hóa nên [H₃O⁺] > 0.','B sai: [OH⁻] > 0.','D sai: pH = 0 là dung dịch acid rất mạnh (1 M).'], t:'Trung tính ⇔ [H₃O⁺] = [OH⁻].' },
+          { id:10, sec:'c3s1', lvl:'hieu', q:'Khi nhiệt độ thay đổi, nhận định đúng nhất là', o:['pH trung tính luôn bằng 7','Kᵥ không đổi','pH trung tính có thể khác 7 vì Kᵥ phụ thuộc nhiệt độ','pH + pOH luôn bằng 7'], a:2, e:'Kᵥ và pKᵥ phụ thuộc vào nhiệt độ; điều kiện trung tính vẫn là [H₃O⁺] = [OH⁻] nên pH trung tính = ½pKᵥ có thể khác 7.', w:['A sai: pH trung tính = 7 chỉ đúng ở 25 °C.','B sai: Kᵥ là hằng số cân bằng nên phụ thuộc nhiệt độ.','D sai: ở 25 °C thì pH + pOH = 14, không phải 7.'], t:'Bẫy đề: pH trung tính KHÔNG phải lúc nào cũng bằng 7!' },
+          { id:11, sec:'c3s2', lvl:'vd', q:'pH của dung dịch HCl 2,5 × 10⁻⁴ M là', o:['2,50','3,60','4,00','10,40'], a:1, e:'HCl là acid mạnh: [H₃O⁺] = 2,5 × 10⁻⁴ M ⇒ pH = −log(2,5 × 10⁻⁴) = 4 − log(2,5) ≈ 3,60.', w:['A sai: lấy nhầm chữ số đầu 2,50.','C sai: bỏ quên thừa số 2,5.','D sai: lấy nhầm 14 − 3,60 = 10,40 (pOH).'], t:'Acid mạnh ➔ bấm trực tiếp −log(C).' },
+          { id:12, sec:'c3s2', lvl:'vd', q:'pH của dung dịch HNO₃ 2,0 × 10⁻³ M là', o:['2,70','3,00','11,00','11,30'], a:0, e:'HNO₃ là acid mạnh: pH = −log(2,0 × 10⁻³) = 3 − log 2 = 3 − 0,301 ≈ 2,70.', w:['B sai: quên trừ log 2.','C sai: nhầm sang pOH của 10⁻³.','D sai: lấy 14 − 2,70 = 11,30 (pOH).'], t:'Dùng dữ kiện đề: log 2 = 0,301 ➔ 3 − 0,301 = 2,70.' },
+          { id:13, sec:'c3s2', lvl:'vd', q:'pH của dung dịch NaOH 1,0 × 10⁻³ M ở 25 °C là', o:['3,00','7,00','11,00','13,00'], a:2, e:'NaOH mạnh: [OH⁻] = 1,0 × 10⁻³ M ⇒ pOH = 3,00 ⇒ pH = 14,00 − 3,00 = 11,00.', w:['A sai: bẫy kinh điển — 3,00 là pOH, không phải pH!','B sai: NaOH là base nên pH > 7.','D sai: nhầm nồng độ 0,1 M.'], t:'Base ➔ tính pOH trước, rồi lấy 14 − pOH!' },
+          { id:14, sec:'c3s2', lvl:'vd', q:'pH của Ba(OH)₂ 2,0 × 10⁻⁴ M, giả sử phân ly hoàn toàn, là', o:['3,40','10,30','10,60','11,60'], a:2, e:'Ba(OH)₂ tạo 2 OH⁻ ⇒ [OH⁻] = 2C = 4,0 × 10⁻⁴ M ⇒ pOH = 4 − log 4 = 4 − 0,602 = 3,40 ⇒ pH = 14,00 − 3,40 = 10,60.', w:['A sai: 3,40 là pOH (quên lấy 14 − pOH).','B sai: quên nhân 2 hệ số OH⁻ (tính pOH = 3,70).','D sai: nhầm bậc 10⁻³.'], t:'Ba(OH)₂ nhớ nhân 2 ra [OH⁻] = 2C!' },
+          { id:15, sec:'c3s2', lvl:'vd', q:'Trộn 50,0 mL HCl 0,100 M với 50,0 mL NaOH 0,080 M. pH sau phản ứng là', o:['1,00','2,00','7,00','12,00'], a:1, e:'n(H⁺) = 0,0050 mol; n(OH⁻) = 0,0040 mol ⇒ H⁺ dư 0,0010 mol trong V_tổng = 0,100 L ⇒ [H⁺] = 0,010 M ⇒ pH = 2,00.', w:['A sai: tính sai nồng độ dư 0,10 M.','C sai: H⁺ dư nên không trung tính.','D sai: nhầm sang OH⁻ dư.'], t:'Trộn dung dịch: luôn chia số mol dư cho TỔNG thể tích (0,100 L)!' },
+          { id:16, sec:'c3s2', lvl:'vd', q:'Giả sử cả hai proton của H₂SO₄ 5,0 × 10⁻³ M đều phân ly hoàn toàn. pH xấp xỉ là', o:['1,00','2,00','2,30','11,70'], a:1, e:'[H₃O⁺] ≈ 2C = 2 × 5,0 × 10⁻³ = 1,0 × 10⁻² M ⇒ pH = −log(10⁻²) = 2,00.', w:['A sai: nhầm sang 0,1 M.','C sai: quên nhân 2 proton (chỉ lấy −log(5×10⁻³) = 2,30).','D sai: nhầm sang pOH.'], t:'H₂SO₄ phân ly 2 nấc hoàn toàn ➔ [H⁺] = 2C.' },
+          { id:17, sec:'c3s2', lvl:'hieu', q:'Với HCl 1,0 × 10⁻⁸ M ở 25 °C, kết luận phù hợp nhất là', o:['pH chính xác bằng 8,00','dung dịch có tính base','phải xét sự tự ion hóa của nước; pH xấp xỉ 6,98','pH bằng 6,00'], a:2, e:'Ở nồng độ cực loãng (10⁻⁸ M), đóng góp H₃O⁺ của nước (10⁻⁷ M) không thể bỏ qua; dung dịch vẫn hơi acid với pH ≈ 6,98.', w:['A sai: bẫy kinh điển — bấm −log(10⁻⁸) = 8 là sai vì acid không thể hóa base!','B sai: dung dịch HCl luôn có tính acid (pH < 7).','D sai: pH = 6 ứng với [H⁺] = 10⁻⁶ M.'], t:'Ngoại lệ vàng: HCl 10⁻⁸ M ➔ pH ≈ 6,98 (vẫn < 7).' },
+          { id:18, sec:'c3s2', lvl:'vd', q:'Dung dịch CH₃COOH 0,100 M có Kₐ = 1,8 × 10⁻⁵. pH xấp xỉ là', o:['1,00','2,87','5,00','11,13'], a:1, e:'[H⁺] ≈ √(Kₐ·C) = √(1,8 × 10⁻⁵ × 0,100) = 1,34 × 10⁻³ M ⇒ pH = −log(1,34 × 10⁻³) ≈ 2,87.', w:['A sai: tính như acid mạnh (−log 0,1).','C sai: tính sai căn bậc hai.','D sai: 11,13 là pOH (bẫy đối xứng với NH₃ ở Câu 21).'], t:'Cặp đối xứng: CH₃COOH 0,1 M ➔ pH = 2,87.' },
+          { id:19, sec:'c3s2', lvl:'vd', q:'Acid yếu HA 0,050 M có Kₐ = 2,0 × 10⁻⁵. pH xấp xỉ là', o:['2,00','3,00','5,00','9,00'], a:1, e:'[H⁺] ≈ √(Kₐ·C) = √(2,0 × 10⁻⁵ × 0,050) = √(1,0 × 10⁻⁶) = 1,0 × 10⁻³ M ⇒ pH = 3,00.', w:['A sai: tính sai căn bậc hai.','C sai: lấy nhầm −log(Kₐ) ≈ 4,7.','D sai: nhầm sang pH môi trường base.'], t:'√(2×10⁻⁵ × 0,05) = √(10⁻⁶) = 10⁻³ ➔ pH = 3,00.' },
+          { id:20, sec:'c3s2', lvl:'vd', q:'Dung dịch HA 0,100 M có pH = 3,00. Bỏ qua sự tự ion hóa của nước, Kₐ xấp xỉ là', o:['1,0 × 10⁻³','1,0 × 10⁻⁵','1,0 × 10⁻⁷','1,0 × 10⁻¹¹'], a:1, e:'pH = 3,00 ⇒ x = [H⁺] = 10⁻³ M ⇒ Kₐ = x²/(C − x) = (10⁻³)² / (0,100 − 0,001) ≈ 1,01 × 10⁻⁵ ≈ 1,0 × 10⁻⁵.', w:['A sai: quên bình phương x hoặc quên chia C.','C sai: chia nhầm bậc lũy thừa.','D sai: tính sai công thức.'], t:'Kₐ = x²/(C − x) ≈ 10⁻⁶/0,1 = 10⁻⁵.' },
+          { id:21, sec:'c3s2', lvl:'vd', q:'Dung dịch NH₃ 0,100 M có Kᵦ = 1,8 × 10⁻⁵. pH xấp xỉ là', o:['2,87','5,13','8,87','11,13'], a:3, e:'[OH⁻] ≈ √(Kᵦ·C) = 1,34 × 10⁻³ M ⇒ pOH = 2,87 ⇒ pH = 14,00 − 2,87 = 11,13.', w:['A sai: 2,87 là pOH (bẫy rất dễ chọn nhầm!).','B sai: giá trị của NH₄Cl (Câu 24).','C sai: giá trị của CH₃COONa (Câu 23).'], t:'Cặp đối xứng: NH₃ 0,1 M ➔ pOH = 2,87 ➔ pH = 11,13.' },
+          { id:22, sec:'c3s2', lvl:'vd', q:'Nếu Kₐ của CH₃COOH bằng 1,8 × 10⁻⁵ thì Kᵦ của CH₃COO⁻ ở 25 °C bằng', o:['1,8 × 10⁻⁹','5,6 × 10⁻¹⁰','1,0 × 10⁻¹⁴','5,6 × 10⁻⁵'], a:1, e:'Với một cặp liên hợp: Kₐ·Kᵦ = Kᵥ ⇒ Kᵦ = 1,0 × 10⁻¹⁴ / (1,8 × 10⁻⁵) ≈ 5,6 × 10⁻¹⁰.', w:['A sai: chia sai hệ số 1/1,8.','C sai: đây là Kᵥ.','D sai: sai số mũ lũy thừa 10.'], t:'Kₐ·Kᵦ = 10⁻¹⁴ ➔ Kᵦ = 10⁻¹⁴ / (1,8×10⁻⁵) = 5,6×10⁻¹⁰.' },
+          { id:23, sec:'c3s2', lvl:'vd', q:'pH của CH₃COONa 0,100 M, biết Kᵦ(CH₃COO⁻) = 5,6 × 10⁻¹⁰, xấp xỉ là', o:['5,13','7,00','8,87','11,13'], a:2, e:'CH₃COO⁻ là base yếu: [OH⁻] ≈ √(Kᵦ·C) = √(5,6 × 10⁻¹¹) ≈ 7,5 × 10⁻⁶ M ⇒ pOH ≈ 5,13 ⇒ pH = 14,00 − 5,13 = 8,87.', w:['A sai: 5,13 là pOH (bẫy quên lấy 14 − pOH).','B sai: muối tạo từ acid yếu + base mạnh có môi trường base (> 7).','D sai: đây là pH của NH₃ 0,1 M.'], t:'CH₃COONa là muối base ➔ pH > 7 (8,87).' },
+          { id:24, sec:'c3s2', lvl:'vd', q:'pH của NH₄Cl 0,100 M, biết Kₐ(NH₄⁺) = 5,6 × 10⁻¹⁰, xấp xỉ là', o:['5,13','7,00','8,87','10,60'], a:0, e:'NH₄⁺ là acid yếu: [H⁺] ≈ √(Kₐ·C) = √(5,6 × 10⁻¹¹) ≈ 7,5 × 10⁻⁶ M ⇒ pH = −log(7,5 × 10⁻⁶) ≈ 5,13.', w:['B sai: muối từ base yếu + acid mạnh có môi trường acid (< 7).','C sai: 8,87 là pOH (và là pH của CH₃COONa).','D sai: nhầm sang Ba(OH)₂.'], t:'NH₄Cl là muối acid ➔ pH < 7 (5,13).' },
+          { id:25, sec:'c3s2', lvl:'hieu', q:'Dung dịch NaCl loãng ở 25 °C có pH xấp xỉ 7 vì', o:['Na⁺ là acid mạnh','Cl⁻ là base mạnh','hai ion hầu như không thủy phân','NaCl không tan trong nước'], a:2, e:'NaCl tạo từ acid mạnh (HCl) và base mạnh (NaOH); hai ion Na⁺ và Cl⁻ hầu như không thủy phân, không làm đổi cân bằng H₃O⁺/OH⁻.', w:['A sai: Na⁺ không có tính acid.','B sai: Cl⁻ là base liên hợp cực yếu của HCl.','D sai: NaCl tan rất tốt trong nước.'], t:'Muối của acid mạnh + base mạnh ➔ không thủy phân ➔ pH ≈ 7.' },
+          { id:26, sec:'c3s2', lvl:'hieu', q:'Với acid hai nấc H₂A có Kₐ₁ lớn hơn Kₐ₂ rất nhiều, pH dung dịch acid loãng thường được ước tính trước hết từ', o:['Kₐ₁','chỉ Kₐ₂','chỉ Kᵥ','chỉ nồng độ A²⁻ ban đầu'], a:0, e:'Khi Kₐ₁ ≫ Kₐ₂, sự phân ly nấc một tạo ra gần như toàn bộ lượng H₃O⁺ chi phối pH dung dịch.', w:['B sai: phân ly nấc hai đóng góp không đáng kể.','C sai: Kᵥ chỉ chi phối ở dung dịch cực loãng.','D sai: ban đầu dung dịch acid chưa có A²⁻.'], t:'Acid đa nấc có Kₐ₁ ≫ Kₐ₂ ➔ tính pH theo nấc 1 (Kₐ₁).' },
+          { id:27, sec:'c3s2', lvl:'vd', q:'Một acid yếu đơn chức 0,200 M điện ly 1,0%. pH dung dịch xấp xỉ là', o:['1,00','2,00','2,70','3,70'], a:2, e:'α = 1,0% = 0,010 ⇒ [H⁺] = α·C = 0,010 × 0,200 = 2,0 × 10⁻³ M ⇒ pH = −log(2,0 × 10⁻³) = 2,70.', w:['A sai: sai phép tính.','B sai: quên nhân 0,200 (lấy −log 0,01).','D sai: đổi sai 1% thành 0,001.'], t:'[H⁺] = α·C (nhớ đổi 1,0% = 0,010).' },
+          { id:28, sec:'c3s2', lvl:'vd', q:'Dung dịch có [H₃O⁺] = 1,0 × 10⁻² M và hệ số hoạt độ γ = 0,80. pH tính theo hoạt độ là', o:['1,90','2,00','2,10','12,10'], a:2, e:'Hoạt độ a(H₃O⁺) = γ·[H₃O⁺] = 0,80 × 1,0 × 10⁻² = 8,0 × 10⁻³ ⇒ pH = −log(8,0 × 10⁻³) ≈ 2,10.', w:['A sai: chia cho 0,80 thay vì nhân.','B sai: bỏ quên hệ số hoạt độ γ = 0,80.','D sai: tính nhầm pOH.'], t:'pH theo hoạt độ: a = γ·[H₃O⁺] ➔ pH = −log a.' },
+          { id:29, sec:'c3s2', lvl:'hieu', q:'Pha loãng một dung dịch acid mạnh từ 0,010 M xuống 0,0010 M làm pH', o:['giảm 1 đơn vị','tăng 1 đơn vị','không đổi','tăng 10 đơn vị'], a:1, e:'Nồng độ H⁺ giảm 10 lần (từ 10⁻² M xuống 10⁻³ M) nên pH tăng 1 đơn vị (từ 2 lên 3).', w:['A sai: pha loãng làm giảm tính acid nên pH phải tăng.','C sai: nồng độ thay đổi nên pH thay đổi.','D sai: pH theo thang logarit nên giảm 10 lần chỉ tăng 1 đơn vị.'], t:'Pha loãng acid mạnh 10 lần ➔ pH ↑ 1 đơn vị.' },
+          { id:30, sec:'c3s2', lvl:'vd', q:'Trộn 50,0 mL HCl 0,020 M với 50,0 mL NaOH 0,010 M. pH sau phản ứng là', o:['2,00','2,30','7,00','11,70'], a:1, e:'n(H⁺) = 1,0×10⁻³ mol; n(OH⁻) = 5,0×10⁻⁴ mol ⇒ H⁺ dư 5,0×10⁻⁴ mol trong V_tổng = 0,100 L ⇒ [H⁺] = 5,0×10⁻³ M ⇒ pH = 2,30.', w:['A sai: quên chia cho tổng thể tích 0,100 L (nhầm 0,010 M).','C sai: H⁺ dư nên không trung tính.','D sai: 11,70 là pOH.'], t:'H⁺ dư 5×10⁻⁴ / 0,1 L = 5×10⁻³ M ➔ pH = 2,30.' },
+          { id:31, sec:'c3s3', lvl:'nb', q:'Một hệ đệm acid điển hình gồm', o:['acid mạnh và base mạnh','acid yếu và base liên hợp của nó','hai acid mạnh','muối trung tính và nước'], a:1, e:'Cặp acid yếu và base liên hợp của nó tiêu thụ lượng nhỏ acid hoặc base thêm vào, giúp hạn chế biến thiên pH.', w:['A sai: acid mạnh + base mạnh trung hòa hoàn toàn, không tạo đệm.','C sai: hai acid mạnh không có thành phần trung hòa acid thêm vào.','D sai: muối trung tính không có khả năng đệm.'], t:'Đệm acid = Acid yếu + Base liên hợp.' },
+          { id:32, sec:'c3s3', lvl:'nb', q:'Phương trình Henderson–Hasselbalch cho đệm HA/A⁻ là', o:['pH = pKₐ − log([A⁻]/[HA])','pH = pKₐ + log([A⁻]/[HA])','pH = pKᵦ + log([HA]/[A⁻])','pH = −log Kₐ'], a:1, e:'Đây là dạng logarit của biểu thức Kₐ: pH = pKₐ + log([A⁻]/[HA]) (dấu cộng, base liên hợp ở tử).', w:['A sai: sai dấu trừ (bẫy rất dễ nhầm).','C sai: sai đại lượng pKᵦ và đảo tỉ số.','D sai: thiếu số hạng log([A⁻]/[HA]).'], t:'Henderson–Hasselbalch: pH = pKₐ + log(Base / Acid).' },
+          { id:33, sec:'c3s3', lvl:'vd', q:'Hệ đệm gồm CH₃COOH 0,100 M và CH₃COONa 0,100 M. Biết pKₐ(CH₃COOH) = 4,76. pH của hệ đệm là', o:['2,87','4,76','5,06','9,24'], a:1, e:'Hai cấu tử có nồng độ bằng nhau ([A⁻]/[HA] = 1) nên pH = pKₐ + log(1) = 4,76.', w:['A sai: đây là pH của CH₃COOH 0,1 M đơn lẻ.','C sai: ứng với tỉ số muối/acid = 2.','D sai: lấy nhầm 14 − 4,76.'], t:'Khi [A⁻] = [HA] ➔ pH = pKₐ = 4,76.' },
+          { id:34, sec:'c3s3', lvl:'vd', q:'Hệ đệm gồm CH₃COOH 0,100 M và CH₃COONa 0,200 M. Biết pKₐ = 4,76. pH của hệ đệm xấp xỉ là', o:['4,46','4,76','5,06','5,76'], a:2, e:'pH = 4,76 + log(0,200/0,100) = 4,76 + log 2 = 4,76 + 0,301 ≈ 5,06.', w:['A sai: dùng nhầm dấu trừ (4,76 − 0,301 = 4,46).','B sai: quên cộng log 2.','D sai: cộng nhầm 1 đơn vị.'], t:'Muối nhiều gấp đôi acid ➔ pH = pKₐ + 0,301 = 5,06.' },
+          { id:35, sec:'c3s3', lvl:'vd', q:'Hệ đệm gồm NH₃ 0,100 M và NH₄Cl 0,100 M. Biết Kᵦ(NH₃) = 1,8 × 10⁻⁵. pH của hệ đệm xấp xỉ là', o:['4,74','7,00','9,26','11,13'], a:2, e:'Khi [NH₃] = [NH₄⁺], pOH = pKᵦ = −log(1,8×10⁻⁵) = 4,74 ⇒ pH = 14,00 − 4,74 = 9,26.', w:['A sai: 4,74 là pOH (bẫy rất dễ chọn nhầm!).','B sai: đệm NH₃/NH₄⁺ có tính base (pH > 7).','D sai: đây là pH của NH₃ 0,1 M đơn lẻ.'], t:'Đệm base NH₃/NH₄Cl: tính pOH = pKᵦ = 4,74 ➔ pH = 9,26.' },
+          { id:36, sec:'c3s3', lvl:'vd', q:'Một hệ đệm có 0,010 mol CH₃COOH và 0,020 mol CH₃COONa. Thêm 0,005 mol HCl, coi thể tích không đổi và pKₐ = 4,76. pH sau phản ứng là', o:['4,46','4,76','5,06','5,24'], a:1, e:'H⁺ chuyển CH₃COO⁻ thành CH₃COOH: sau phản ứng n(CH₃COOH) = 0,010 + 0,005 = 0,015 mol; n(CH₃COO⁻) = 0,020 − 0,005 = 0,015 mol ⇒ pH = pKₐ = 4,76.', w:['A sai: trừ nhầm số mol.','C sai: quên phản ứng trung hòa với HCl (giữ nguyên tỉ số 2/1).','D sai: tính sai phép cộng/trừ mol.'], t:'Thêm H⁺ ➔ muối giảm, acid tăng cùng 0,005 mol ➔ hai dạng bằng nhau!' },
+          { id:37, sec:'c3s3', lvl:'vd', q:'Một hệ đệm có 0,020 mol NH₃ và 0,010 mol NH₄Cl. Thêm 0,005 mol HCl, coi thể tích không đổi và pKᵦ(NH₃) = 4,74. pH sau phản ứng là', o:['4,74','7,00','9,26','9,56'], a:2, e:'H⁺ chuyển NH₃ thành NH₄⁺: sau phản ứng n(NH₃) = 0,015 mol và n(NH₄⁺) = 0,015 mol ⇒ pOH = pKᵦ = 4,74 ⇒ pH = 14,00 − 4,74 = 9,26.', w:['A sai: 4,74 là pOH, chưa đổi sang pH.','B sai: không phải trung tính.','D sai: quên trừ 0,005 mol HCl (giữ nguyên tỉ số 2/1).'], t:'Sau phản ứng mỗi dạng 0,015 mol ➔ pOH = 4,74 ➔ pH = 9,26.' },
+          { id:38, sec:'c3s3', lvl:'hieu', q:'Khả năng đệm thường lớn nhất khi', o:['pH rất xa pKₐ','[HA] và [A⁻] gần bằng nhau','dung dịch bị pha loãng vô hạn','chỉ còn acid mạnh'], a:1, e:'Hệ đệm hoạt động tối ưu quanh pH = pKₐ, khi nồng độ hai dạng [HA] và [A⁻] gần bằng nhau.', w:['A sai: xa pKₐ khả năng đệm suy giảm mạnh.','C sai: pha loãng làm giảm dung lượng đệm.','D sai: acid mạnh không tạo đệm.'], t:'Đệm tối ưu ⇔ [HA] ≈ [A⁻] (pH ≈ pKₐ).' },
+          { id:39, sec:'c3s3', lvl:'nb', q:'Khoảng pH làm việc hiệu quả gần đúng của một hệ đệm là', o:['pKₐ ± 0,1','pKₐ ± 1','pKₐ ± 5','chỉ đúng tại pH = 7'], a:1, e:'Trong khoảng pKₐ ± 1, tỉ số [A⁻]/[HA] nằm trong khoảng từ 0,1 đến 10 nên hệ đệm còn hiệu quả.', w:['A sai: quá hẹp.','C sai: quá rộng (vượt xa khả năng đệm).','D sai: khoảng đệm phụ thuộc pKₐ của từng hệ.'], t:'Khoảng đệm hiệu quả = pKₐ ± 1.' },
+          { id:40, sec:'c3s3', lvl:'hieu', q:'Khi pha loãng vừa phải một hệ đệm lý tưởng mà tỉ số [A⁻]/[HA] không đổi', o:['pH gần như không đổi nhưng dung lượng đệm giảm','pH tăng đúng 7 đơn vị','pH giảm đúng 7 đơn vị','dung lượng đệm tăng'], a:0, e:'pH chủ yếu phụ thuộc tỉ số [A⁻]/[HA] nên gần như không đổi; nhưng tổng nồng độ giảm làm khả năng chống acid/base (dung lượng đệm) giảm.', w:['B sai: pH không tăng 7 đơn vị.','C sai: pH không giảm 7 đơn vị.','D sai: bẫy — pha loãng làm dung lượng đệm GIẢM, không tăng.'], t:'Pha loãng đệm: pH không đổi, dung lượng đệm GIẢM.' },
+          { id:41, sec:'c3s4', lvl:'nb', q:'Hệ đệm quan trọng nhất của nước bọt kích thích thường là', o:['H₂CO₃/HCO₃⁻','HCl/Cl⁻','HNO₃/NO₃⁻','NaOH/Na⁺'], a:0, e:'Khi lưu lượng nước bọt tăng (nước bọt kích thích), bicarbonat tăng và cặp H₂CO₃/HCO₃⁻ đóng vai trò nổi bật nhất trong trung hòa acid.', w:['B sai: HCl là acid mạnh, không tạo hệ đệm.','C sai: HNO₃ là acid mạnh, không tạo hệ đệm.','D sai: NaOH là base mạnh, không tạo hệ đệm.'], t:'Nước bọt kích thích ➔ đệm bicarbonat H₂CO₃/HCO₃⁻.' },
+          { id:42, sec:'c3s4', lvl:'hieu', q:'Vai trò phù hợp nhất của hệ phosphat trong môi trường miệng là', o:['không tham gia đệm','góp phần đệm, đặc biệt trong một số điều kiện lưu lượng thấp và tại mảng bám','luôn làm pH giảm về 2','thay thế hoàn toàn bicarbonat'], a:1, e:'Cặp H₂PO₄⁻/HPO₄²⁻ góp phần vào năng lực đệm (đặc biệt khi lưu lượng nước bọt thấp và tại mảng bám), nhưng không thay thế hoàn toàn bicarbonat.', w:['A sai: hệ phosphat có tham gia đệm.','C sai: hệ đệm giữ ổn định pH, không kéo về 2.','D sai: không thay thế hoàn toàn bicarbonat.'], t:'Phosphat: góp phần đệm khi lưu lượng thấp & tại mảng bám.' },
+          { id:43, sec:'c3s4', lvl:'hieu', q:'Khi lưu lượng nước bọt tăng, thay đổi thường gặp là', o:['bicarbonat và pH giảm','bicarbonat và khả năng đệm tăng','mọi hệ đệm biến mất','nguy cơ acid hóa luôn tăng'], a:1, e:'Nước bọt kích thích giàu bicarbonat hơn, làm tăng khả năng đệm và giúp pH khoang miệng phục hồi nhanh sau thử thách acid.', w:['A sai: ngược lại, bicarbonat và pH tăng.','C sai: hệ đệm càng mạnh hơn.','D sai: nguy cơ acid hóa giảm nhờ thanh thải và đệm tốt hơn.'], t:'↑ Lưu lượng nước bọt ➔ ↑ bicarbonat & ↑ khả năng đệm.' },
+          { id:44, sec:'c3s4', lvl:'nb', q:'Đường cong Stephan mô tả', o:['nhiệt độ men răng theo thời gian','pH mảng bám giảm nhanh sau đường rồi phục hồi dần nhờ nước bọt','độ cứng ngà răng theo tuổi','nồng độ thuốc tê trong máu'], a:1, e:'Vi khuẩn mảng bám lên men carbohydrate làm pH hạ nhanh; sau đó thanh thải và hệ đệm nước bọt giúp pH phục hồi dần.', w:['A sai: không mô tả nhiệt độ.','C sai: không mô tả độ cứng ngà răng.','D sai: không liên quan nồng độ thuốc tê.'], t:'Đường cong Stephan = pH mảng bám tụt nhanh sau đường ➔ hồi phục nhờ nước bọt.' },
+          { id:45, sec:'c3s4', lvl:'hieu', q:'Về “pH tới hạn” của men răng, nhận định đúng nhất là', o:['luôn cố định chính xác ở 5,50 cho mọi người','là ngưỡng tuyệt đối không phụ thuộc môi trường','thường được minh họa quanh 5,5 nhưng thay đổi theo thành phần dịch miệng và khoáng răng','bằng 7,00 trong mọi trường hợp'], a:2, e:'Ngưỡng hòa tan men răng không phải hằng số tuyệt đối; nó thay đổi tùy mức bão hòa calcium, phosphate, fluoride và điều kiện tại chỗ.', w:['A sai: không cố định cứng 5,50 cho mọi người.','B sai: phụ thuộc mạnh vào môi trường dịch miệng.','D sai: 7,00 là trung tính, không phải pH tới hạn men răng.'], t:'pH tới hạn: minh họa ~5,5 nhưng KHÔNG cố định!' },
+          { id:46, sec:'c3s4', lvl:'hieu', q:'Khác biệt cơ bản giữa sâu răng và mòn răng do acid là', o:['sâu răng do acid của màng sinh học; mòn răng chủ yếu do acid không do vi khuẩn','cả hai luôn do chải răng mạnh','mòn răng chỉ do base','sâu răng không liên quan pH'], a:0, e:'Sâu răng là quá trình qua trung gian màng sinh học (acid từ vi khuẩn); mòn răng hóa học chủ yếu do acid ngoại sinh hoặc nội sinh không do vi khuẩn.', w:['B sai: chải răng mạnh là mài mòn cơ học.','C sai: mòn răng hóa học do acid, không phải base.','D sai: sâu răng liên quan trực tiếp đến hạ pH mảng bám.'], t:'Sâu = acid vi khuẩn (màng sinh học) ≠ Mòn = acid KHÔNG do vi khuẩn.' },
+          { id:47, sec:'c3s4', lvl:'hieu', q:'Hai đồ uống có cùng pH ban đầu nhưng khả năng gây mòn khác nhau. Giải thích hợp lý nhất là', o:['pH là yếu tố duy nhất','độ acid chuẩn độ, loại acid, khả năng tạo phức và hàm lượng calcium/phosphate có thể khác','màu đồ uống quyết định hoàn toàn','nhiệt độ không bao giờ ảnh hưởng'], a:1, e:'pH chỉ phản ánh acid tự do tức thời; tổng lượng base cần trung hòa (độ acid chuẩn độ), loại acid, khả năng tạo phức và hàm lượng Ca/phosphate chi phối khả năng hòa tan khoáng.', w:['A sai: pH không phải yếu tố duy nhất.','C sai: màu sắc không quyết định khả năng gây mòn.','D sai: nhiệt độ có thể ảnh hưởng tốc độ hòa tan.'], t:'4 yếu tố ngoài pH: độ acid chuẩn độ, loại acid, tạo phức, Ca/phosphate.' },
+          { id:48, sec:'c3s4', lvl:'vd', q:'Thuốc tê base yếu có pKₐ = 7,80. Ở mô có pH = 7,00, phần trăm dạng base không ion hóa B xấp xỉ là', o:['1,6%','13,7%','50,0%','86,3%'], a:1, e:'[B]/[BH⁺] = 10^(pH − pKₐ) = 10^(7,00 − 7,80) = 10^(−0,80) ≈ 0,158 ⇒ %B = 0,158 / (1 + 0,158) × 100% ≈ 13,7%.', w:['A sai: tính sai số mũ.','C sai: 50% chỉ đạt khi pH = pKₐ = 7,80.','D sai: 86,3% là phần trăm dạng ion hóa BH⁺ (bẫy ngược!).'], t:'r = 10^(7,0−7,8) = 0,158 ➔ %B = 0,158/1,158 ≈ 13,7%.' },
+          { id:49, sec:'c3s4', lvl:'hieu', q:'Thuốc tê tại vùng viêm thường khởi phát chậm hoặc kém hiệu quả hơn vì', o:['pH thấp làm tăng dạng ion hóa BH⁺, giảm phần base đi qua màng','pH thấp làm mọi thuốc tê phân hủy ngay','mô viêm không có dây thần kinh','acid làm tăng hoàn toàn dạng không ion hóa'], a:0, e:'Với thuốc tê base yếu, môi trường acid vùng viêm dịch chuyển cân bằng về dạng ion hóa BH⁺, làm giảm phần base B tan trong lipid khuếch tán qua màng thần kinh.', w:['B sai: thuốc tê không bị phân hủy ngay lập tức.','C sai: mô viêm vẫn có dây thần kinh (thậm chí nhạy cảm đau).','D sai: ngược bản chất — acid làm tăng dạng ion hóa BH⁺.'], t:'Mô viêm (pH ↓) ➔ BH⁺ ↑ ➔ B qua màng ↓ ➔ tê chậm/kém.' },
+          { id:50, sec:'c3s4', lvl:'hieu', q:'Biện pháp nào phù hợp nhất để giảm thời gian răng tiếp xúc với pH thấp sau ăn đường?', o:['tăng tần suất nhấm nháp đồ ngọt','kích thích tiết nước bọt, hạn chế tần suất đường và duy trì vệ sinh mảng bám','giữ đồ uống acid lâu trong miệng','chải mạnh ngay sau mỗi lần uống acid'], a:1, e:'Giảm tần suất thử thách acid, tăng thanh thải/đệm nước bọt và kiểm soát mảng bám giúp pH phục hồi nhanh.', w:['A sai: tăng tần suất nhấm nháp giữ pH mảng bám ở mức thấp kéo dài.','C sai: kéo dài thời gian tiếp xúc acid.','D sai: bẫy lâm sàng — chải mạnh ngay sau uống acid làm tăng mất mô men đã mềm hóa!'], t:'Tuyệt đối KHÔNG chải răng mạnh ngay sau uống acid!' }
+        ],
+        formulas: [
+          { code:'D1', group:'Acid mạnh', name:'pH acid mạnh đơn chức', expr:'pH = −log(C)', note:'HCl, HNO₃; loãng 10 lần ➔ pH ↑ 1 đơn vị.' },
+          { code:'D2', group:'Base mạnh', name:'pH base mạnh', expr:'pOH = −log[OH⁻]; pH = 14,00 − pOH', note:'Ba(OH)₂ có [OH⁻] = 2C (nhớ nhân 2!).' },
+          { code:'D3', group:'Acid 2 nấc', name:'H₂SO₄ phân ly hoàn toàn', expr:'[H₃O⁺] ≈ 2C ➔ pH = −log(2C)', note:'Câu 16: 5×10⁻³ M ➔ [H⁺] = 10⁻² M ➔ pH = 2,00.' },
+          { code:'D4', group:'Ngoại lệ', name:'Acid mạnh cực loãng', expr:'HCl 1,0×10⁻⁸ M ➔ pH ≈ 6,98', note:'Phải xét tự ion hóa của nước; không bao giờ ra 8,00.' },
+          { code:'D5', group:'Trộn dd', name:'Trung hòa acid + base mạnh', expr:'C_dư = n_dư / V_tổng(L)', note:'Luôn chia cho tổng thể tích sau trộn (Câu 15, 30).' },
+          { code:'D6', group:'Acid yếu', name:'pH & Kₐ acid yếu', expr:'[H⁺] ≈ √(Kₐ·C); Kₐ = x²/(C − x)', note:'CH₃COOH 0,1 M (Kₐ=1,8×10⁻⁵) ➔ pH = 2,87.' },
+          { code:'D7', group:'Base yếu', name:'pH base yếu', expr:'[OH⁻] ≈ √(Kᵦ·C); pH = 14 − pOH', note:'NH₃ 0,1 M (Kᵦ=1,8×10⁻⁵) ➔ pOH = 2,87 ➔ pH = 11,13.' },
+          { code:'D8', group:'Liên hợp', name:'Quan hệ Kₐ · Kᵦ', expr:'Kₐ · Kᵦ = Kᵥ = 1,0 × 10⁻¹⁴', note:'Kₐ = 1,8×10⁻⁵ ➔ Kᵦ = 5,6×10⁻¹⁰ (Câu 22).' },
+          { code:'D9', group:'Độ điện ly', name:'Tính từ α', expr:'[H⁺] = α · C', note:'Đổi % sang thập phân: 1,0% = 0,010 (Câu 27).' },
+          { code:'D10', group:'Hoạt độ', name:'pH theo hoạt độ γ', expr:'a = γ·[H₃O⁺]; pH = −log(a)', note:'γ = 0,80; [H⁺] = 10⁻² ➔ pH = 2,10 (Câu 28).' },
+          { code:'D11', group:'Hệ đệm', name:'Henderson–Hasselbalch (acid)', expr:'pH = pKₐ + log([A⁻]/[HA])', note:'Dấu CỘNG; khoảng đệm hiệu quả: pKₐ ± 1.' },
+          { code:'D12', group:'Hệ đệm', name:'Đệm base NH₃/NH₄Cl', expr:'pOH = pKᵦ + log([BH⁺]/[B]); pH = 14 − pOH', note:'[NH₃]=[NH₄⁺] ➔ pOH = 4,74 ➔ pH = 9,26.' },
+          { code:'D13', group:'Nha khoa', name:'% dạng base thuốc tê B', expr:'r = 10^(pH − pKₐ); %B = r/(1+r)×100%', note:'pKₐ = 7,80 ở pH = 7,00 ➔ %B ≈ 13,7% (Câu 48).' }
+        ],
+        dentalMap: [
+          { title:'1. Đệm nước bọt kích thích (C.41, 43)', theory:'Cặp liên hợp H₂CO₃/HCO₃⁻ (HCO₃⁻ lưỡng tính).', clinic:'Lưu lượng nước bọt ↑ ➔ bicarbonat ↑ & khả năng đệm ↑ ➔ phục hồi pH nhanh sau ăn.' },
+          { title:'2. Hệ đệm phosphat (C.42)', theory:'Cặp liên hợp H₂PO₄⁻/HPO₄²⁻.', clinic:'Góp phần đệm khi lưu lượng nước bọt thấp và tại mảng bám (không thay thế hoàn toàn bicarbonat).' },
+          { title:'3. Đường cong Stephan (C.44)', theory:'Vi khuẩn lên men đường sinh acid làm tụt pH.', clinic:'pH mảng bám giảm nhanh sau đường rồi phục hồi dần nhờ thanh thải và đệm nước bọt.' },
+          { title:'4. pH tới hạn men răng (C.45)', theory:'Cân bằng hòa tan khoáng phụ thuộc hoạt độ ion tại chỗ.', clinic:'Minh họa quanh 5,5 nhưng thay đổi tùy mức bão hòa Ca, phosphat, fluor và dịch miệng.' },
+          { title:'5. Sâu răng vs Mòn răng (C.46)', theory:'Nguồn gốc acid khác nhau.', clinic:'Sâu răng: acid từ màng sinh học (vi khuẩn). Mòn răng: chủ yếu acid không do vi khuẩn (ngoại/nội sinh).' },
+          { title:'6. Đồ uống cùng pH gây mòn khác nhau (C.47)', theory:'pH chỉ phản ánh H⁺ tự do tức thời.', clinic:'Khác nhau do độ acid chuẩn độ, loại acid, khả năng tạo phức và hàm lượng Ca/phosphate.' },
+          { title:'7. Thuốc tê tại mô viêm (C.48, 49)', theory:'Henderson–Hasselbalch cho cặp B/BH⁺.', clinic:'Mô viêm pH thấp ➔ ↑ BH⁺ (ion hóa), ↓ B (qua màng lipid) ➔ khởi phát chậm/kém hiệu quả.' },
+          { title:'8. Dự phòng sau thử thách acid (C.50)', theory:'Giảm thời gian pH < pH tới hạn.', clinic:'Kích thích nước bọt, giảm tần suất đường, vệ sinh mảng bám; KHÔNG chải mạnh ngay sau uống acid.' }
+        ],
+        flashcards: [
+          { id:'c3f1', sec:'c3s1', front:'Vì sao nước hòa tan tốt nhiều chất ion?', back:'Nước có hằng số điện môi lớn và tạo lớp hydrat hóa quanh ion.' },
+          { id:'c3f2', sec:'c3s1', front:'Phân biệt Acid Brønsted–Lowry và Acid Lewis?', back:'Brønsted–Lowry: acid CHO proton (H⁺). Lewis: acid NHẬN cặp electron (VD: BF₃).' },
+          { id:'c3f3', sec:'c3s1', front:'Vì sao HCO₃⁻ lưỡng tính & ứng dụng Nha khoa?', back:'Nhận H⁺ ➔ H₂CO₃, cho H⁺ ➔ CO₃²⁻. Cặp H₂CO₃/HCO₃⁻ là đệm chính của nước bọt kích thích.' },
+          { id:'c3f4', sec:'c3s1', front:'Khi nhiệt độ thay đổi, pH trung tính có luôn bằng 7 không?', back:'KHÔNG! Kᵥ phụ thuộc nhiệt độ nên pH trung tính có thể khác 7 (chỉ điều kiện [H₃O⁺] = [OH⁻] luôn đúng).' },
+          { id:'c3f5', sec:'c3s2', front:'Ngoại lệ: pH của HCl 1,0 × 10⁻⁸ M ở 25 °C?', back:'pH ≈ 6,98 (vẫn hơi acid vì phải xét sự tự ion hóa của nước; KHÔNG phải 8,00!).' },
+          { id:'c3f6', sec:'c3s2', front:'Cặp đối xứng CH₃COOH 0,1 M vs NH₃ 0,1 M (cùng K = 1,8×10⁻⁵)?', back:'CH₃COOH: pH = 2,87 | NH₃: pOH = 2,87 ➔ pH = 11,13.' },
+          { id:'c3f7', sec:'c3s2', front:'Cặp đối xứng NH₄Cl 0,1 M vs CH₃COONa 0,1 M (cùng K = 5,6×10⁻¹⁰)?', back:'NH₄Cl: pH = 5,13 (acid) | CH₃COONa: pOH = 5,13 ➔ pH = 8,87 (base).' },
+          { id:'c3f8', sec:'c3s2', front:'Công thức tính pH theo hoạt độ γ?', back:'a(H₃O⁺) = γ·[H₃O⁺] ➔ pH = −log a.' },
+          { id:'c3f9', sec:'c3s3', front:'Phương trình Henderson–Hasselbalch & khoảng đệm hiệu quả?', back:'pH = pKₐ + log([A⁻]/[HA]). Đệm tối ưu khi [A⁻] ≈ [HA]; khoảng hiệu quả: pKₐ ± 1.' },
+          { id:'c3f10', sec:'c3s3', front:'Pha loãng vừa phải hệ đệm giữ nguyên [A⁻]/[HA] thì sao?', back:'pH gần như không đổi nhưng dung lượng đệm GIẢM.' },
+          { id:'c3f11', sec:'c3s4', front:'Hệ đệm chính của nước bọt kích thích là gì?', back:'H₂CO₃/HCO₃⁻ (khi lưu lượng tăng ➔ bicarbonat & khả năng đệm tăng).' },
+          { id:'c3f12', sec:'c3s4', front:'Vai trò của hệ đệm phosphat trong miệng?', back:'Góp phần đệm, đặc biệt khi lưu lượng nước bọt thấp và tại mảng bám (không thay thế hoàn toàn bicarbonat).' },
+          { id:'c3f13', sec:'c3s4', front:'Đường cong Stephan mô tả hiện tượng gì?', back:'pH mảng bám giảm nhanh sau ăn đường rồi phục hồi dần nhờ thanh thải và đệm nước bọt.' },
+          { id:'c3f14', sec:'c3s4', front:'Khác biệt cơ bản giữa sâu răng và mòn răng do acid?', back:'Sâu răng: do acid của màng sinh học (vi khuẩn). Mòn răng: chủ yếu do acid không do vi khuẩn.' },
+          { id:'c3f15', sec:'c3s4', front:'Tại sao thuốc tê tại vùng viêm kém hiệu quả hơn?', back:'pH thấp làm ↑ dạng ion hóa BH⁺, ↓ dạng base không ion hóa B tan trong lipid đi qua màng.' },
+          { id:'c3f16', sec:'c3s4', front:'Biện pháp giảm thời gian tiếp xúc pH thấp sau ăn đường?', back:'Kích thích tiết nước bọt, hạn chế tần suất đường, vệ sinh mảng bám (không chải mạnh ngay sau uống acid).' }
+        ]
+      }
+    ];
+
+    /* =========================================================================
+       4. STATE & 3-LAYER PERSISTENCE
+       ========================================================================= */
+    var STORAGE_KEY = 'chemdent_quest_pro_v3';
+    var TARGET_META = {
+      'Pass': { minAcc: 60, minDay: 15, desc: 'Nắm chắc lý thuyết cơ bản & đạt chuẩn qua môn.' },
+      'C':    { minAcc: 70, minDay: 20, desc: 'Vững kiến thức nền + làm tốt bài tập cơ bản.' },
+      'B':    { minAcc: 80, minDay: 25, desc: 'Thành thạo công thức & liên hệ lâm sàng Nha khoa.' },
+      'A':    { minAcc: 90, minDay: 35, desc: 'Ưu tiên câu Vận dụng/Tính toán & diệt sạch bẫy đề.', priorityVd: true },
+      'A+':   { minAcc: 95, minDay: 45, desc: 'Chế độ Thủ khoa: ưu tiên câu khó, chuẩn đạt ≥ 95%.', priorityVd: true }
+    };
+
+    var DEFAULT_STATE = {
+      onboarded: false,
+      theme: 'light',
+      activeTab: 'ch2',
+      roadmap: { days: 7, target: 'A', freeUnlock: false },
+      xp: 0,
+      streak: 1,
+      curStreak: 0,
+      bestStreak: 0,
+      answered: {},       // key: "ch2::1" -> { ok, lastOpt }
+      mistakes: {},       // key: "ch2::1" -> { chapId, qId, sec, wrongCount, lastWrong, consecutiveOk, at }
+      mistakeGrad: 2,     // 1 or 2 consecutive correct to remove
+      questProgress: {},  // key: "ch2::c2s1" -> { done, bestAcc }
+      fcKnown: {},        // key: "c2f1" -> true
+      examHistory: [],
+      customChapters: []
+    };
+
+    var storageOk = false;
+    var state = loadStateSafe();
+
+    function loadStateSafe() {
+      try {
+        var testKey = '__cd_test__';
+        localStorage.setItem(testKey, '1');
+        localStorage.removeItem(testKey);
+        storageOk = true;
+        var raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return JSON.parse(JSON.stringify(DEFAULT_STATE));
+        var parsed = JSON.parse(raw);
+        var merged = Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), parsed);
+        merged.roadmap = Object.assign({}, DEFAULT_STATE.roadmap, parsed.roadmap || {});
+        return merged;
+      } catch (e) {
+        storageOk = false;
+        return JSON.parse(JSON.stringify(DEFAULT_STATE));
+      }
+    }
+
+    function saveStateSafe() {
+      if (!storageOk) return;
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        storageOk = false;
+      }
+    }
+
+    /* =========================================================================
+       5. RUNTIME UI STATE
+       ========================================================================= */
+    var view = state.onboarded ? 'home' : 'onboarding';
+    var questRun = null;
+    var examRun = { stage: 'setup', source: 'ch2', shuffleQ: false, shuffleOpt: false, items: [], answers: {}, flags: {}, idx: 0, remSec: 3600, timerId: null, paused: false, result: null, reviewFilter: 'all' };
+    var mistakeUI = { chapFilter: 'all', secFilter: 'all', sortBy: 'count', expanded: {} };
+    var fcUI = { chapId: 'ch2', filter: 'all', idx: 0, flipped: false };
+    var formUI = { chapId: 'ch2', search: '' };
+    var calcAns = 0;
+
+    function getAllChapters() {
+      return CHAPTERS_DATA.concat(state.customChapters || []);
+    }
+
+    function getChapterById(id) {
+      var list = getAllChapters();
+      for (var i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
+      return list[0];
+    }
+
+    function qKey(chapId, qId) { return chapId + '::' + qId; }
+
+    function getLevelInfo() {
+      var lv = Math.floor((state.xp || 0) / 150) + 1;
+      var inLv = (state.xp || 0) % 150;
+      return { level: lv, inLv: inLv, need: 150 };
+    }
+
+    function getChapterMastery(chapId) {
+      var chap = getChapterById(chapId);
+      var total = chap.questions.length;
+      var correct = 0;
+      for (var i = 0; i < total; i++) {
+        var rec = state.answered[qKey(chap.id, chap.questions[i].id)];
+        if (rec && rec.ok) correct++;
+      }
+      return { correct: correct, total: total, pct: total ? Math.round((correct / total) * 100) : 0 };
+    }
+
+    function getOverallMastery() {
+      var chaps = getAllChapters();
+      var total = 0, correct = 0;
+      for (var i = 0; i < chaps.length; i++) {
+        var m = getChapterMastery(chaps[i].id);
+        total += m.total; correct += m.correct;
+      }
+      return { correct: correct, total: total, pct: total ? Math.round((correct / total) * 100) : 0 };
+    }
+
+    function getBadges() {
+      var doneQuests = Object.keys(state.questProgress).filter(function (k) { return state.questProgress[k] && state.questProgress[k].done; }).length;
+      var mCount = Object.keys(state.mistakes).length;
+      var m2 = getChapterMastery('ch2');
+      var m3 = getChapterMastery('ch3');
+      return [
+        { icon: '🌱', name: 'Chặng đầu tiên', desc: 'Hoàn thành 1 chặng bất kỳ', earned: doneQuests >= 1 },
+        { icon: '🔥', name: 'Chuỗi 5 câu đúng', desc: 'Đạt chuỗi 5 câu đúng liên tiếp', earned: (state.bestStreak || 0) >= 5 },
+        { icon: '🧹', name: 'Sạch sổ câu sai', desc: 'Sổ câu sai về 0 sau khi học', earned: mCount === 0 && Object.keys(state.answered).length >= 5 },
+        { icon: '🏆', name: 'Bậc thầy Chương 2', desc: 'Chinh phục 100% Chương 2', earned: m2.pct === 100 },
+        { icon: '💎', name: 'Bậc thầy Chương 3', desc: 'Chinh phục 100% Chương 3', earned: m3.pct === 100 }
+      ];
+    }
+
+    function logAnswer(chapId, q, chosenIdx, isMistakeMode) {
+      var k = qKey(chapId, q.id);
+      var ok = chosenIdx === q.a;
+      var gainedXp = 0;
+      state.answered[k] = { ok: ok, lastOpt: chosenIdx };
+
+      if (ok) {
+        gainedXp = isMistakeMode ? 5 : 10;
+        state.xp = (state.xp || 0) + gainedXp;
+        state.curStreak = (state.curStreak || 0) + 1;
+        if (state.curStreak > (state.bestStreak || 0)) state.bestStreak = state.curStreak;
+
+        if (state.mistakes[k]) {
+          state.mistakes[k].consecutiveOk = (state.mistakes[k].consecutiveOk || 0) + 1;
+          if (state.mistakes[k].consecutiveOk >= (state.mistakeGrad || 2)) {
+            delete state.mistakes[k];
+            toast('🎉 Đã gỡ Câu ' + q.id + ' khỏi Sổ tay câu sai!', 'ok');
+          }
+        }
+      } else {
+        state.curStreak = 0;
+        var prev = state.mistakes[k] || { chapId: chapId, qId: q.id, sec: q.sec, wrongCount: 0, consecutiveOk: 0 };
+        prev.wrongCount += 1;
+        prev.lastWrong = chosenIdx;
+        prev.consecutiveOk = 0;
+        prev.at = Date.now();
+        state.mistakes[k] = prev;
+      }
+      saveStateSafe();
+      return { ok: ok, gainedXp: gainedXp };
+    }
+
+    /* =========================================================================
+       6. SAFE NAVIGATION & MODALS
+       ========================================================================= */
+    function isMidSession() {
+      if (view === 'quest' && questRun && questRun.stage === 'quiz' && Object.keys(questRun.answers).length > 0 && Object.keys(questRun.answers).length < questRun.items.length) return true;
+      if (view === 'exam' && examRun.stage === 'running') return true;
+      return false;
+    }
+
+    function navigate(nextView, force) {
+      if (!force && nextView !== view && isMidSession()) {
+        openModal(
+          '<h3 style="font-weight:900;margin-bottom:8px;">⚠️ Bạn đang làm bài dở!</h3>' +
+          '<p style="color:var(--text-muted);margin-bottom:16px;">Nếu thoát ngay bây giờ, phiên làm bài hiện tại sẽ kết thúc. Bạn có chắc muốn về trang chủ không?</p>' +
+          '<div class="row" style="justify-content:flex-end;">' +
+            '<button class="btn btn-outline btn-sm" onclick="closeModal()">Ở lại làm tiếp</button>' +
+            '<button class="btn btn-coral btn-sm" onclick="closeModal();stopExamTimer();navigate(\'' + nextView + '\', true);">Xác nhận thoát</button>' +
+          '</div>'
+        );
+        return;
+      }
+      if (view === 'exam' && nextView !== 'exam') stopExamTimer();
+      view = nextView;
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function openModal(html) {
+      document.getElementById('modalBox').innerHTML = html;
+      document.getElementById('modalBackdrop').classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('modalBackdrop').classList.remove('open');
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', state.theme);
+      saveStateSafe();
+      renderTopbar();
+    }
+
+    /* =========================================================================
+       7. RENDER TOPBAR
+       ========================================================================= */
+    function renderTopbar() {
+      var tb = document.getElementById('topbar');
+      var lv = getLevelInfo();
+      var savePill = storageOk
+        ? '<button class="pill pill-ok" onclick="openBackupModal()" title="Mở Sao lưu & Đồng bộ">💾 Đã lưu tự động</button>'
+        : '<button class="pill pill-warn" onclick="openBackupModal()" title="Bấm để Sao lưu ngay">⚠️ Chế độ tạm – Hãy Sao lưu</button>';
+
+      var left = view !== 'onboarding'
+        ? '<button class="home-btn" onclick="navigate(\'home\')">🏠 Về trang chủ</button>'
+        : '<div class="brand-title">🦷 ChemDent Quest Pro</div>';
+
+      tb.innerHTML =
+        '<div class="top-left">' + left + savePill + '</div>' +
+        '<div class="top-right">' +
+          '<span class="pill pill-mint">⭐ Lv.' + lv.level + ' • ' + (state.xp || 0) + ' XP</span>' +
+          '<span class="pill pill-indigo">🔥 Chuỗi: ' + (state.curStreak || 0) + '</span>' +
+          '<button class="icon-btn" onclick="openBackupModal()" title="Lưu & Đồng bộ">☁️</button>' +
+          '<button class="icon-btn" onclick="toggleTheme()" title="Đổi giao diện Sáng / Tối">' + (state.theme === 'dark' ? '☀️' : '🌙') + '</button>' +
+        '</div>';
+    }
+
+    /* =========================================================================
+       8. VIEW: ONBOARDING & ADAPTIVE ROADMAP
+       ========================================================================= */
+    function renderOnboarding(el) {
+      var daysOpts = [
+        { d: 1, label: '1 ngày (Cấp tốc)' },
+        { d: 3, label: '3 ngày' },
+        { d: 7, label: '7 ngày' },
+        { d: 14, label: '14 ngày' }
+      ];
+      var targets = ['Pass', 'C', 'B', 'A', 'A+'];
+      var tm = TARGET_META[state.roadmap.target] || TARGET_META['A'];
+
+      var dayHtml = daysOpts.map(function (o) {
+        var act = state.roadmap.days === o.d ? ' active' : '';
+        return '<button class="choice-card' + act + '" onclick="state.roadmap.days=' + o.d + ';renderAll();"><div style="font-weight:900;">' + o.label + '</div></button>';
+      }).join('');
+
+      var targetHtml = targets.map(function (t) {
+        var act = state.roadmap.target === t ? ' active' : '';
+        var m = TARGET_META[t];
+        return '<button class="choice-card' + act + '" onclick="state.roadmap.target=\'' + t + '\';renderAll();">' +
+          '<div style="font-weight:900;font-size:1.05rem;">' + t + '</div>' +
+          '<div style="font-size:0.78rem;color:var(--text-muted);">Chuẩn ≥ ' + m.minAcc + '%</div>' +
+        '</button>';
+      }).join('');
+
+      el.innerHTML =
+        '<div class="stack" style="max-width:780px;margin:0 auto;">' +
+          '<div class="hero" style="margin-bottom:0;">' +
+            '<div class="row" style="gap:14px;">' +
+              renderMinti('happy', 'lg') +
+              '<div>' +
+                '<span class="pill" style="background:rgba(255,255,255,0.2);color:#fff;border:none;margin-bottom:6px;">ChemDent Quest Pro • 100 câu gốc Ch.2 &amp; Ch.3</span>' +
+                '<h1 style="font-size:1.55rem;font-weight:900;line-height:1.25;">Chào bạn! Mình là Minti 🦷</h1>' +
+                '<p style="opacity:0.92;font-size:0.9rem;margin-top:4px;">Thiết lập lộ trình ôn thi Hóa học Nha khoa cá nhân hóa chỉ trong 10 giây.</p>' +
+              '</div>' +
+            '</div>' +
+            '<button class="btn btn-ghost-white btn-sm" onclick="finishOnboarding()">⚡ Vào học ngay</button>' +
+          '</div>' +
+
+          '<div class="card stack">' +
+            '<div>' +
+              '<h2 style="font-size:1.05rem;font-weight:900;margin-bottom:8px;">Bước 1: Bạn muốn chinh phục môn này trong bao lâu?</h2>' +
+              '<div class="grid-4">' + dayHtml + '</div>' +
+              '<div class="row" style="margin-top:10px;">' +
+                '<span style="font-size:0.86rem;font-weight:700;color:var(--text-muted);">Hoặc tự nhập số ngày:</span>' +
+                '<input type="number" min="1" max="90" class="input" style="width:90px;" value="' + state.roadmap.days + '" onchange="state.roadmap.days=Math.max(1,Math.min(90,Number(this.value)||7));renderAll();" />' +
+              '</div>' +
+            '</div>' +
+
+            '<div>' +
+              '<h2 style="font-size:1.05rem;font-weight:900;margin-bottom:8px;">Bước 2: Mục tiêu điểm số của bạn là gì?</h2>' +
+              '<div class="grid-4" style="grid-template-columns:repeat(auto-fit,minmax(120px,1fr));">' + targetHtml + '</div>' +
+            '</div>' +
+
+            '<div class="card-soft">' +
+              '<div style="font-weight:900;color:var(--mint-text);margin-bottom:4px;">🎯 Adaptive Difficulty — Mục tiêu ' + esc(state.roadmap.target) + '</div>' +
+              '<div style="font-size:0.88rem;">' + esc(tm.desc) + ' • Ước tính <strong>~' + tm.minDay + ' phút/ngày</strong> trong <strong>' + state.roadmap.days + ' ngày</strong>.</div>' +
+              (tm.priorityVd ? '<div style="font-size:0.82rem;color:var(--coral);font-weight:700;margin-top:4px;">⚡ Đã bật chế độ ưu tiên câu Vận dụng / Tính toán &amp; Bẫy đề lên đầu mỗi chặng!</div>' : '') +
+            '</div>' +
+
+            '<button class="btn btn-primary" onclick="finishOnboarding()">🚀 Tạo lộ trình học ngay</button>' +
+          '</div>' +
+        '</div>';
+    }
+
+    function finishOnboarding() {
+      state.onboarded = true;
+      saveStateSafe();
+      navigate('home', true);
+      toast('🎉 Lộ trình đã sẵn sàng! Chúc bạn chinh phục điểm tối đa!', 'ok');
+    }
+
+    /* =========================================================================
+       9. VIEW: DASHBOARD (HOME)
+       ========================================================================= */
+    function buildQuestsForChapter(chap) {
+      var list = chap.sections.map(function (s, idx) {
+        return { id: s.id, name: s.name, range: s.range, estMin: s.estMin, dayLabel: 'CHẶNG ' + (idx + 1) };
+      });
+      list.push({
+        id: chap.id + '-final',
+        name: 'V. Chặng Tổng Ôn ' + chap.code + ' (' + chap.questions.length + ' câu)',
+        range: 'Toàn bộ ' + chap.questions.length + ' câu',
+        estMin: 35,
+        dayLabel: 'BOSS FINAL'
+      });
+      return list;
+    }
+
+    function renderHome(el) {
+      var chaps = getAllChapters();
+      var isBoth = state.activeTab === 'both';
+      var activeChap = isBoth ? chaps[0] : getChapterById(state.activeTab);
+      var mCount = Object.keys(state.mistakes).length;
+      var overall = getOverallMastery();
+      var lv = getLevelInfo();
+      var badges = getBadges();
+      var tm = TARGET_META[state.roadmap.target] || TARGET_META['A'];
+
+      // Chapter Switcher Tabs
+      var tabBtns = chaps.map(function (c) {
+        var act = state.activeTab === c.id ? ' active' : '';
+        return '<button class="tab-btn' + act + '" onclick="state.activeTab=\'' + esc(c.id) + '\';saveStateSafe();renderAll();">' + esc(c.shortTitle || (c.code + ' (' + c.questions.length + ' câu)')) + '</button>';
+      }).join('');
+      tabBtns += '<button class="tab-btn' + (isBoth ? ' active' : '') + '" onclick="state.activeTab=\'both\';saveStateSafe();renderAll();">🔥 Tổng hợp Ch.2 + Ch.3 (' + overall.total + ' câu)</button>';
+
+      // Build Roadmap HTML
+      var roadmapHtml = '';
+      if (isBoth) {
+        roadmapHtml = chaps.map(function (c) {
+          var cm = getChapterMastery(c.id);
+          return '<div class="quest-card open">' +
+            '<div class="row">' +
+              '<div class="quest-num">' + esc(c.code.replace('Chương ', 'C')) + '</div>' +
+              '<div>' +
+                '<div style="font-weight:900;">' + esc(c.code) + ': ' + esc(c.title) + '</div>' +
+                '<div style="font-size:0.82rem;color:var(--text-muted);">Đã chinh phục: <strong>' + cm.correct + '/' + cm.total + ' câu (' + cm.pct + '%)</strong></div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="row">' +
+              '<button class="btn btn-outline btn-sm" onclick="state.activeTab=\'' + esc(c.id) + '\';saveStateSafe();renderAll();">🗺️ Xem các chặng</button>' +
+              '<button class="btn btn-primary btn-sm" onclick="startQuest(\'' + esc(c.id) + '\', \'' + esc(c.id) + '-final\')">🚀 Tổng ôn ' + esc(c.code) + '</button>' +
+            '</div>' +
+          '</div>';
+        }).join('');
+      } else {
+        var quests = buildQuestsForChapter(activeChap);
+        roadmapHtml = quests.map(function (qu, idx) {
+          var key = activeChap.id + '::' + qu.id;
+          var qp = state.questProgress[key] || { done: false, bestAcc: 0 };
+          var prevKey = idx > 0 ? (activeChap.id + '::' + quests[idx - 1].id) : null;
+          var prevDone = idx === 0 || (state.questProgress[prevKey] && state.questProgress[prevKey].done);
+          var unlocked = state.roadmap.freeUnlock || prevDone || qp.done;
+          var cls = qp.done ? 'done' : unlocked ? 'open' : 'locked';
+          var stBadge = qp.done
+            ? '<span class="pill pill-ok">✅ Hoàn thành (' + qp.bestAcc + '%)</span>'
+            : unlocked ? '<span class="pill pill-mint">🔓 Đang mở</span>' : '<span class="pill">🔒 Đang khóa</span>';
+
+          return '<div class="quest-card ' + cls + '">' +
+            '<div class="row" style="flex:1;min-width:230px;">' +
+              '<div class="quest-num">' + (qp.done ? '✓' : (idx + 1)) + '</div>' +
+              '<div>' +
+                '<div class="row" style="gap:6px;margin-bottom:4px;">' +
+                  '<span class="pill pill-indigo">' + esc(qu.dayLabel) + '</span>' + stBadge +
+                  '<span style="font-size:0.78rem;color:var(--text-soft);font-weight:700;">' + esc(qu.range) + ' • ~' + qu.estMin + 'p</span>' +
+                '</div>' +
+                '<div style="font-weight:800;font-size:0.96rem;">' + esc(qu.name) + '</div>' +
+              '</div>' +
+            '</div>' +
+            '<button class="btn ' + (qp.done ? 'btn-outline' : 'btn-primary') + ' btn-sm"' + (unlocked ? '' : ' disabled') + ' onclick="startQuest(\'' + esc(activeChap.id) + '\', \'' + esc(qu.id) + '\')">' +
+              (qp.done ? '🔁 Ôn lại' : unlocked ? '🚀 Vào chặng' : '🔒 Khóa') +
+            '</button>' +
+          '</div>';
+        }).join('');
+      }
+
+      var chapMast = isBoth ? overall : getChapterMastery(activeChap.id);
+
+      el.innerHTML =
+        '<div class="hero">' +
+          '<div class="row" style="gap:14px;">' +
+            renderMinti(mCount === 0 && overall.correct > 0 ? 'celebrate' : 'happy') +
+            '<div>' +
+              '<div class="row" style="gap:6px;margin-bottom:4px;">' +
+                '<span class="pill" style="background:rgba(255,255,255,0.2);color:#fff;border:none;">Mục tiêu: ' + esc(state.roadmap.target) + ' (≥' + tm.minAcc + '%)</span>' +
+                '<span class="pill" style="background:rgba(255,255,255,0.2);color:#fff;border:none;">Lộ trình ' + state.roadmap.days + ' ngày</span>' +
+              '</div>' +
+              '<h1 style="font-size:1.35rem;font-weight:900;line-height:1.25;">' + (isBoth ? 'Tổng hợp Hóa học Nha khoa (Chương 2 &amp; Chương 3)' : esc(activeChap.code + ': ' + activeChap.title)) + '</h1>' +
+              '<p style="opacity:0.9;font-size:0.86rem;margin-top:4px;">' + (isBoth ? 'Trọn bộ 100 câu hỏi gốc kèm giải thích 4 chiều &amp; liên kết lâm sàng.' : esc(activeChap.description)) + '</p>' +
+            '</div>' +
+          '</div>' +
+          '<div class="row">' +
+            '<button class="btn btn-ghost-white btn-sm" onclick="navigate(\'onboarding\')">⚙️ Đổi lộ trình</button>' +
+            '<button class="btn btn-sm" style="background:#fff;color:var(--mint-text);" onclick="openBackupModal()">💾 Lưu &amp; Đồng bộ</button>' +
+          '</div>' +
+        '</div>' +
+
+        /* CHAPTER SWITCHER + IMPORT */
+        '<div class="row-between" style="margin-bottom:16px;">' +
+          '<div class="tabs">' + tabBtns + '</div>' +
+          '<button class="btn btn-outline btn-sm" onclick="openImportChapterModal()">➕ Nạp Chương mới (Import JSON)</button>' +
+        '</div>' +
+
+        /* 4 QUICK TOOLS */
+        '<div class="grid-4" style="margin-bottom:16px;">' +
+          '<div class="card card-hover" style="cursor:pointer;" onclick="navigate(\'mistakes\')">' +
+            '<div class="row-between"><span style="font-size:1.5rem;">📕</span><span class="pill ' + (mCount > 0 ? 'pill-err' : 'pill-ok') + '">' + mCount + ' câu</span></div>' +
+            '<div style="font-weight:900;margin-top:8px;">Sổ tay câu sai</div>' +
+            '<div style="font-size:0.8rem;color:var(--text-muted);">Chiến lại +5 XP/câu</div>' +
+          '</div>' +
+          '<div class="card card-hover" style="cursor:pointer;" onclick="examRun.stage=\'setup\';navigate(\'exam\')">' +
+            '<div class="row-between"><span style="font-size:1.5rem;">⏱️</span><span class="pill pill-indigo">60–90p</span></div>' +
+            '<div style="font-weight:900;margin-top:8px;">Thi thử chuẩn đề</div>' +
+            '<div style="font-size:0.8rem;color:var(--text-muted);">Ch.2, Ch.3 hoặc 100 câu</div>' +
+          '</div>' +
+          '<div class="card card-hover" style="cursor:pointer;" onclick="fcUI.chapId=\'' + esc(activeChap.id) + '\';fcUI.idx=0;fcUI.flipped=false;navigate(\'flashcards\')">' +
+            '<div class="row-between"><span style="font-size:1.5rem;">🃏</span><span class="pill pill-mint">' + activeChap.flashcards.length + ' thẻ</span></div>' +
+            '<div style="font-weight:900;margin-top:8px;">Flashcards 3D</div>' +
+            '<div style="font-size:0.8rem;color:var(--text-muted);">Lật thẻ nhớ nhanh bẫy đề</div>' +
+          '</div>' +
+          '<div class="card card-hover" style="cursor:pointer;" onclick="formUI.chapId=\'' + esc(activeChap.id) + '\';navigate(\'formulas\')">' +
+            '<div class="row-between"><span style="font-size:1.5rem;">🧪</span><span class="pill pill-mint">1 chạm</span></div>' +
+            '<div style="font-weight:900;margin-top:8px;">Kho Công thức &amp; Răng</div>' +
+            '<div style="font-size:0.8rem;color:var(--text-muted);">Công thức ↔ Lâm sàng</div>' +
+          '</div>' +
+        '</div>' +
+
+        /* PROGRESS CARD */
+        '<div class="card" style="margin-bottom:16px;">' +
+          '<div class="grid-2">' +
+            '<div>' +
+              '<div class="row-between" style="margin-bottom:6px;">' +
+                '<span style="font-weight:800;font-size:0.9rem;">🗺️ Tiến độ ' + (isBoth ? 'Toàn môn' : esc(activeChap.code)) + '</span>' +
+                '<span style="font-weight:900;color:var(--mint-text);">' + chapMast.correct + '/' + chapMast.total + ' câu (' + chapMast.pct + '%)</span>' +
+              '</div>' +
+              '<div class="pbar"><div class="pbar-fill" style="width:' + chapMast.pct + '%"></div></div>' +
+            '</div>' +
+            '<div>' +
+              '<div class="row-between" style="margin-bottom:6px;">' +
+                '<span style="font-weight:800;font-size:0.9rem;">⭐ Tổng thể &amp; Level ' + lv.level + '</span>' +
+                '<span style="font-weight:900;color:var(--indigo);">' + overall.correct + '/' + overall.total + ' (' + overall.pct + '%) • ' + lv.inLv + '/' + lv.need + ' XP</span>' +
+              '</div>' +
+              '<div class="pbar"><div class="pbar-fill" style="width:' + overall.pct + '%"></div></div>' +
+            '</div>' +
+          '</div>' +
+        '</div>' +
+
+        /* ROADMAP CARD */
+        '<div class="card" style="margin-bottom:16px;">' +
+          '<div class="row-between" style="margin-bottom:14px;">' +
+            '<div>' +
+              '<h2 style="font-size:1.1rem;font-weight:900;">🎯 Bản đồ Chặng học (Quest Roadmap)</h2>' +
+              '<div style="font-size:0.82rem;color:var(--text-muted);">Đạt ≥ ' + tm.minAcc + '% mỗi chặng để mở khóa chặng tiếp theo (+50 XP thưởng).</div>' +
+            '</div>' +
+            '<label class="row" style="cursor:pointer;font-size:0.84rem;font-weight:700;background:var(--surface-2);padding:6px 12px;border-radius:var(--r-pill);border:1px solid var(--border-strong);">' +
+              '<input type="checkbox"' + (state.roadmap.freeUnlock ? ' checked' : '') + ' onchange="state.roadmap.freeUnlock=this.checked;saveStateSafe();renderAll();" />' +
+              '<span>🔓 Mở khóa tự do</span>' +
+            '</label>' +
+          '</div>' +
+          '<div class="stack">' + roadmapHtml + '</div>' +
+        '</div>' +
+
+        /* BADGES */
+        '<div class="card">' +
+          '<div class="row-between" style="margin-bottom:12px;">' +
+            '<h2 style="font-size:1.05rem;font-weight:900;">🏆 Bộ sưu tập Huy hiệu</h2>' +
+            '<span class="pill pill-mint">' + badges.filter(function (b) { return b.earned; }).length + '/' + badges.length + ' đã mở</span>' +
+          '</div>' +
+          '<div class="grid-3">' +
+            badges.map(function (b) {
+              return '<div class="badge-tile' + (b.earned ? ' earned' : '') + '">' +
+                '<div style="font-size:1.6rem;">' + b.icon + '</div>' +
+                '<div style="font-weight:800;font-size:0.88rem;margin-top:4px;">' + esc(b.name) + '</div>' +
+                '<div style="font-size:0.76rem;color:var(--text-muted);">' + esc(b.desc) + '</div>' +
+              '</div>';
+            }).join('') +
+          '</div>' +
+        '</div>';
+    }
+
+    /* =========================================================================
+       10. VIEW: PRE-QUEST BRIEFING -> QUIZ -> 4-WAY EXPLANATION -> COMPLETED
+       ========================================================================= */
+    function startQuest(chapId, questId) {
+      var chap = getChapterById(chapId);
+      var isFinal = questId === (chap.id + '-final');
+      var secObj = null;
+      for (var i = 0; i < chap.sections.length; i++) if (chap.sections[i].id === questId) secObj = chap.sections[i];
+
+      var qs = isFinal ? chap.questions.slice() : chap.questions.filter(function (q) { return q.sec === questId; });
+      var tm = TARGET_META[state.roadmap.target] || TARGET_META['A'];
+      if (tm.priorityVd) {
+        var order = { vd: 0, hieu: 1, nb: 2 };
+        qs.sort(function (a, b) { return (order[a.lvl] != null ? order[a.lvl] : 1) - (order[b.lvl] != null ? order[b.lvl] : 1); });
+      }
+
+      questRun = {
+        chapId: chap.id,
+        questId: questId,
+        questName: isFinal ? ('V. Chặng Tổng Ôn ' + chap.code + ' (' + qs.length + ' câu)') : secObj.name,
+        mode: 'quest',
+        stage: 'briefing',
+        briefOpen: true,
+        items: qs.map(function (q) { return { chapId: chap.id, q: q }; }),
+        idx: 0,
+        answers: {},
+        xpEarned: 0,
+        startedAt: Date.now(),
+        mascotMood: 'focus'
+      };
+      navigate('quest', true);
+    }
+
+    function startMistakeSession(items, title, mode) {
+      if (!items || !items.length) { toast('Không có câu sai nào để luyện lại!', 'ok'); return; }
+      questRun = {
+        chapId: items[0].chapId,
+        questId: 'mistake-run',
+        questName: title,
+        mode: mode || 'mistake',
+        stage: 'quiz',
+        briefOpen: false,
+        items: items.slice(),
+        idx: 0,
+        answers: {},
+        xpEarned: 0,
+        startedAt: Date.now(),
+        mascotMood: 'focus'
+      };
+      navigate('quest', true);
+    }
+
+    function renderQuest(el) {
+      if (!questRun) { navigate('home', true); return; }
+      var chap = getChapterById(questRun.chapId);
+
+      // STAGE 1: PRE-QUEST BRIEFING
+      if (questRun.stage === 'briefing') {
+        var secs = chap.sections.filter(function (s) { return s.id === questRun.questId; });
+        if (!secs.length) secs = chap.sections;
+
+        var secCards = secs.map(function (s) {
+          var bullets = s.bullets.map(function (b) { return '<li>' + esc(b) + '</li>'; }).join('');
+          var forms = (s.formulas || []).map(function (f) { return '<span class="pill pill-indigo">' + esc(f) + '</span>'; }).join('');
+          return '<div class="card-soft stack" style="gap:10px;">' +
+            '<div class="row-between"><strong style="color:var(--mint-text);">' + esc(s.name) + '</strong><span class="pill">' + esc(s.range) + '</span></div>' +
+            '<ul style="padding-left:18px;display:flex;flex-direction:column;gap:5px;font-size:0.9rem;">' + bullets + '</ul>' +
+            (forms ? '<div class="row" style="gap:6px;"><strong style="font-size:0.84rem;">🧮 Công thức:</strong>' + forms + '</div>' : '') +
+            (s.dentalLink ? '<div class="exp-tip"><strong>🦷 Liên hệ Nha khoa:</strong> ' + esc(s.dentalLink) + '</div>' : '') +
+          '</div>';
+        }).join('');
+
+        el.innerHTML =
+          '<div class="card stack" style="max-width:860px;margin:0 auto;">' +
+            '<div class="row-between">' +
+              '<div class="row" style="gap:12px;">' +
+                renderMinti('focus', 'sm') +
+                '<div>' +
+                  '<span class="pill pill-mint">PRE-QUEST BRIEFING • Đọc nhanh trước khi chiến</span>' +
+                  '<h1 style="font-size:1.22rem;font-weight:900;margin-top:4px;">' + esc(questRun.questName) + '</h1>' +
+                '</div>' +
+              '</div>' +
+              '<button class="btn btn-outline btn-sm" onclick="questRun.briefOpen=!questRun.briefOpen;renderAll();">' + (questRun.briefOpen ? '🔼 Thu gọn' : '🔽 Mở tóm tắt') + '</button>' +
+            '</div>' +
+            (chap.commonData ? '<div class="card-soft" style="font-size:0.86rem;"><strong>📌 Dữ kiện dùng chung:</strong> ' + esc(chap.commonData) + '</div>' : '') +
+            (questRun.briefOpen ? secCards : '') +
+            '<div class="row-between" style="padding-top:6px;">' +
+              '<button class="btn btn-outline" onclick="navigate(\'home\', true)">← Quay lại Roadmap</button>' +
+              '<button class="btn btn-primary" onclick="questRun.stage=\'quiz\';questRun.startedAt=Date.now();renderAll();">🚀 Bắt đầu làm Quiz (' + questRun.items.length + ' câu)</button>' +
+            '</div>' +
+          '</div>';
+        return;
+      }
+
+      // STAGE 3: QUEST COMPLETED
+      if (questRun.stage === 'completed') {
+        var total = questRun.items.length;
+        var correct = 0;
+        for (var i = 0; i < total; i++) if (questRun.answers[i] === questRun.items[i].q.a) correct++;
+        var wrong = total - correct;
+        var acc = total ? Math.round((correct / total) * 100) : 0;
+        var sec = Math.max(1, Math.round((Date.now() - questRun.startedAt) / 1000));
+        var timeStr = Math.floor(sec / 60) + 'p ' + (sec % 60) + 's';
+        var tm = TARGET_META[state.roadmap.target] || TARGET_META['A'];
+        var passed = acc >= tm.minAcc;
+
+        var quests = buildQuestsForChapter(chap);
+        var curIdx = -1;
+        for (var j = 0; j < quests.length; j++) if (quests[j].id === questRun.questId) curIdx = j;
+        var nextQ = (curIdx >= 0 && curIdx < quests.length - 1) ? quests[curIdx + 1] : null;
+
+        el.innerHTML =
+          '<div class="card stack" style="max-width:740px;margin:0 auto;text-align:center;">' +
+            '<div style="display:flex;justify-content:center;">' + renderMinti(passed ? 'celebrate' : 'encourage', 'lg') + '</div>' +
+            '<span class="pill ' + (passed ? 'pill-ok' : 'pill-warn') + '" style="margin:0 auto;">' +
+              (passed ? '🏆 QUEST COMPLETED — ĐẠT CHUẨN MỤC TIÊU!' : '💪 HOÀN THÀNH CHẶNG (Cần ≥ ' + tm.minAcc + '% để đạt chuẩn ' + state.roadmap.target + ')') +
+            '</span>' +
+            '<h1 style="font-size:1.48rem;font-weight:900;">' + esc(questRun.questName) + '</h1>' +
+            '<div class="grid-4">' +
+              '<div class="card-soft"><div style="font-size:1.35rem;font-weight:900;color:var(--ok);">' + correct + '/' + total + '</div><div style="font-size:0.78rem;color:var(--text-muted);">Số câu đúng</div></div>' +
+              '<div class="card-soft"><div style="font-size:1.35rem;font-weight:900;color:var(--mint-text);">' + acc + '%</div><div style="font-size:0.78rem;color:var(--text-muted);">Độ chính xác</div></div>' +
+              '<div class="card-soft"><div style="font-size:1.35rem;font-weight:900;color:var(--coral);">+' + questRun.xpEarned + ' XP</div><div style="font-size:0.78rem;color:var(--text-muted);">XP nhận được</div></div>' +
+              '<div class="card-soft"><div style="font-size:1.35rem;font-weight:900;color:var(--indigo);">' + timeStr + '</div><div style="font-size:0.78rem;color:var(--text-muted);">Thời gian</div></div>' +
+            '</div>' +
+            '<div class="row" style="justify-content:center;padding-top:8px;">' +
+              (wrong > 0 ? '<button class="btn btn-coral" onclick="retryQuestWrong()">📕 Làm lại ' + wrong + ' câu sai chặng này</button>' : '') +
+              (questRun.mode === 'quest' && nextQ ? '<button class="btn btn-primary" onclick="startQuest(\'' + esc(chap.id) + '\', \'' + esc(nextQ.id) + '\')">➡️ Chặng tiếp theo</button>' : '') +
+              '<button class="btn btn-outline" onclick="navigate(\'home\', true)">🏠 Về trang chủ</button>' +
+            '</div>' +
+          '</div>';
+        return;
+      }
+
+      // STAGE 2: QUIZ
+      var item = questRun.items[questRun.idx];
+      var q = item.q;
+      var itemChap = getChapterById(item.chapId);
+      var picked = questRun.answers[questRun.idx];
+      var hasPicked = typeof picked === 'number';
+      var isOk = hasPicked && picked === q.a;
+      var answeredCount = Object.keys(questRun.answers).length;
+      var pct = Math.round((answeredCount / questRun.items.length) * 100);
+      var letters = ['A', 'B', 'C', 'D'];
+
+      var optsHtml = q.o.map(function (txt, idx) {
+        var cls = '';
+        if (hasPicked) {
+          if (idx === q.a) cls = ' correct';
+          else if (idx === picked) cls = ' wrong';
+        }
+        return '<button class="opt-btn' + cls + '"' + (hasPicked ? ' disabled' : '') + ' onclick="pickQuestAnswer(' + idx + ')">' +
+          '<span class="opt-key">' + letters[idx] + '</span>' +
+          '<span>' + esc(txt) + '</span>' +
+        '</button>';
+      }).join('');
+
+      var expHtml = '';
+      if (hasPicked) {
+        var wrongsHtml = (q.w || []).map(function (wTxt) {
+          return '<div class="exp-wrong-item"><strong>❌</strong> ' + esc(wTxt) + '</div>';
+        }).join('');
+        expHtml =
+          '<div class="exp-box ' + (isOk ? 'ok' : 'err') + '">' +
+            '<div class="exp-head">' +
+              '<span>' + (isOk ? '🎉 Chính xác tuyệt đối!' : '❌ Chưa đúng — Đáp án đúng là ' + letters[q.a]) + '</span>' +
+              '<span style="font-size:0.82rem;">' + (isOk ? (questRun.mode === 'quest' ? '+10 XP' : '+5 XP') : 'Đã lưu vào Sổ tay câu sai') + '</span>' +
+            '</div>' +
+            '<div class="exp-body">' +
+              '<div class="exp-right"><strong>✅ Vì sao ' + letters[q.a] + ' đúng:</strong> ' + esc(q.e) + '</div>' +
+              (wrongsHtml ? '<div class="exp-wrong-list">' + wrongsHtml + '</div>' : '') +
+              (q.t ? '<div class="exp-tip"><strong>💡 Mẹo nhớ / Liên hệ Nha khoa:</strong> ' + esc(q.t) + '</div>' : '') +
+            '</div>' +
+          '</div>';
+      }
+
+      var palHtml = questRun.items.map(function (it, i) {
+        var a = questRun.answers[i];
+        var cls = typeof a === 'number' ? (a === it.q.a ? ' ok' : ' err') : '';
+        return '<button class="pal-btn' + cls + (i === questRun.idx ? ' cur' : '') + '" onclick="questRun.idx=' + i + ';renderAll();">' + (i + 1) + '</button>';
+      }).join('');
+
+      var moodMsg = questRun.mascotMood === 'celebrate' ? 'Xuất sắc! Giữ vững phong độ nhé!'
+        : questRun.mascotMood === 'encourage' ? 'Không sao! Đọc kỹ giải thích 4 chiều để nhớ luôn!'
+        : 'Tập trung nào, Minti cổ vũ bạn!';
+
+      el.innerHTML =
+        '<div class="quiz-layout">' +
+          '<div class="card">' +
+            '<div class="row-between">' +
+              '<div class="row" style="gap:6px;">' +
+                '<span class="pill pill-mint">' + esc(itemChap.code) + ' • Câu ' + q.id + '</span>' +
+                '<span class="pill ' + (q.lvl === 'vd' ? 'pill-warn' : 'pill-indigo') + '">' + (q.lvl === 'vd' ? 'Vận dụng' : q.lvl === 'hieu' ? 'Thông hiểu' : 'Nhận biết') + '</span>' +
+              '</div>' +
+              '<span style="font-weight:800;font-size:0.86rem;color:var(--text-muted);">Câu ' + (questRun.idx + 1) + ' / ' + questRun.items.length + '</span>' +
+            '</div>' +
+            '<div class="pbar" style="margin-top:10px;"><div class="pbar-fill" style="width:' + pct + '%"></div></div>' +
+            '<div class="q-title">' + esc(q.q) + '</div>' +
+            '<div class="stack" style="gap:10px;">' + optsHtml + '</div>' +
+            expHtml +
+            '<div class="row-between" style="margin-top:18px;">' +
+              '<button class="btn btn-outline btn-sm"' + (questRun.idx === 0 ? ' disabled' : '') + ' onclick="questRun.idx--;renderAll();">← Câu trước</button>' +
+              (questRun.idx < questRun.items.length - 1
+                ? '<button class="btn btn-primary btn-sm" onclick="questRun.idx++;renderAll();">Câu tiếp theo →</button>'
+                : '<button class="btn btn-indigo btn-sm" onclick="finishQuest()">🏁 Hoàn thành chặng</button>') +
+            '</div>' +
+          '</div>' +
+
+          '<div class="stack">' +
+            '<div class="card" style="text-align:center;">' +
+              '<div style="display:flex;justify-content:center;">' + renderMinti(questRun.mascotMood, 'sm') + '</div>' +
+              '<div style="font-weight:800;font-size:0.86rem;margin-top:6px;">' + moodMsg + '</div>' +
+              '<div class="row" style="justify-content:center;margin-top:8px;">' +
+                '<span class="pill pill-mint">🔥 Chuỗi: ' + state.curStreak + '</span>' +
+                '<span class="pill pill-warn">⭐ +' + questRun.xpEarned + ' XP</span>' +
+              '</div>' +
+            '</div>' +
+            '<div class="card">' +
+              '<div style="font-weight:800;font-size:0.88rem;">Danh sách câu (' + answeredCount + '/' + questRun.items.length + ')</div>' +
+              '<div class="pal-grid">' + palHtml + '</div>' +
+              (answeredCount === questRun.items.length ? '<button class="btn btn-primary btn-sm" style="width:100%;margin-top:12px;" onclick="finishQuest()">🏁 Xem kết quả chặng</button>' : '') +
+            '</div>' +
+          '</div>' +
+        '</div>';
+    }
+
+    function pickQuestAnswer(optIdx) {
+      if (typeof questRun.answers[questRun.idx] === 'number') return;
+      var item = questRun.items[questRun.idx];
+      questRun.answers[questRun.idx] = optIdx;
+      var res = logAnswer(item.chapId, item.q, optIdx, questRun.mode !== 'quest');
+      questRun.xpEarned += res.gainedXp;
+      questRun.mascotMood = res.ok ? 'celebrate' : 'encourage';
+      renderAll();
+    }
+
+    function finishQuest() {
+      var total = questRun.items.length;
+      var correct = 0;
+      for (var i = 0; i < total; i++) if (questRun.answers[i] === questRun.items[i].q.a) correct++;
+      var acc = total ? Math.round((correct / total) * 100) : 0;
+      var tm = TARGET_META[state.roadmap.target] || TARGET_META['A'];
+
+      if (questRun.mode === 'quest') {
+        var key = questRun.chapId + '::' + questRun.questId;
+        var prev = state.questProgress[key] || { done: false, bestAcc: 0 };
+        var passed = acc >= tm.minAcc;
+        if (passed && !prev.done) {
+          state.xp = (state.xp || 0) + 50;
+          questRun.xpEarned += 50;
+        }
+        state.questProgress[key] = { done: prev.done || passed, bestAcc: Math.max(prev.bestAcc, acc) };
+        saveStateSafe();
+      }
+      questRun.stage = 'completed';
+      if (acc >= tm.minAcc) launchConfetti();
+      renderAll();
+    }
+
+    function retryQuestWrong() {
+      var wrongs = [];
+      for (var i = 0; i < questRun.items.length; i++) {
+        if (questRun.answers[i] !== questRun.items[i].q.a) wrongs.push(questRun.items[i]);
+      }
+      startMistakeSession(wrongs, 'Làm lại câu sai: ' + questRun.questName, 'mistake-local');
+    }
+
+    /* =========================================================================
+       11. VIEW: SỔ TAY CÂU HAY LÀM SAI (2 TẦNG)
+       ========================================================================= */
+    function renderMistakes(el) {
+      var chaps = getAllChapters();
+      var letters = ['A', 'B', 'C', 'D'];
+      var resolved = [];
+      var keys = Object.keys(state.mistakes);
+      for (var i = 0; i < keys.length; i++) {
+        var m = state.mistakes[keys[i]];
+        var chap = getChapterById(m.chapId);
+        var q = null;
+        for (var j = 0; j < chap.questions.length; j++) if (chap.questions[j].id === m.qId) q = chap.questions[j];
+        if (q) resolved.push({ m: m, chap: chap, q: q, k: keys[i] });
+      }
+
+      if (mistakeUI.sortBy === 'count') resolved.sort(function (a, b) { return b.m.wrongCount - a.m.wrongCount || b.m.at - a.m.at; });
+      else resolved.sort(function (a, b) { return b.m.at - a.m.at; });
+
+      var filtered = resolved.filter(function (it) {
+        if (mistakeUI.chapFilter !== 'all' && it.m.chapId !== mistakeUI.chapFilter) return false;
+        if (mistakeUI.secFilter !== 'all' && it.q.sec !== mistakeUI.secFilter) return false;
+        return true;
+      });
+
+      var chapOpts = '<option value="all">Tất cả các chương (' + resolved.length + ')</option>' +
+        chaps.map(function (c) {
+          var cnt = resolved.filter(function (x) { return x.m.chapId === c.id; }).length;
+          return '<option value="' + esc(c.id) + '"' + (mistakeUI.chapFilter === c.id ? ' selected' : '') + '>' + esc(c.code) + ' (' + cnt + ')</option>';
+        }).join('');
+
+      var listHtml = '';
+      if (!filtered.length) {
+        listHtml =
+          '<div class="card" style="text-align:center;padding:38px 20px;">' +
+            '<div style="display:flex;justify-content:center;margin-bottom:10px;">' + renderMinti('celebrate', 'lg') + '</div>' +
+            '<h2 style="font-weight:900;">Sổ tay câu sai đang trống sạch!</h2>' +
+            '<p style="color:var(--text-muted);margin:6px 0 16px;">Tuyệt vời! Bạn không có câu sai nào trong bộ lọc hiện tại.</p>' +
+            '<button class="btn btn-primary" onclick="navigate(\'home\')">🏠 Quay về Lộ trình</button>' +
+          '</div>';
+      } else {
+        listHtml = filtered.map(function (it) {
+          var open = !!mistakeUI.expanded[it.k];
+          var wrongOptTxt = typeof it.m.lastWrong === 'number' ? letters[it.m.lastWrong] : 'Bỏ trống';
+          return '<div class="card">' +
+            '<div class="row-between">' +
+              '<div class="row" style="gap:6px;">' +
+                '<span class="pill pill-mint">' + esc(it.chap.code) + ' • Câu ' + it.q.id + '</span>' +
+                '<span class="pill pill-err">Sai ' + it.m.wrongCount + ' lần</span>' +
+                '<span class="pill pill-warn">Chọn nhầm: ' + wrongOptTxt + '</span>' +
+                '<span class="pill pill-ok">Sửa đúng: ' + (it.m.consecutiveOk || 0) + '/' + state.mistakeGrad + '</span>' +
+              '</div>' +
+              '<button class="btn btn-outline btn-sm" onclick="mistakeUI.expanded[\'' + esc(it.k) + '\']=!mistakeUI.expanded[\'' + esc(it.k) + '\'];renderAll();">' + (open ? '🔼 Ẩn giải thích' : '💡 Xem giải thích 4 chiều') + '</button>' +
+            '</div>' +
+            '<div style="font-weight:800;margin-top:10px;">' + esc(it.q.q) + '</div>' +
+            (open ? (
+              '<div class="exp-box ok" style="margin-top:12px;">' +
+                '<div class="exp-head"><span>✅ Đáp án đúng: ' + letters[it.q.a] + '. ' + esc(it.q.o[it.q.a]) + '</span></div>' +
+                '<div class="exp-body">' +
+                  '<div class="exp-right"><strong>Giải thích:</strong> ' + esc(it.q.e) + '</div>' +
+                  '<div class="exp-wrong-list">' + (it.q.w || []).map(function (w) { return '<div class="exp-wrong-item">❌ ' + esc(w) + '</div>'; }).join('') + '</div>' +
+                  (it.q.t ? '<div class="exp-tip"><strong>💡 Mẹo nhớ:</strong> ' + esc(it.q.t) + '</div>' : '') +
+                '</div>' +
+              '</div>'
+            ) : '') +
+          '</div>';
+        }).join('');
+      }
+
+      el.innerHTML =
+        '<div class="stack">' +
+          '<div class="card row-between">' +
+            '<div>' +
+              '<h1 style="font-size:1.32rem;font-weight:900;">📕 Sổ tay Câu hay làm sai (' + resolved.length + ' câu)</h1>' +
+              '<div style="font-size:0.85rem;color:var(--text-muted);">Gom tự động mọi câu sai từ Quests &amp; Thi thử. Sửa đúng được <strong>+5 XP/câu</strong>.</div>' +
+            '</div>' +
+            '<div class="row">' +
+              '<select class="select" onchange="state.mistakeGrad=Number(this.value);saveStateSafe();renderAll();toast(\'Đã đổi quy tắc gỡ câu sai\',\'ok\');">' +
+                '<option value="1"' + (state.mistakeGrad === 1 ? ' selected' : '') + '>Gỡ sau 1 lần đúng</option>' +
+                '<option value="2"' + (state.mistakeGrad === 2 ? ' selected' : '') + '>Gỡ sau 2 lần đúng liên tiếp</option>' +
+              '</select>' +
+              '<button class="btn btn-primary"' + (filtered.length ? '' : ' disabled') + ' onclick="launchGlobalMistakeRun()">🔥 Chiến lại ' + filtered.length + ' câu sai</button>' +
+            '</div>' +
+          '</div>' +
+
+          '<div class="card row-between">' +
+            '<div class="row">' +
+              '<select class="select" onchange="mistakeUI.chapFilter=this.value;mistakeUI.secFilter=\'all\';renderAll();">' + chapOpts + '</select>' +
+              '<select class="select" onchange="mistakeUI.sortBy=this.value;renderAll();">' +
+                '<option value="count"' + (mistakeUI.sortBy === 'count' ? ' selected' : '') + '>Sắp xếp: Sai nhiều nhất</option>' +
+                '<option value="recent"' + (mistakeUI.sortBy === 'recent' ? ' selected' : '') + '>Sắp xếp: Sai gần nhất</option>' +
+              '</select>' +
+            '</div>' +
+            (resolved.length ? '<button class="btn btn-outline btn-sm" onclick="confirmClearMistakes()">🧹 Xóa sạch sổ</button>' : '') +
+          '</div>' +
+          listHtml +
+        '</div>';
+    }
+
+    function launchGlobalMistakeRun() {
+      var items = [];
+      var keys = Object.keys(state.mistakes);
+      for (var i = 0; i < keys.length; i++) {
+        var m = state.mistakes[keys[i]];
+        if (mistakeUI.chapFilter !== 'all' && m.chapId !== mistakeUI.chapFilter) continue;
+        var chap = getChapterById(m.chapId);
+        for (var j = 0; j < chap.questions.length; j++) {
+          if (chap.questions[j].id === m.qId) items.push({ chapId: m.chapId, q: chap.questions[j] });
+        }
+      }
+      startMistakeSession(items, 'Chiến lại Sổ tay câu sai (' + items.length + ' câu)', 'mistake-global');
+    }
+
+    function confirmClearMistakes() {
+      openModal(
+        '<h3 style="font-weight:900;margin-bottom:8px;">Xóa sạch Sổ tay câu sai?</h3>' +
+        '<p style="color:var(--text-muted);margin-bottom:16px;">Toàn bộ danh sách câu sai sẽ được làm trống.</p>' +
+        '<div class="row" style="justify-content:flex-end;">' +
+          '<button class="btn btn-outline btn-sm" onclick="closeModal()">Hủy</button>' +
+          '<button class="btn btn-coral btn-sm" onclick="closeModal();state.mistakes={};saveStateSafe();renderAll();toast(\'Đã xóa sạch Sổ tay câu sai\',\'ok\');">Xác nhận xóa</button>' +
+        '</div>'
+      );
+    }
+
+    /* =========================================================================
+       12. VIEW: THI THỬ CHUẨN ĐỀ (60p / 90p)
+       ========================================================================= */
+    function stopExamTimer() {
+      if (examRun.timerId) { clearInterval(examRun.timerId); examRun.timerId = null; }
+    }
+
+    function formatTimer(sec) {
+      var s = Math.max(0, sec);
+      var m = Math.floor(s / 60);
+      var r = s % 60;
+      return '⏱️ ' + (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r;
+    }
+
+    function startExam() {
+      var chaps = getAllChapters();
+      var raw = [];
+      if (examRun.source === 'both') {
+        for (var i = 0; i < chaps.length; i++) {
+          for (var j = 0; j < chaps[i].questions.length; j++) raw.push({ chapId: chaps[i].id, q: chaps[i].questions[j] });
+        }
+        examRun.remSec = 90 * 60;
+      } else {
+        var c = getChapterById(examRun.source);
+        raw = c.questions.map(function (q) { return { chapId: c.id, q: q }; });
+        examRun.remSec = 60 * 60;
+      }
+      if (examRun.shuffleQ) raw = shuffleArr(raw);
+
+      examRun.items = raw.map(function (it) {
+        return { chapId: it.chapId, q: it.q, order: examRun.shuffleOpt ? shuffleArr([0, 1, 2, 3]) : [0, 1, 2, 3] };
+      });
+      examRun.answers = {};
+      examRun.flags = {};
+      examRun.idx = 0;
+      examRun.paused = false;
+      examRun.stage = 'running';
+      examRun.result = null;
+
+      stopExamTimer();
+      examRun.timerId = setInterval(function () {
+        if (examRun.paused || examRun.stage !== 'running') return;
+        examRun.remSec--;
+        var tEl = document.getElementById('examTimerPill');
+        if (tEl) {
+          tEl.textContent = formatTimer(examRun.remSec);
+          if (examRun.remSec <= 300) tEl.classList.add('danger');
+        }
+        if (examRun.remSec <= 0) submitExam(true);
+      }, 1000);
+      renderAll();
+    }
+
+    function submitExam(auto) {
+      stopExamTimer();
+      var correct = 0;
+      var wrongs = [];
+      for (var i = 0; i < examRun.items.length; i++) {
+        var it = examRun.items[i];
+        var sel = examRun.answers[i];
+        if (sel === it.q.a) {
+          correct++;
+          logAnswer(it.chapId, it.q, sel, false);
+        } else {
+          logAnswer(it.chapId, it.q, typeof sel === 'number' ? sel : -1, false);
+          wrongs.push({ chapId: it.chapId, q: it.q });
+        }
+      }
+      var total = examRun.items.length;
+      var score10 = total ? ((correct / total) * 10).toFixed(2) : '0.00';
+      var label = examRun.source === 'both' ? 'Tổng hợp Ch.2 + Ch.3' : getChapterById(examRun.source).code;
+      state.examHistory.unshift({ date: new Date().toLocaleString('vi-VN'), label: label, correct: correct, total: total, score10: score10 });
+      state.examHistory = state.examHistory.slice(0, 10);
+      saveStateSafe();
+
+      examRun.result = { correct: correct, total: total, score10: score10, wrongs: wrongs };
+      examRun.stage = 'result';
+      examRun.reviewFilter = 'all';
+      if (Number(score10) >= 8) launchConfetti();
+      if (auto) toast('Hết giờ! Hệ thống đã tự động nộp bài.', 'warn');
+      renderAll();
+    }
+
+    function renderExam(el) {
+      var chaps = getAllChapters();
+      var letters = ['A', 'B', 'C', 'D'];
+
+      if (examRun.stage === 'setup') {
+        var opts = chaps.map(function (c) {
+          return '<option value="' + esc(c.id) + '"' + (examRun.source === c.id ? ' selected' : '') + '>' + esc(c.code + ' — ' + c.title) + ' (' + c.questions.length + ' câu • 60 phút)</option>';
+        }).join('');
+        opts += '<option value="both"' + (examRun.source === 'both' ? ' selected' : '') + '>🔥 Tổng hợp Chương 2 + Chương 3 (100 câu • 90 phút)</option>';
+
+        var histHtml = '';
+        if (state.examHistory.length) {
+          histHtml = '<div style="border-top:1px solid var(--border);padding-top:14px;">' +
+            '<h3 style="font-size:0.95rem;font-weight:800;margin-bottom:8px;">📜 Lịch sử thi thử gần đây</h3>' +
+            '<div class="table-wrap"><table><thead><tr><th>Thời gian</th><th>Đề thi</th><th>Đúng</th><th>Điểm / 10</th></tr></thead><tbody>' +
+            state.examHistory.map(function (h) { return '<tr><td>' + esc(h.date) + '</td><td>' + esc(h.label) + '</td><td>' + h.correct + '/' + h.total + '</td><td><strong>' + h.score10 + '</strong></td></tr>'; }).join('') +
+            '</tbody></table></div></div>';
+        }
+
+        el.innerHTML =
+          '<div class="card stack" style="max-width:740px;margin:0 auto;">' +
+            '<div class="row" style="gap:12px;">' + renderMinti('focus', 'sm') +
+              '<div><h1 style="font-size:1.32rem;font-weight:900;">⏱️ Phòng Thi thử chuẩn đề</h1><p style="font-size:0.86rem;color:var(--text-muted);">Bấm giờ đếm ngược. Mọi câu làm sai sẽ tự động đẩy vào Sổ tay câu sai.</p></div>' +
+            '</div>' +
+            '<div><label style="font-weight:800;display:block;margin-bottom:6px;">Chọn nguồn đề:</label><select class="select" style="width:100%;" onchange="examRun.source=this.value;">' + opts + '</select></div>' +
+            '<div class="row" style="gap:18px;">' +
+              '<label class="row" style="cursor:pointer;"><input type="checkbox"' + (examRun.shuffleQ ? ' checked' : '') + ' onchange="examRun.shuffleQ=this.checked;" /><span>🔀 Trộn thứ tự câu hỏi</span></label>' +
+              '<label class="row" style="cursor:pointer;"><input type="checkbox"' + (examRun.shuffleOpt ? ' checked' : '') + ' onchange="examRun.shuffleOpt=this.checked;" /><span>🔀 Trộn đáp án A/B/C/D</span></label>' +
+            '</div>' +
+            '<button class="btn btn-primary" onclick="startExam()">🚀 Bắt đầu tính giờ thi</button>' +
+            histHtml +
+          '</div>';
+        return;
+      }
+
+      if (examRun.stage === 'running') {
+        var it = examRun.items[examRun.idx];
+        var sel = examRun.answers[examRun.idx];
+        var doneCnt = Object.keys(examRun.answers).length;
+
+        var optHtml = it.order.map(function (origIdx, i) {
+          return '<button class="opt-btn' + (sel === origIdx ? ' selected' : '') + '" onclick="examRun.answers[' + examRun.idx + ']=' + origIdx + ';renderAll();">' +
+            '<span class="opt-key">' + letters[i] + '</span><span>' + esc(it.q.o[origIdx]) + '</span></button>';
+        }).join('');
+
+        var palHtml = examRun.items.map(function (_, i) {
+          return '<button class="pal-btn' + (typeof examRun.answers[i] === 'number' ? ' ans' : '') + (i === examRun.idx ? ' cur' : '') + '" onclick="examRun.idx=' + i + ';renderAll();">' +
+            (i + 1) + (examRun.flags[i] ? '<span class="pal-flag"></span>' : '') + '</button>';
+        }).join('');
+
+        el.innerHTML =
+          '<div class="quiz-layout">' +
+            '<div class="card">' +
+              '<div class="row-between">' +
+                '<span class="pill pill-indigo">Câu ' + (examRun.idx + 1) + ' / ' + examRun.items.length + '</span>' +
+                '<div class="row">' +
+                  '<button class="btn btn-outline btn-sm" onclick="examRun.flags[' + examRun.idx + ']=!examRun.flags[' + examRun.idx + '];renderAll();">' + (examRun.flags[examRun.idx] ? '🚩 Đã đánh dấu' : '🏳️ Phân vân') + '</button>' +
+                  '<span id="examTimerPill" class="timer-pill' + (examRun.remSec <= 300 ? ' danger' : '') + '">' + formatTimer(examRun.remSec) + '</span>' +
+                '</div>' +
+              '</div>' +
+              '<div class="q-title">' + esc(it.q.q) + '</div>' +
+              '<div class="stack" style="gap:10px;">' + optHtml + '</div>' +
+              '<div class="row-between" style="margin-top:18px;">' +
+                '<button class="btn btn-outline btn-sm"' + (examRun.idx === 0 ? ' disabled' : '') + ' onclick="examRun.idx--;renderAll();">← Câu trước</button>' +
+                '<button class="btn btn-primary btn-sm"' + (examRun.idx === examRun.items.length - 1 ? ' disabled' : '') + ' onclick="examRun.idx++;renderAll();">Câu tiếp →</button>' +
+              '</div>' +
+            '</div>' +
+            '<div class="card">' +
+              '<div class="row-between"><strong style="font-size:0.88rem;">Ma trận (' + doneCnt + '/' + examRun.items.length + ')</strong><button class="btn btn-outline btn-sm" onclick="examRun.paused=!examRun.paused;renderAll();">' + (examRun.paused ? '▶ Tiếp' : '⏸ Dừng') + '</button></div>' +
+              '<div class="pal-grid" style="max-height:300px;overflow-y:auto;">' + palHtml + '</div>' +
+              '<button class="btn btn-indigo" style="width:100%;margin-top:14px;" onclick="confirmSubmitExam()">📤 Nộp bài &amp; Chấm điểm</button>' +
+            '</div>' +
+          '</div>';
+        return;
+      }
+
+      // RESULT
+      var r = examRun.result;
+      var reviewList = examRun.items.map(function (it, i) {
+        return { it: it, i: i, sel: examRun.answers[i], ok: examRun.answers[i] === it.q.a };
+      }).filter(function (x) {
+        if (examRun.reviewFilter === 'wrong') return !x.ok;
+        if (examRun.reviewFilter === 'ok') return x.ok;
+        return true;
+      });
+
+      el.innerHTML =
+        '<div class="stack">' +
+          '<div class="card" style="text-align:center;">' +
+            '<div style="display:flex;justify-content:center;">' + renderMinti(Number(r.score10) >= 8 ? 'celebrate' : 'encourage', 'lg') + '</div>' +
+            '<h1 style="font-size:1.55rem;font-weight:900;margin-top:6px;">Kết quả Thi thử: ' + r.score10 + ' / 10 điểm</h1>' +
+            '<p style="color:var(--text-muted);">Đúng <strong>' + r.correct + '/' + r.total + '</strong> câu • Đã đẩy <strong>' + r.wrongs.length + '</strong> câu sai vào Sổ tay câu sai.</p>' +
+            '<div class="row" style="justify-content:center;margin-top:14px;">' +
+              (r.wrongs.length ? '<button class="btn btn-coral" onclick="startMistakeSession(examRun.result.wrongs, \'Làm lại câu sai đề thi thử\', \'mistake-local\')">📕 Làm lại ' + r.wrongs.length + ' câu sai</button>' : '') +
+              '<button class="btn btn-primary" onclick="examRun.stage=\'setup\';renderAll();">🔁 Thi đề mới</button>' +
+              '<button class="btn btn-outline" onclick="navigate(\'home\', true)">🏠 Về trang chủ</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="card">' +
+            '<div class="tabs">' +
+              '<button class="tab-btn' + (examRun.reviewFilter === 'all' ? ' active' : '') + '" onclick="examRun.reviewFilter=\'all\';renderAll();">Tất cả (' + r.total + ')</button>' +
+              '<button class="tab-btn' + (examRun.reviewFilter === 'wrong' ? ' active' : '') + '" onclick="examRun.reviewFilter=\'wrong\';renderAll();">Câu sai (' + (r.total - r.correct) + ')</button>' +
+              '<button class="tab-btn' + (examRun.reviewFilter === 'ok' ? ' active' : '') + '" onclick="examRun.reviewFilter=\'ok\';renderAll();">Câu đúng (' + r.correct + ')</button>' +
+            '</div>' +
+          '</div>' +
+          reviewList.map(function (x) {
+            return '<div class="card">' +
+              '<div class="row-between">' +
+                '<span class="pill ' + (x.ok ? 'pill-ok' : 'pill-err') + '">Câu ' + (x.i + 1) + ' (Gốc C.' + x.it.q.id + ') • ' + (x.ok ? 'Đúng' : 'Sai — Chọn ' + (typeof x.sel === 'number' ? letters[x.sel] : 'Bỏ trống')) + '</span>' +
+                '<span class="pill pill-mint">Đáp án: ' + letters[x.it.q.a] + '</span>' +
+              '</div>' +
+              '<div style="font-weight:800;margin:8px 0;">' + esc(x.it.q.q) + '</div>' +
+              '<div class="exp-right" style="font-size:0.88rem;"><strong>✅ Giải thích (' + letters[x.it.q.a] + '):</strong> ' + esc(x.it.q.e) + '</div>' +
+            '</div>';
+          }).join('') +
+        '</div>';
+    }
+
+    function confirmSubmitExam() {
+      var done = Object.keys(examRun.answers).length;
+      openModal(
+        '<h3 style="font-weight:900;margin-bottom:8px;">Xác nhận nộp bài thi thử?</h3>' +
+        '<p style="color:var(--text-muted);margin-bottom:16px;">Bạn đã làm <strong>' + done + '/' + examRun.items.length + '</strong> câu.</p>' +
+        '<div class="row" style="justify-content:flex-end;">' +
+          '<button class="btn btn-outline btn-sm" onclick="closeModal()">Kiểm tra lại</button>' +
+          '<button class="btn btn-primary btn-sm" onclick="closeModal();submitExam(false);">Nộp bài ngay</button>' +
+        '</div>'
+      );
+    }
+
+    /* =========================================================================
+       13. VIEW: FLASHCARDS 3D
+       ========================================================================= */
+    function renderFlashcards(el) {
+      var chaps = getAllChapters();
+      var chap = getChapterById(fcUI.chapId);
+      var cards = chap.flashcards.filter(function (c) {
+        if (fcUI.filter === 'known') return !!state.fcKnown[c.id];
+        if (fcUI.filter === 'unknown') return !state.fcKnown[c.id];
+        return true;
+      });
+      if (fcUI.idx >= cards.length) fcUI.idx = 0;
+      var card = cards[fcUI.idx];
+      var knownCnt = chap.flashcards.filter(function (c) { return !!state.fcKnown[c.id]; }).length;
+
+      var chapTabs = chaps.map(function (c) {
+        return '<button class="tab-btn' + (chap.id === c.id ? ' active' : '') + '" onclick="fcUI.chapId=\'' + esc(c.id) + '\';fcUI.idx=0;fcUI.flipped=false;renderAll();">' + esc(c.code) + '</button>';
+      }).join('');
+
+      el.innerHTML =
+        '<div class="stack">' +
+          '<div class="card row-between">' +
+            '<div><h1 style="font-size:1.3rem;font-weight:900;">🃏 Flashcards 3D — ' + esc(chap.code) + '</h1><div style="font-size:0.84rem;color:var(--text-muted);">Đã thuộc: <strong>' + knownCnt + '/' + chap.flashcards.length + '</strong> thẻ • Chạm thẻ để lật.</div></div>' +
+            '<div class="row">' +
+              '<div class="tabs">' + chapTabs + '</div>' +
+              '<select class="select" onchange="fcUI.filter=this.value;fcUI.idx=0;fcUI.flipped=false;renderAll();">' +
+                '<option value="all"' + (fcUI.filter === 'all' ? ' selected' : '') + '>Tất cả thẻ</option>' +
+                '<option value="unknown"' + (fcUI.filter === 'unknown' ? ' selected' : '') + '>Cần ôn lại</option>' +
+                '<option value="known"' + (fcUI.filter === 'known' ? ' selected' : '') + '>Đã thuộc</option>' +
+              '</select>' +
+            '</div>' +
+          '</div>' +
+          (!card ? '<div class="card" style="text-align:center;padding:36px;"><h3>Không có thẻ nào trong bộ lọc này!</h3><button class="btn btn-primary btn-sm" style="margin-top:12px;" onclick="fcUI.filter=\'all\';renderAll();">Xem tất cả</button></div>' : (
+            '<div class="fc-scene">' +
+              '<div class="fc-card' + (fcUI.flipped ? ' flipped' : '') + '" onclick="fcUI.flipped=!fcUI.flipped;renderAll();">' +
+                '<div class="fc-face">' +
+                  '<span class="pill pill-mint" style="margin-bottom:12px;">Thẻ ' + (fcUI.idx + 1) + ' / ' + cards.length + ' • MẶT TRƯỚC</span>' +
+                  '<div style="font-size:1.15rem;font-weight:900;line-height:1.45;">' + esc(card.front) + '</div>' +
+                  '<div style="font-size:0.8rem;color:var(--text-soft);margin-top:16px;">👆 Chạm để lật xem đáp án</div>' +
+                '</div>' +
+                '<div class="fc-face fc-back">' +
+                  '<span class="pill pill-ok" style="margin-bottom:12px;">ĐÁP ÁN &amp; CỐT LÕI</span>' +
+                  '<div style="font-size:1.02rem;font-weight:700;line-height:1.55;">' + esc(card.back) + '</div>' +
+                '</div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="row" style="justify-content:center;">' +
+              '<button class="btn btn-outline btn-sm" onclick="fcUI.idx=(fcUI.idx-1+' + cards.length + ')%' + cards.length + ';fcUI.flipped=false;renderAll();">← Thẻ trước</button>' +
+              '<button class="btn ' + (state.fcKnown[card.id] ? 'btn-ok' : 'btn-outline') + ' btn-sm" onclick="state.fcKnown[\'' + esc(card.id) + '\']=!state.fcKnown[\'' + esc(card.id) + '\'];saveStateSafe();renderAll();">' + (state.fcKnown[card.id] ? '✔ Đã thuộc' : '○ Đánh dấu đã thuộc') + '</button>' +
+              '<button class="btn btn-primary btn-sm" onclick="fcUI.idx=(fcUI.idx+1)%' + cards.length + ';fcUI.flipped=false;renderAll();">Thẻ tiếp →</button>' +
+            '</div>'
+          )) +
+        '</div>';
+    }
+
+    /* =========================================================================
+       14. VIEW: KHO CÔNG THỨC & BẢN ĐỒ LÝ THUYẾT <-> NHA KHOA
+       ========================================================================= */
+    function renderFormulas(el) {
+      var chaps = getAllChapters();
+      var chap = getChapterById(formUI.chapId);
+      var q = (formUI.search || '').trim().toLowerCase();
+
+      var forms = chap.formulas.filter(function (f) { return !q || (f.name + f.expr + f.note + f.group).toLowerCase().indexOf(q) >= 0; });
+      var dentals = chap.dentalMap.filter(function (d) { return !q || (d.title + d.theory + d.clinic).toLowerCase().indexOf(q) >= 0; });
+
+      var chapTabs = chaps.map(function (c) {
+        return '<button class="tab-btn' + (chap.id === c.id ? ' active' : '') + '" onclick="formUI.chapId=\'' + esc(c.id) + '\';renderAll();">' + esc(c.code) + '</button>';
+      }).join('');
+
+      el.innerHTML =
+        '<div class="stack">' +
+          '<div class="card row-between">' +
+            '<div><h1 style="font-size:1.3rem;font-weight:900;">🧪 Kho Công thức &amp; Bản đồ Lý thuyết ↔ Nha khoa</h1><div style="font-size:0.84rem;color:var(--text-muted);">Tra cứu nhanh 1 chạm bám sát 100% dữ liệu đề gốc.</div></div>' +
+            '<div class="row">' +
+              '<div class="tabs">' + chapTabs + '</div>' +
+              '<input class="input" type="search" placeholder="🔍 Tìm công thức / từ khóa..." value="' + esc(formUI.search) + '" oninput="formUI.search=this.value;renderAll();" />' +
+            '</div>' +
+          '</div>' +
+          (chap.commonData ? '<div class="card-soft"><strong>📌 Hằng số &amp; Dữ kiện dùng chung (' + esc(chap.code) + '):</strong> ' + esc(chap.commonData) + '</div>' : '') +
+          '<div class="card">' +
+            '<h2 style="font-size:1.05rem;font-weight:900;margin-bottom:10px;">🧮 Bảng Công thức (' + forms.length + ')</h2>' +
+            '<div class="table-wrap"><table><thead><tr><th>Mã</th><th>Nhóm</th><th>Tên</th><th>Biểu thức chuẩn</th><th>Lưu ý &amp; Bẫy đề</th></tr></thead><tbody>' +
+              forms.map(function (f) { return '<tr><td><span class="pill pill-mint">' + esc(f.code) + '</span></td><td>' + esc(f.group) + '</td><td><strong>' + esc(f.name) + '</strong></td><td><strong style="color:var(--indigo);">' + esc(f.expr) + '</strong></td><td>' + esc(f.note) + '</td></tr>'; }).join('') +
+            '</tbody></table></div>' +
+          '</div>' +
+          '<div class="card">' +
+            '<h2 style="font-size:1.05rem;font-weight:900;margin-bottom:10px;">🦷 Bản đồ Lý thuyết Hóa học ↔ Ứng dụng Nha khoa (' + dentals.length + ')</h2>' +
+            '<div class="grid-2">' +
+              dentals.map(function (d) {
+                return '<div class="card-soft stack" style="gap:6px;">' +
+                  '<strong style="color:var(--mint-text);">' + esc(d.title) + '</strong>' +
+                  '<div style="font-size:0.84rem;"><span class="pill pill-indigo">Bản chất Hóa học</span> ' + esc(d.theory) + '</div>' +
+                  '<div style="font-size:0.88rem;"><strong>➔ Lâm sàng Răng:</strong> ' + esc(d.clinic) + '</div>' +
+                '</div>';
+              }).join('') +
+            '</div>' +
+          '</div>' +
+        '</div>';
+    }
+
+    /* =========================================================================
+       15. MODALS: 3-LAYER BACKUP & IMPORT NEW CHAPTER
+       ========================================================================= */
+    function encodeSaveCode(obj) {
+      return btoa(unescape(encodeURIComponent(JSON.stringify(obj))));
+    }
+
+    function decodeSaveCode(code) {
+      return JSON.parse(decodeURIComponent(escape(atob(code.trim()))));
+    }
+
+    function openBackupModal() {
+      var code = '';
+      try { code = encodeSaveCode(state); } catch (e) { code = ''; }
+      openModal(
+        '<div class="row-between" style="margin-bottom:12px;"><h3 style="font-size:1.12rem;font-weight:900;">💾 Lưu &amp; Đồng bộ Tiến độ (3 Lớp)</h3><button onclick="closeModal()" style="font-size:1.3rem;">&times;</button></div>' +
+        '<div class="stack">' +
+          '<div class="card-soft"><div style="font-weight:800;margin-bottom:4px;">Lớp 1 — Tự động lưu cục bộ</div><div style="font-size:0.85rem;">' + (storageOk ? '🟢 Đang tự động lưu vào <strong>localStorage</strong>.' : '🟠 Trình duyệt đang chặn lưu tạm. Hãy dùng Lớp 2 hoặc Lớp 3 để không mất bài!') + '</div></div>' +
+          '<div class="card-soft stack" style="gap:8px;"><div style="font-weight:800;">Lớp 2 — File Sao lưu / Khôi phục (.json)</div><div class="row"><button class="btn btn-primary btn-sm" onclick="exportProgressFile()">⬇️ Tải file tiến độ (.json)</button><label class="btn btn-outline btn-sm" style="cursor:pointer;">⬆️ Nạp file (.json)<input type="file" accept=".json" style="display:none;" onchange="importProgressFile(this)" /></label></div></div>' +
+          '<div class="card-soft stack" style="gap:8px;"><div style="font-weight:800;">Lớp 3 — Mã tiến độ Copy nhanh (Save Code)</div><textarea id="saveCodeBox" class="textarea" rows="3" readonly>' + esc(code) + '</textarea><button class="btn btn-outline btn-sm" onclick="copySaveCode()">📋 Copy mã tiến độ</button><textarea id="restoreCodeBox" class="textarea" rows="2" placeholder="Dán Mã tiến độ cũ vào đây để khôi phục..."></textarea><button class="btn btn-indigo btn-sm" onclick="restoreFromCode()">🔄 Khôi phục từ mã</button></div>' +
+          '<div class="row-between" style="border-top:1px solid var(--border);padding-top:10px;"><button class="btn btn-coral btn-sm" onclick="confirmResetAll()">🗑️ Đặt lại tiến độ</button><button class="btn btn-outline btn-sm" onclick="closeModal()">Đóng</button></div>' +
+        '</div>'
+      );
+    }
+
+    function exportProgressFile() {
+      var blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement('a');
+      a.href = url; a.download = 'ChemDent_Progress_' + new Date().toISOString().slice(0, 10) + '.json';
+      a.click(); URL.revokeObjectURL(url);
+      toast('Đã tải file sao lưu tiến độ!', 'ok');
+    }
+
+    function importProgressFile(inp) {
+      var f = inp.files && inp.files[0]; if (!f) return;
+      var rd = new FileReader();
+      rd.onload = function () {
+        try { applyRestoredState(JSON.parse(rd.result)); } catch (e) { toast('File JSON không hợp lệ!', 'err'); }
+      };
+      rd.readAsText(f);
+    }
+
+    function copySaveCode() {
+      var box = document.getElementById('saveCodeBox'); if (!box) return;
+      box.select(); document.execCommand('copy');
+      toast('Đã copy Mã tiến độ! Bạn có thể dán vào Zalo/Ghi chú.', 'ok');
+    }
+
+    function restoreFromCode() {
+      var box = document.getElementById('restoreCodeBox');
+      if (!box || !box.value.trim()) { toast('Hãy dán Mã tiến độ trước!', 'warn'); return; }
+      try { applyRestoredState(decodeSaveCode(box.value)); } catch (e) { toast('Mã tiến độ không hợp lệ!', 'err'); }
+    }
+
+    function applyRestoredState(parsed) {
+      state = Object.assign(JSON.parse(JSON.stringify(DEFAULT_STATE)), parsed);
+      state.roadmap = Object.assign({}, DEFAULT_STATE.roadmap, parsed.roadmap || {});
+      document.documentElement.setAttribute('data-theme', state.theme || 'light');
+      saveStateSafe(); closeModal();
+      view = state.onboarded ? 'home' : 'onboarding';
+      renderAll(); toast('🎉 Đã khôi phục tiến độ thành công!', 'ok');
+    }
+
+    function confirmResetAll() {
+      openModal(
+        '<h3 style="font-weight:900;margin-bottom:8px;">Đặt lại toàn bộ tiến độ?</h3>' +
+        '<p style="color:var(--text-muted);margin-bottom:16px;">Mọi XP, Sổ tay câu sai và lịch sử sẽ quay về ban đầu.</p>' +
+        '<div class="row" style="justify-content:flex-end;"><button class="btn btn-outline btn-sm" onclick="closeModal()">Hủy</button><button class="btn btn-coral btn-sm" onclick="state=JSON.parse(JSON.stringify(DEFAULT_STATE));saveStateSafe();closeModal();view=\'onboarding\';renderAll();toast(\'Đã đặt lại tiến độ\',\'ok\');">Xác nhận</button></div>'
+      );
+    }
+
+    function openImportChapterModal() {
+      var sample = JSON.stringify({
+        id: 'ch4', code: 'Chương 4', shortTitle: 'Chương 4 (N câu)', title: 'Tên chủ đề Chương 4',
+        description: 'Mô tả ngắn', commonData: 'Hằng số dùng chung...',
+        sections: [{ id: 'c4s1', name: 'I. Phần 1', range: 'Câu 1–10', estMin: 10, bullets: ['Ý chính 1'], formulas: ['CT 1'], dentalLink: 'Liên hệ Răng' }],
+        questions: [{ id: 1, sec: 'c4s1', lvl: 'nb', q: 'Câu hỏi mẫu?', o: ['Đáp án A', 'Đáp án B', 'Đáp án C', 'Đáp án D'], a: 0, e: 'Vì sao A đúng', w: ['B sai vì...', 'C sai vì...', 'D sai vì...'], t: 'Mẹo nhớ' }],
+        formulas: [{ code: 'E1', group: 'Nhóm', name: 'Tên', expr: 'Công thức', note: 'Lưu ý' }],
+        dentalMap: [{ title: 'Ứng dụng 1', theory: 'Lý thuyết', clinic: 'Lâm sàng' }],
+        flashcards: [{ id: 'c4f1', sec: 'c4s1', front: 'Mặt trước', back: 'Mặt sau' }]
+      }, null, 2);
+
+      openModal(
+        '<div class="row-between" style="margin-bottom:10px;"><h3 style="font-size:1.12rem;font-weight:900;">➕ Nạp Chương mới (Import JSON)</h3><button onclick="closeModal()" style="font-size:1.3rem;">&times;</button></div>' +
+        '<div class="stack">' +
+          '<p style="font-size:0.86rem;color:var(--text-muted);">Dán khối JSON chuẩn của Chương 1, 4, 5... hoặc chọn file <code>.json</code> để nạp thẳng vào web.</p>' +
+          '<div class="row"><label class="btn btn-outline btn-sm" style="cursor:pointer;">📂 Chọn file .json<input type="file" accept=".json" style="display:none;" onchange="loadChapterFile(this)" /></label><button class="btn btn-outline btn-sm" onclick="document.getElementById(\'chapJsonInp\').value=document.getElementById(\'sampleJsonBuf\').value;toast(\'Đã điền mẫu JSON\',\'ok\');">📋 Xem mẫu JSON</button></div>' +
+          '<textarea id="sampleJsonBuf" style="display:none;">' + esc(sample) + '</textarea>' +
+          '<textarea id="chapJsonInp" class="textarea" rows="8" placeholder="Dán JSON của chương mới vào đây..."></textarea>' +
+          '<div class="row" style="justify-content:flex-end;"><button class="btn btn-outline btn-sm" onclick="closeModal()">Hủy</button><button class="btn btn-primary btn-sm" onclick="importChapterJson()">✅ Nạp chương</button></div>' +
+        '</div>'
+      );
+    }
+
+    function loadChapterFile(inp) {
+      var f
