@@ -19,14 +19,16 @@ import {
   StudySessionView,
   type ActiveStudySession,
 } from './components/StudySessionView';
-import { InteractiveLabView } from './components/InteractiveLabView';
+import { InteractiveLabView, type LabTab } from './components/InteractiveLabView';
 import { FlashcardsView } from './components/FlashcardsView';
 import { FormulasView } from './components/FormulasView';
 import { MistakesView } from './components/MistakesView';
 import { ExamView } from './components/ExamView';
 import { DonateView } from './components/DonateView';
+import { WelcomeScreen } from './components/WelcomeScreen';
 import { ChemCalculator } from './components/ChemCalculator';
 import { BackupModal } from './components/Modals';
+import { shouldSkipWelcome } from './utils/welcomeLogic';
 
 const TheoryView = lazy(() =>
   import('./components/TheoryView').then((m) => ({ default: m.TheoryView }))
@@ -43,6 +45,15 @@ export default function App() {
   const [state, setState] = useState<StudyState>(initialLoad.state);
   const [storageOk, setStorageOk] = useState<boolean>(initialLoad.storageOk);
   const [view, setView] = useState<AppView>('home');
+  const [showWelcome, setShowWelcome] = useState<boolean>(() =>
+    typeof window !== 'undefined' ? !shouldSkipWelcome(window.location.search) : true
+  );
+  const [enteredFromWelcome, setEnteredFromWelcome] = useState<boolean>(false);
+  const [selectedChapterId, setSelectedChapterId] = useState<string | null>(null);
+  const [labPreset, setLabPreset] = useState<{ tab: LabTab; nonce: number }>({
+    tab: 'stephan',
+    nonce: 0,
+  });
   const [theoryResetSignal, setTheoryResetSignal] = useState(0);
   const [session, setSession] = useState<ActiveStudySession | null>(null);
   const [examIsRunning, setExamIsRunning] = useState(false);
@@ -103,12 +114,15 @@ export default function App() {
     (view === 'exam' && examIsRunning);
 
   const handleNavigate = useCallback(
-    (nextView: AppView, force = false) => {
+    (nextView: AppView, force = false, keepChapter = false) => {
       if (!force && nextView !== view && isMidSession) {
         setPendingNav(nextView);
         return;
       }
       setPendingNav(null);
+      if (nextView === 'home' && !keepChapter) {
+        setSelectedChapterId(null);
+      }
       if (nextView === 'theory' && view === 'theory') {
         setTheoryResetSignal((n) => n + 1);
       }
@@ -329,12 +343,41 @@ export default function App() {
     setCalcOpen(true);
   }, []);
 
+  const handleCompleteWelcome = useCallback(() => {
+    setView('home');
+    setSelectedChapterId(null);
+    setEnteredFromWelcome(true);
+    setShowWelcome(false);
+    window.scrollTo({ top: 0 });
+  }, []);
+
+  const handleOpenChapterLab = useCallback(
+    (chapId: string) => {
+      const targetTab: LabTab = chapId === 'ch2' ? 'thermo' : 'stephan';
+      setLabPreset((prev) => ({ tab: targetTab, nonce: prev.nonce + 1 }));
+      handleNavigate('lab');
+    },
+    [handleNavigate]
+  );
+
   const mistakeCount = Object.keys(state.mistakes).length;
   const activeChapId =
     state.activeChapterTab === 'both' ? chapters[0].id : state.activeChapterTab;
 
+  if (showWelcome) {
+    return (
+      <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+        <WelcomeScreen onComplete={handleCompleteWelcome} />
+      </div>
+    );
+  }
+
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+    <div
+      className={`min-h-screen bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 ${
+        enteredFromWelcome ? 'app-main-enter' : ''
+      }`}
+    >
       <Header
         activeView={view}
         mistakeCount={mistakeCount}
@@ -349,10 +392,15 @@ export default function App() {
             chapters={chapters}
             state={state}
             storageOk={storageOk}
-            onSelectChapterTab={(tabId) =>
-              setState((prev) => ({ ...prev, activeChapterTab: tabId }))
-            }
+            selectedChapterId={selectedChapterId}
+            onSelectChapter={(chapId) => {
+              setSelectedChapterId(chapId);
+              if (chapId) {
+                setState((prev) => ({ ...prev, activeChapterTab: chapId }));
+              }
+            }}
             onStartSection={handleStartSection}
+            onOpenChapterLab={handleOpenChapterLab}
             onNavigate={(v) => handleNavigate(v)}
             onToggleTheme={() =>
               setState((prev) => ({
@@ -380,7 +428,7 @@ export default function App() {
             }
             onToggleBookmark={handleToggleBookmark}
             onSaveNote={handleSaveNote}
-            onExitHome={() => handleNavigate('home', true)}
+            onExitHome={() => handleNavigate('home', true, true)}
           />
         )}
 
@@ -396,7 +444,12 @@ export default function App() {
           </Suspense>
         )}
 
-        {view === 'lab' && <InteractiveLabView />}
+        {view === 'lab' && (
+          <InteractiveLabView
+            initialTab={labPreset.tab}
+            tabNonce={labPreset.nonce}
+          />
+        )}
 
         {view === 'flashcards' && (
           <FlashcardsView

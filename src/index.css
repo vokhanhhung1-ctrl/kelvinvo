@@ -17,6 +17,19 @@
   }
 }
 
+/* Anti-copy protection for quiz questions & theory materials */
+.no-copy-content {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.no-copy-content input,
+.no-copy-content textarea {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
 /* 3D Flashcard perspective utilities */
 .fc-perspective {
   perspective: 1200px;
@@ -91,11 +104,168 @@
   left: 145%;
 }
 
+/* Welcome Screen subtle dot-grid backdrop & smooth page transitions */
+.welcome-grid-pattern {
+  background-image: radial-gradient(
+    rgba(148, 163, 184, 0.28) 1px,
+    transparent 1px
+  );
+  background-size: 26px 26px;
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 42%, #000 35%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 42%, #000 35%, transparent 100%);
+}
+
+.welcome-screen {
+  transition:
+    opacity 0.46s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.46s cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: opacity, transform;
+}
+
+.welcome-screen.is-exiting {
+  opacity: 0;
+  transform: translateY(-28px) scale(0.985);
+  pointer-events: none;
+}
+
+@keyframes app-main-reveal {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.app-main-enter {
+  animation: app-main-reveal 0.44s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+/* Primary Welcome CTA ("Vào học thôi nào") */
+.btn-welcome-cta {
+  overflow: hidden;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  background: linear-gradient(135deg, #0f766e 0%, #14b8a6 52%, #0284c7 100%);
+  border: 1px solid rgba(153, 246, 228, 0.42);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.35),
+    0 10px 28px -6px rgba(13, 148, 136, 0.48),
+    0 4px 12px -4px rgba(2, 132, 199, 0.35);
+  transition:
+    transform 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.25s cubic-bezier(0.16, 1, 0.3, 1),
+    filter 0.2s ease;
+}
+
+.btn-welcome-cta::after {
+  content: "";
+  position: absolute;
+  inset: -25% auto -25% -45%;
+  width: 48%;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.14) 30%,
+    rgba(255, 255, 255, 0.62) 50%,
+    rgba(255, 255, 255, 0.14) 70%,
+    transparent 100%
+  );
+  transform: translateX(-160%) skewX(-22deg);
+  pointer-events: none;
+  transition: transform 0.68s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-welcome-cta:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.06);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.48),
+    0 18px 38px -6px rgba(20, 184, 166, 0.58),
+    0 8px 18px -4px rgba(14, 165, 233, 0.4);
+}
+
+.btn-welcome-cta:hover::after {
+  transform: translateX(460%) skewX(-22deg);
+}
+
+.btn-welcome-cta:active {
+  transform: translateY(0) scale(0.96);
+}
+
+@keyframes welcome-cta-squish {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(0.93);
+  }
+  75% {
+    transform: scale(1.035);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.btn-welcome-cta.is-clicking {
+  animation: welcome-cta-squish 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes welcome-ripple-expand {
+  0% {
+    transform: scale(0);
+    opacity: 0.65;
+  }
+  100% {
+    transform: scale(1);
+    opacity: 0;
+  }
+}
+
+.welcome-cta-ripple {
+  background: radial-gradient(
+    circle,
+    rgba(255, 255, 255, 0.72) 0%,
+    rgba(153, 246, 228, 0.35) 55%,
+    transparent 72%
+  );
+  animation: welcome-ripple-expand 0.52s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes welcome-burst-ring {
+  0% {
+    opacity: 0.85;
+    transform: scale(0.94);
+    box-shadow: 0 0 0 2px rgba(45, 212, 191, 0.85), 0 0 24px rgba(20, 184, 166, 0.6);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.16);
+    box-shadow: 0 0 0 12px rgba(45, 212, 191, 0), 0 0 42px rgba(14, 165, 233, 0);
+  }
+}
+
+.welcome-cta-burst {
+  animation: welcome-burst-ring 0.48s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
 @media (prefers-reduced-motion: reduce) {
-  .fc-inner {
+  .fc-inner,
+  .welcome-screen,
+  .btn-welcome-cta,
+  .btn-welcome-cta::after {
     transition-duration: 0.01ms !important;
   }
   .btn-donate-gold::after {
     transition: none;
+  }
+  .app-main-enter,
+  .btn-welcome-cta.is-clicking,
+  .welcome-cta-ripple,
+  .welcome-cta-burst {
+    animation: none !important;
   }
 }

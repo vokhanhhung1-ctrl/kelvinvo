@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { Activity, Flame, ShieldCheck, Syringe } from 'lucide-react';
 import {
   computeAnestheticFraction,
@@ -7,11 +7,23 @@ import {
   computeVantHoff,
 } from '../utils/chemistryMath';
 
-type LabTab = 'stephan' | 'anesthetic' | 'thermo';
+export type LabTab = 'stephan' | 'anesthetic' | 'thermo';
 
-export const InteractiveLabView: React.FC = () => {
-  const [activeTab, setActiveTab] = useState<LabTab>('stephan');
+interface InteractiveLabViewProps {
+  initialTab?: LabTab;
+  tabNonce?: number;
+}
+
+export const InteractiveLabView: React.FC<InteractiveLabViewProps> = ({
+  initialTab = 'stephan',
+  tabNonce = 0,
+}) => {
+  const [activeTab, setActiveTab] = useState<LabTab>(initialTab);
   const [bannerErr, setBannerErr] = useState(false);
+
+  useEffect(() => {
+    setActiveTab(initialTab);
+  }, [initialTab, tabNonce]);
 
   // Lab 1: Stephan Curve state
   const [salivaFlow, setSalivaFlow] = useState(1.0);

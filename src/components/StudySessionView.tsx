@@ -121,7 +121,10 @@ export const StudySessionView: React.FC<StudySessionViewProps> = ({
     const displaySecs = secs.length > 0 ? secs : chap.sections;
 
     return (
-      <div className="mx-auto max-w-4xl space-y-6">
+      <div
+        className="no-copy-content mx-auto max-w-4xl space-y-6"
+        onCopy={(e) => e.preventDefault()}
+      >
         <div className="rounded-2xl border border-slate-200 bg-white p-6 dark:border-slate-800 dark:bg-slate-900">
           <div className="flex flex-wrap items-start justify-between gap-4">
             <div className="flex items-start gap-3.5">
@@ -361,7 +364,14 @@ export const StudySessionView: React.FC<StudySessionViewProps> = ({
   return (
     <div className="grid items-start gap-6 lg:grid-cols-12">
       {/* Main Question Area */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-7 lg:col-span-8 dark:border-slate-800 dark:bg-slate-900">
+      <div
+        className="no-copy-content rounded-2xl border border-slate-200 bg-white p-5 sm:p-7 lg:col-span-8 dark:border-slate-800 dark:bg-slate-900"
+        onCopy={(e) => {
+          const target = e.target as HTMLElement | null;
+          if (target && (target.tagName === 'TEXTAREA' || target.tagName === 'INPUT')) return;
+          e.preventDefault();
+        }}
+      >
         {/* Top Metadata Line (Clean unboxed typography) */}
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div className="flex flex-wrap items-center gap-2 text-xs text-slate-500 dark:text-slate-400">

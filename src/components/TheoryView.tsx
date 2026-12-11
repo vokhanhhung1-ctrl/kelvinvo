@@ -270,7 +270,10 @@ export const TheoryView: React.FC<TheoryViewProps> = ({ resetSignal = 0 }) => {
   // MODE 1: CHAPTER CHOOSER
   if (!activeDoc) {
     return (
-      <div className="space-y-6">
+      <div
+        className="no-copy-content space-y-6"
+        onCopy={(e) => e.preventDefault()}
+      >
         <section className="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 dark:border-slate-800 dark:bg-slate-900">
           <p className="text-xs font-semibold text-teal-700 dark:text-teal-400">
             Tài liệu Lý thuyết gốc · Nguyên bản 100%
@@ -369,7 +372,11 @@ export const TheoryView: React.FC<TheoryViewProps> = ({ resetSignal = 0 }) => {
   const pageNumbers = Array.from({ length: numPages }, (_, i) => i + 1);
 
   return (
-    <div className="space-y-4">
+    <div
+      className="no-copy-content space-y-4"
+      onCopy={(e) => e.preventDefault()}
+      onContextMenu={(e) => e.preventDefault()}
+    >
       {/* Toolbar for Chapter Switching, Page Jump & Zoom (sticky on desktop) */}
       <div className="rounded-2xl border border-slate-200 bg-white/95 p-3.5 shadow-xs backdrop-blur-md md:sticky md:top-[64px] md:z-30 dark:border-slate-800 dark:bg-slate-900/95">
         <div className="flex flex-wrap items-center justify-between gap-3">

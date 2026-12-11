@@ -323,7 +323,10 @@ export const ExamView: React.FC<ExamViewProps> = ({
 
     return (
       <div className="grid items-start gap-6 lg:grid-cols-12">
-        <div className="rounded-2xl border border-slate-200 bg-white p-5 sm:p-7 lg:col-span-8 dark:border-slate-800 dark:bg-slate-900">
+        <div
+          className="no-copy-content rounded-2xl border border-slate-200 bg-white p-5 sm:p-7 lg:col-span-8 dark:border-slate-800 dark:bg-slate-900"
+          onCopy={(e) => e.preventDefault()}
+        >
           <div className="flex flex-wrap items-center justify-between gap-3">
             <span className="font-mono text-xs font-bold text-slate-600 tabular-nums dark:text-slate-400">
               Câu {idx + 1} / {items.length}
@@ -634,7 +637,7 @@ export const ExamView: React.FC<ExamViewProps> = ({
         ))}
       </div>
 
-      <div className="space-y-3">
+      <div className="no-copy-content space-y-3" onCopy={(e) => e.preventDefault()}>
         {reviewItems.map((x) => (
           <article
             key={x.i}

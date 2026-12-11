@@ -259,7 +259,7 @@ export const MistakesView: React.FC<MistakesViewProps> = ({
             </button>
           </div>
         ) : (
-          <div className="space-y-3">
+          <div className="no-copy-content space-y-3" onCopy={(e) => e.preventDefault()}>
             {filteredMistakes.map((it) => {
               const isOpen = Boolean(expanded[it.k]);
               const wrongLabel =
@@ -360,7 +360,7 @@ export const MistakesView: React.FC<MistakesViewProps> = ({
           </p>
         </div>
       ) : (
-        <div className="space-y-3">
+        <div className="no-copy-content space-y-3" onCopy={(e) => e.preventDefault()}>
           {resolvedBookmarks.map((it) => {
             const isOpen = Boolean(expanded[it.k]);
             return (

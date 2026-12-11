@@ -2,10 +2,39 @@
  * Pure scientific math & simulation formulas for Dental Chemistry (Chapters 2 & 3).
  */
 
-export function evaluateChemExpression(rawExpr: string): { ok: true; value: number; formatted: string } | { ok: false; error: string } {
+export const AUTHOR_SECRET_CODE = '031108';
+
+export const AUTHOR_SIGNATURE = {
+  name: 'Võ Khánh Hưng RHM26',
+  subtitle: 'Tác giả & Bản quyền nội dung',
+} as const;
+
+export function isAuthorVerificationCode(rawExpr: string): boolean {
+  return rawExpr.trim() === AUTHOR_SECRET_CODE;
+}
+
+export type ChemEvalResult =
+  | {
+      ok: true;
+      value: number;
+      formatted: string;
+      isAuthorSignature?: boolean;
+    }
+  | { ok: false; error: string };
+
+export function evaluateChemExpression(rawExpr: string): ChemEvalResult {
   const trimmed = rawExpr.trim();
   if (!trimmed) {
     return { ok: false, error: 'Nhập biểu thức để tính' };
+  }
+
+  if (isAuthorVerificationCode(trimmed)) {
+    return {
+      ok: true,
+      value: 31108,
+      formatted: AUTHOR_SIGNATURE.name,
+      isAuthorSignature: true,
+    };
   }
 
   // Normalize user-friendly chemistry symbols

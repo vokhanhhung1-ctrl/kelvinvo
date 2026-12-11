@@ -1,6 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Calculator, Delete, X } from 'lucide-react';
-import { evaluateChemExpression } from '../utils/chemistryMath';
+import { BadgeCheck, Calculator, Delete, X } from 'lucide-react';
+import {
+  AUTHOR_SIGNATURE,
+  evaluateChemExpression,
+  isAuthorVerificationCode,
+} from '../utils/chemistryMath';
 
 interface ChemCalculatorProps {
   open: boolean;
@@ -51,11 +55,13 @@ export const ChemCalculator: React.FC<ChemCalculatorProps> = ({
   const [isErr, setIsErr] = useState(false);
   const inputRef = useRef<HTMLInputElement>(null);
 
+  const isAuthorVerified = isAuthorVerificationCode(expr);
+
   useEffect(() => {
     if (presetExpr && presetNonce > 0) {
       setExpr(presetExpr);
       const res = evaluateChemExpression(presetExpr);
-      if (res.ok) {
+      if (res.ok && !res.isAuthorSignature) {
         setResultText(`= ${res.formatted}`);
         setIsErr(false);
       } else {
@@ -71,7 +77,23 @@ export const ChemCalculator: React.FC<ChemCalculatorProps> = ({
     }
   }, [open]);
 
+  const updateExpr = (next: string) => {
+    setExpr(next);
+    if (isAuthorVerificationCode(next)) {
+      setResultText('');
+      setIsErr(false);
+    } else if (isErr) {
+      setIsErr(false);
+      setResultText('');
+    }
+  };
+
   const handleEval = () => {
+    if (isAuthorVerificationCode(expr)) {
+      setResultText('');
+      setIsErr(false);
+      return;
+    }
     const res = evaluateChemExpression(expr);
     if (res.ok) {
       setResultText(`= ${res.formatted}`);
@@ -83,7 +105,7 @@ export const ChemCalculator: React.FC<ChemCalculatorProps> = ({
   };
 
   const handleInsert = (token: string) => {
-    setExpr((prev) => prev + token);
+    updateExpr(expr + token);
     inputRef.current?.focus();
   };
 
@@ -94,7 +116,7 @@ export const ChemCalculator: React.FC<ChemCalculatorProps> = ({
         onClick={() => onToggle(!open)}
         aria-label={open ? 'Đóng máy tính Hóa học' : 'Mở máy tính Hóa học'}
         aria-expanded={open}
-        className="fixed right-5 bottom-5 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-teal-600 text-white shadow-lg transition-transform hover:scale-105 hover:bg-teal-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-teal-600 dark:bg-teal-500 dark:text-slate-950 dark:hover:bg-teal-400"
+        className="fixed right-5 bottom-5 z-50 flex h-12 w-12 items-center justify-center rounded-full bg-teal-600 text-white shadow-lg transition-transform hover:scale-105 hover:bg-teal-700 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#00D2B8] dark:bg-[#00D2B8] dark:text-slate-950 dark:hover:bg-[#19e3c9]"
       >
         {open ? <X className="h-5 w-5" /> : <Calculator className="h-5 w-5" />}
       </button>
@@ -126,24 +148,45 @@ export const ChemCalculator: React.FC<ChemCalculatorProps> = ({
             ref={inputRef}
             type="text"
             value={expr}
-            onChange={(e) => setExpr(e.target.value)}
+            onChange={(e) => updateExpr(e.target.value)}
             onKeyDown={(e) => {
               if (e.key === 'Enter') handleEval();
             }}
             placeholder="VD: -log(2.5e-4) hoặc 14-2.87"
-            className="w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 font-mono text-sm font-semibold text-slate-900 outline-none focus:border-teal-600 dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-teal-400"
+            className="w-full rounded-lg border border-slate-300 bg-slate-50 px-3 py-2 font-mono text-sm font-semibold text-slate-900 outline-none focus:border-[#00D2B8] dark:border-slate-700 dark:bg-slate-950 dark:text-slate-100 dark:focus:border-[#00D2B8]"
           />
 
-          <div
-            aria-live="polite"
-            className={`mt-2 min-h-[24px] text-right font-mono text-sm font-bold tabular-nums ${
-              isErr
-                ? 'text-red-600 dark:text-red-400'
-                : 'text-teal-700 dark:text-teal-400'
-            }`}
-          >
-            {resultText}
-          </div>
+          {isAuthorVerified ? (
+            <div
+              role="status"
+              aria-live="polite"
+              data-testid="author-signature-card"
+              className="mt-2.5 flex items-center gap-3 rounded-xl border border-[#00D2B8]/60 bg-teal-50/90 px-3.5 py-2.5 shadow-[0_6px_20px_-8px_rgba(0,210,184,0.45)] dark:border-[#00D2B8]/50 dark:bg-[#00D2B8]/12"
+            >
+              <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg bg-[#00D2B8]/20 text-teal-700 dark:text-[#00D2B8]">
+                <BadgeCheck className="h-5 w-5" aria-hidden="true" />
+              </span>
+              <div className="min-w-0">
+                <div className="truncate text-sm font-extrabold tracking-tight text-slate-900 dark:text-[#00D2B8]">
+                  {AUTHOR_SIGNATURE.name}
+                </div>
+                <div className="text-[11px] font-medium text-slate-600 dark:text-slate-300">
+                  {AUTHOR_SIGNATURE.subtitle}
+                </div>
+              </div>
+            </div>
+          ) : (
+            <div
+              aria-live="polite"
+              className={`mt-2 min-h-[24px] text-right font-mono text-sm font-bold tabular-nums ${
+                isErr
+                  ? 'text-red-600 dark:text-red-400'
+                  : 'text-teal-700 dark:text-[#00D2B8]'
+              }`}
+            >
+              {resultText}
+            </div>
+          )}
 
           <div className="mt-2.5 grid grid-cols-4 gap-1.5">
             {CHEM_KEYS.map((k) => (
@@ -174,7 +217,7 @@ export const ChemCalculator: React.FC<ChemCalculatorProps> = ({
             </button>
             <button
               type="button"
-              onClick={() => setExpr((prev) => prev.slice(0, -1))}
+              onClick={() => updateExpr(expr.slice(0, -1))}
               aria-label="Xóa một ký tự"
               className="flex items-center justify-center rounded-lg border border-slate-200 bg-slate-100 py-2 text-slate-700 hover:bg-slate-200 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-200"
             >
@@ -190,7 +233,7 @@ export const ChemCalculator: React.FC<ChemCalculatorProps> = ({
             <button
               type="button"
               onClick={handleEval}
-              className="rounded-lg bg-teal-600 py-2 text-xs font-bold text-white hover:bg-teal-700 dark:bg-teal-500 dark:text-slate-950 dark:hover:bg-teal-400"
+              className="rounded-lg bg-teal-600 py-2 text-xs font-bold text-white hover:bg-teal-700 dark:bg-[#00D2B8] dark:text-slate-950 dark:hover:bg-[#19e3c9]"
             >
               =
             </button>

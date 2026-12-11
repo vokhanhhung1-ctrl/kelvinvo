@@ -17,6 +17,7 @@ import {
   computeStephanCurve,
   computeVantHoff,
   evaluateChemExpression,
+  isAuthorVerificationCode,
 } from './chemistryMath';
 import { createDefaultState, sanitizeStudyState } from './storage';
 
@@ -104,6 +105,17 @@ test('chemistry expression evaluator computes pH, Arrhenius, and rejects unsafe 
 
   const unsafe = evaluateChemExpression('process.exit(1)');
   assert.equal(unsafe.ok, false);
+
+  assert.equal(isAuthorVerificationCode('031108'), true);
+  assert.equal(isAuthorVerificationCode(' 031108 '), true);
+  assert.equal(isAuthorVerificationCode('031109'), false);
+
+  const authorRes = evaluateChemExpression('031108');
+  assert.equal(authorRes.ok, true);
+  if (authorRes.ok) {
+    assert.equal(authorRes.isAuthorSignature, true);
+    assert.equal(authorRes.formatted, 'Võ Khánh Hưng RHM26');
+  }
 });
 
 test('Henderson–Hasselbalch anesthetic model matches Chapter 3 Q48 (pH 7.00, pKa 7.80 -> 13.7%)', () => {
