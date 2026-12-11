@@ -8,6 +8,7 @@ interface HeaderProps {
 }
 
 const NAV_ITEMS: { id: AppView; label: string }[] = [
+  { id: 'donate', label: 'DONATE' },
   { id: 'home', label: 'Học bài' },
   { id: 'theory', label: 'Lý thuyết' },
   { id: 'lab', label: 'Mô phỏng' },
@@ -36,22 +37,40 @@ export const Header: React.FC<HeaderProps> = ({
           <span>ChemDent Studio</span>
         </button>
 
-        {/* Zone 2: 6 Concise Single-Line Nav Links */}
+        {/* Zone 2: Single-Line Nav Links (DONATE positioned right before Học bài) */}
         <nav
           aria-label="Điều hướng chính"
-          className="hidden items-center gap-5 md:flex lg:gap-6"
+          className="hidden items-center gap-2 md:flex lg:gap-3"
         >
           {NAV_ITEMS.map((item) => {
+            const isDonate = item.id === 'donate';
             const isCurrent =
               activeView === item.id ||
               (item.id === 'home' && activeView === 'study');
+
+            if (isDonate) {
+              return (
+                <button
+                  key={item.id}
+                  type="button"
+                  onClick={() => onNavigate(item.id)}
+                  aria-current={isCurrent ? 'page' : undefined}
+                  className={`btn-donate-gold shrink-0 whitespace-nowrap rounded-md px-2.5 py-1.5 text-sm font-semibold focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-amber-400 ${
+                    isCurrent ? 'ring-2 ring-amber-300/90 ring-offset-1 ring-offset-white dark:ring-offset-slate-950' : ''
+                  }`}
+                >
+                  {item.label}
+                </button>
+              );
+            }
+
             return (
               <button
                 key={item.id}
                 type="button"
                 onClick={() => onNavigate(item.id)}
                 aria-current={isCurrent ? 'page' : undefined}
-                className={`relative shrink-0 whitespace-nowrap py-1 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-600 ${
+                className={`relative shrink-0 whitespace-nowrap rounded-md px-2.5 py-1.5 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-teal-600 ${
                   isCurrent
                     ? 'text-teal-700 dark:text-teal-400'
                     : 'text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white'
@@ -61,7 +80,7 @@ export const Header: React.FC<HeaderProps> = ({
                 {isCurrent && (
                   <span
                     aria-hidden="true"
-                    className="absolute inset-x-0 -bottom-[17px] h-0.5 bg-teal-600 dark:bg-teal-400"
+                    className="absolute inset-x-2 -bottom-[11px] h-0.5 bg-teal-600 dark:bg-teal-400"
                   />
                 )}
               </button>
@@ -88,19 +107,37 @@ export const Header: React.FC<HeaderProps> = ({
       {/* Compact single-row mobile navigation strip */}
       <nav
         aria-label="Điều hướng di động"
-        className="flex items-center justify-between gap-0.5 overflow-x-auto border-t border-slate-200/80 px-2 py-1.5 dark:border-slate-800 md:hidden"
+        className="flex items-center justify-between gap-1 overflow-x-auto border-t border-slate-200/80 px-2 py-1.5 dark:border-slate-800 md:hidden"
       >
         {NAV_ITEMS.map((item) => {
+          const isDonate = item.id === 'donate';
           const isCurrent =
             activeView === item.id ||
             (item.id === 'home' && activeView === 'study');
+
+          if (isDonate) {
+            return (
+              <button
+                key={item.id}
+                type="button"
+                onClick={() => onNavigate(item.id)}
+                aria-current={isCurrent ? 'page' : undefined}
+                className={`btn-donate-gold shrink-0 whitespace-nowrap rounded-md px-2 py-1.5 text-[11px] font-semibold sm:px-2.5 sm:text-xs ${
+                  isCurrent ? 'ring-2 ring-amber-300/90' : ''
+                }`}
+              >
+                {item.label}
+              </button>
+            );
+          }
+
           return (
             <button
               key={item.id}
               type="button"
               onClick={() => onNavigate(item.id)}
               aria-current={isCurrent ? 'page' : undefined}
-              className={`shrink-0 whitespace-nowrap rounded-md px-1.5 py-1.5 text-[11px] font-semibold transition-colors sm:px-2.5 sm:text-xs ${
+              className={`shrink-0 whitespace-nowrap rounded-md px-2 py-1.5 text-[11px] font-semibold transition-colors sm:px-2.5 sm:text-xs ${
                 isCurrent
                   ? 'bg-teal-50 text-teal-700 dark:bg-teal-950/70 dark:text-teal-300'
                   : 'text-slate-600 hover:text-slate-900 dark:text-slate-400 dark:hover:text-white'

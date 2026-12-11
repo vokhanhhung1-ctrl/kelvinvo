@@ -2,7 +2,6 @@ import React, { Suspense, lazy, useCallback, useEffect, useMemo, useState } from
 import { CHAPTERS_DATA } from './data/chapters';
 import type {
   AppView,
-  ChapterData,
   ExamHistoryRecord,
   StudyItem,
   StudyState,
@@ -25,8 +24,9 @@ import { FlashcardsView } from './components/FlashcardsView';
 import { FormulasView } from './components/FormulasView';
 import { MistakesView } from './components/MistakesView';
 import { ExamView } from './components/ExamView';
+import { DonateView } from './components/DonateView';
 import { ChemCalculator } from './components/ChemCalculator';
-import { BackupModal, ImportChapterModal } from './components/Modals';
+import { BackupModal } from './components/Modals';
 
 const TheoryView = lazy(() =>
   import('./components/TheoryView').then((m) => ({ default: m.TheoryView }))
@@ -49,7 +49,6 @@ export default function App() {
 
   const [pendingNav, setPendingNav] = useState<AppView | null>(null);
   const [backupOpen, setBackupOpen] = useState(false);
-  const [importOpen, setImportOpen] = useState(false);
   const [calcOpen, setCalcOpen] = useState(false);
   const [calcPreset, setCalcPreset] = useState<{ expr: string; nonce: number } | undefined>(
     undefined
@@ -303,17 +302,6 @@ export default function App() {
     []
   );
 
-  const handleImportChapter = useCallback((chapter: ChapterData) => {
-    setState((prev) => {
-      const filtered = prev.customChapters.filter((c) => c.id !== chapter.id);
-      return {
-        ...prev,
-        activeChapterTab: chapter.id,
-        customChapters: [...filtered, chapter],
-      };
-    });
-  }, []);
-
   const handleRestoreState = useCallback(
     (restored: Partial<StudyState>) => {
       try {
@@ -354,6 +342,8 @@ export default function App() {
       />
 
       <main className="mx-auto max-w-6xl px-4 py-6 pb-24 sm:px-6 sm:py-8">
+        {view === 'donate' && <DonateView />}
+
         {view === 'home' && (
           <DashboardView
             chapters={chapters}
@@ -371,7 +361,6 @@ export default function App() {
               }))
             }
             onOpenBackup={() => setBackupOpen(true)}
-            onOpenImportChapter={() => setImportOpen(true)}
           />
         )}
 
@@ -471,7 +460,7 @@ export default function App() {
         presetNonce={calcPreset?.nonce}
       />
 
-      {/* Backup & Import Modals */}
+      {/* Backup Modal */}
       <BackupModal
         open={backupOpen}
         state={state}
@@ -479,12 +468,6 @@ export default function App() {
         onClose={() => setBackupOpen(false)}
         onRestore={handleRestoreState}
         onResetAll={handleResetAll}
-        onToast={showToast}
-      />
-      <ImportChapterModal
-        open={importOpen}
-        onClose={() => setImportOpen(false)}
-        onImport={handleImportChapter}
         onToast={showToast}
       />
 

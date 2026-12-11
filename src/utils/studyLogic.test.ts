@@ -179,7 +179,7 @@ test('sanitizeStudyState rejects malformed payloads and normalizes corrupted fie
     customChapters: [{ broken: true }],
   });
   assert.equal(clean.xp, 0);
-  assert.equal(clean.theme, 'light');
+  assert.equal(clean.theme, 'dark');
   assert.deepEqual(clean.mistakes, {});
   assert.deepEqual(clean.answered, {});
   assert.equal(clean.mistakeGrad, 2);

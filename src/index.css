@@ -40,8 +40,62 @@
   transform: rotateY(180deg);
 }
 
+/* Metallic Gold DONATE Button with hover shimmer/shine sweep */
+.btn-donate-gold {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(
+    135deg,
+    #b8860b 0%,
+    #e6b830 24%,
+    #fff0a6 48%,
+    #d49b1a 72%,
+    #a16e07 100%
+  );
+  color: #2b1a00;
+  border: 1px solid rgba(255, 240, 166, 0.75);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    0 2px 10px rgba(212, 155, 26, 0.35);
+  transition: transform 0.2s ease, box-shadow 0.25s ease, filter 0.25s ease;
+}
+
+.btn-donate-gold::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  left: -130%;
+  width: 65%;
+  height: 140%;
+  background: linear-gradient(
+    115deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.15) 25%,
+    rgba(255, 255, 255, 0.85) 50%,
+    rgba(255, 255, 255, 0.15) 75%,
+    transparent 100%
+  );
+  transform: skewX(-22deg);
+  pointer-events: none;
+  transition: left 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-donate-gold:hover {
+  filter: brightness(1.06);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.7),
+    0 4px 16px rgba(245, 200, 66, 0.5);
+}
+
+.btn-donate-gold:hover::after {
+  left: 145%;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .fc-inner {
     transition-duration: 0.01ms !important;
+  }
+  .btn-donate-gold::after {
+    transition: none;
   }
 }

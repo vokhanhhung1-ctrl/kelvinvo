@@ -8,7 +8,6 @@ import {
   FlaskConical,
   Layers,
   Moon,
-  Plus,
   Sparkles,
   Sun,
 } from 'lucide-react';
@@ -35,7 +34,6 @@ interface DashboardViewProps {
   onNavigate: (view: AppView) => void;
   onToggleTheme: () => void;
   onOpenBackup: () => void;
-  onOpenImportChapter: () => void;
 }
 
 const CHAPTER_ART: Record<string, string> = {
@@ -52,7 +50,6 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
   onNavigate,
   onToggleTheme,
   onOpenBackup,
-  onOpenImportChapter,
 }) => {
   const [heroImgErr, setHeroImgErr] = useState(false);
   const [chImgErr, setChImgErr] = useState<Record<string, boolean>>({});
@@ -145,15 +142,6 @@ export const DashboardView: React.FC<DashboardViewProps> = ({
                 <span>
                   {storageOk ? 'Đã lưu cục bộ · Đồng bộ' : 'Sao lưu ngay'}
                 </span>
-              </button>
-
-              <button
-                type="button"
-                onClick={onOpenImportChapter}
-                className="inline-flex items-center gap-1.5 transition-colors hover:text-slate-900 dark:hover:text-white"
-              >
-                <Plus className="h-3.5 w-3.5" />
-                <span>Nạp chương JSON</span>
               </button>
             </div>
           </div>

@@ -105,6 +105,7 @@ export interface StudyState {
 }
 
 export type AppView =
+  | 'donate'
   | 'home'
   | 'theory'
   | 'study'

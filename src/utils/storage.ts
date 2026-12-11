@@ -4,7 +4,7 @@ export const STORAGE_KEY = 'chemdent_studio_v4';
 const LEGACY_KEY = 'chemdent_quest_pro_v3';
 
 export const DEFAULT_STATE: StudyState = {
-  theme: 'light',
+  theme: 'dark',
   activeChapterTab: 'ch2',
   xp: 0,
   curStreak: 0,
@@ -71,7 +71,7 @@ export function sanitizeStudyState(raw: unknown): StudyState {
 
   return {
     ...base,
-    theme: parsed.theme === 'dark' ? 'dark' : 'light',
+    theme: parsed.theme === 'light' ? 'light' : 'dark',
     activeChapterTab:
       typeof parsed.activeChapterTab === 'string' && parsed.activeChapterTab.trim()
         ? parsed.activeChapterTab
