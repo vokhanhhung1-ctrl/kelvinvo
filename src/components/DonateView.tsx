@@ -69,7 +69,7 @@ export const DonateView: React.FC = () => {
                 (Ví dụ: đặt file mới vào thư mục public/ rồi đổi thuộc tính src)
                ============================================================== */}
             <img
-              src="/assets/aistudio/1796959741307_46013404408295079_7836416919689208260_e484cd9b648246da727d310b1a974763_3308bc2f.jpg"
+              src="/assets/aistudio/image_b143d47c.png"
               alt="Mã QR chuyển khoản ủng hộ"
               className="mx-auto block h-auto w-full rounded-xl object-contain"
             />
